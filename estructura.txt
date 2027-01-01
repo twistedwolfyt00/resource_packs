@@ -1097,6 +1097,23 @@
 │           ├── foodicon_section.json
 │           ├── how_to_play_screen.json
 │           └── pause_screen.json
+├── Lightlevel
+│   ├── manifest.json
+│   ├── pack_icon.png
+│   ├── particles
+│   │   ├── flat_light_level.json
+│   │   ├── flat_sky_light_level.json
+│   │   ├── light_level.json
+│   │   └── light_sky_level.json
+│   ├── texts
+│   │   ├── en_GB.lang
+│   │   ├── en_US.lang
+│   │   ├── es_ES.lang
+│   │   └── es_MX.lang
+│   └── textures
+│       └── particles
+│           ├── light_level_indicator.png
+│           └── sky_light_level_indicator.png
 ├── MouseWheel
 │   ├── Nazuna Hiwatashi.png
 │   ├── manifest.json
@@ -8707,4 +8724,4 @@
             ├── container_data.json
             └── hud.json
 
-610 directories, 8098 files
+615 directories, 8110 files
