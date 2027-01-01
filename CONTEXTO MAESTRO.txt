@@ -1,0 +1,88 @@
+Aquí tienes el documento definitivo para guardar en tu CONTEXTO MAESTRO.txt. Está estructurado como una especificación técnica completa para que cualquier chat nuevo entienda toda la arquitectura desde cero, sepa qué archivos existen en tu árbol (estructura.txt) y pueda construir o corregir cualquier pantalla sin errores ni repeticiones.
+
+📋 CONTEXTO MAESTRO: PROYECTO Simple_Technician (Minecraft Bedrock 1.26.71.1)
+
+
+1. Visión General y Arquitectura del Proyecto
+
+• Nombre del Pack: Simple Technician (carpeta raíz: Simple_Technician/).
+• Versión Objetivo: Minecraft Bedrock 1.26.71.1 (Motor RenderDragon).
+• Idioma Principal: Español (texts/es_ES.lang, texts/es_MX.lang, texts/en_US.lang).
+• Objetivo del Pack: Unificar en un solo Resource Pack modular de alto rendimiento las mejores funciones de utilidad, interfaz oscura, visualización técnica y personalización en tiempo real dentro del juego.
+• Subpacks Definidos (manifest.json):
+	1. aventura -> Modo Survival / Aventura limpio (UI oscura + HUD de utilidad).
+	2. modo_pvp -> Modo PvP (UI oscura + miras personalizadas + HUD optimizado).
+	3. modo_tecnico -> Modo Técnico completo (Proyecciones 3D en Armor Stand, Hitboxes 3D, Vida de mobs, Tolvas y Observadores direccionales HD).
+	4. personalizado -> Configuración abierta personalizable.
+
+2. Reglas Estrictas de Código y Respuesta (OBLIGATORIAS PARA LA IA)
+
+1. Código 100% Completo y Fragmentado:
+	• PROHIBIDO resumir código, usar ..., // resto del código o dejar secciones incompletas.
+	• Todo archivo largo debe entregarse dividido en bloques cortos de máximo 35 a 45 líneas por mensaje para evitar que se corte la caja de código en pantalla.
+2. Estándar JSON Estricto (Compatibilidad Python json.load y Bedrock):
+	• Sin espacios extra innecesarios dentro de nombres de claves o rutas.
+	• PROHIBIDO usar comentarios // o /* */ dentro de archivos .json.
+	• PROHIBIDO dejar comas sueltas antes de } o ].
+	• Saltos de línea dentro de expresiones Molang escapados estrictamente como \\n.
+3. Compatibilidad RenderDragon (1.26.71.1):
+	• PROHIBIDO incluir carpetas materials/, shaders/ o archivos PBR (*_mers.png, *_mers.tga).
+	• Usar siempre materiales nativos de Bedrock: "entity_alphatest" o "entity_emissive_alpha".
+4. Reglas de Diseño Visual (UI):
+	• Tema Oscuro Integral: Toda la interfaz usa los assets de textures/ui/dark_containers/.
+	• Sin Solapamiento de Fondos: En contenedores que tienen textura propia HD (ej. cofres de cobre, cofres dobles, barriles, mesas), se debe omitir el panel oscuro genérico detrás de lo que la textura HD ya cubre, y ajustar el size de la textura HD para que encaje exacto en el contenedor (sin estirarse gigante).
+	• Capas (layer) en Botones: Las texturas o iconos animados dentro de botones oscuros deben tener "layer": 3 (o superior al fondo del botón) para no quedar ocultos.
+	• Botones Laterales en Contenedores: Los botones rápidos (quick_loot) en cofres y contenedores deben anclarse al borde derecho del panel del contenedor, nunca a la esquina de la pantalla completa.
+5. Flujo de Trabajo:
+	• Siempre consultar estructura.txt (que contiene el árbol real de carpetas y archivos del proyecto y packs base) antes de pedir o crear rutas de archivos.
+	• Mantener limpias las exclusiones en .github/workflows/build.yml (-x "*.git*" "*.github*" "scripts/*" "ESTRUCTURA.txt" ...).
+
+3. Inventario de Módulos y Archivos del Proyecto (Simple_Technician/)
+
+
+A. Automatización y Build (.github/workflows/ y scripts/)
+
+• .github/workflows/build.yml: Limpia comentarios/comas en JSON, valida sintaxis con Python y empaqueta Simple-Technician.mcpack excluyendo archivos de desarrollo.
+• .github/workflows/fusionar-mobs.yml + scripts/merge_mobs.py: Descarga TotalUtili y BakuJavaHi, fusiona los .entity.json de todos los mobs con Hitboxes 3D + Vida sobre mobs por 3.0 segundos (< 3.0) y los guarda en subpacks/modo_tecnico/entity/.
+
+B. Interfaz de Usuario y HUD (ui/ y textures/ui/)
+
+• ui/_ui_defs.json y ui/_global_variables.json: Registro de pantallas personalizadas y variables globales de color oscuro.
+• ui/hud_screen.json:
+	• Botones superiores oscuros con iconos animados en layer: 3.
+	• Integración de st_common.st_night_vision, st_common.st_crosshair_layer, st_common.st_inventory_hud, st_common.st_f3_overlay, dd_hud.dd_content (durabilidad de ítem en mano) y tu_info (brújula/reloj).
+• ui/st_common.json: Panel flotante desplegable de Módulos (toggles en tiempo real sin salir del mundo), selector de Miras (36 modelos en textures/crosshair/*.png + ui/rainbow.json) y controles de posición/tamaño.
+• ui/pack_settings_screen.json: Menú oscuro de configuración del pack con desplegables maestros (st_master_dropdown) y botón Listo.
+• ui/inventory_screen.json:
+	• Fondo oscuro (textures/ui/dark_containers/panel/player_inventory).
+	• Shulker Preview dinámico de 16 colores (textures/ui/shulker_preview/preview_shulker_*.png).
+	• 3 botones rápidos inferiores (Organizar coalesce_stack, Soltar todo drop_all, Limpiar crafteo clear_grid).
+	• Panel de durabilidad de armadura (dd_common.armor_durability_panel).
+• ui/durability_display/ (common.json, config.json, container_data.json, hud.json): Sistema completo de durabilidad numérica/porcentual con colores dinámicos en HUD, tooltips y armadura.
+• ui/total_utility/item_rarity.json: Resaltado y marcos de rareza (Poco común, Raro, Épico) según color del nombre.
+• ui/chat_screen.json, ui/bt_chat_tweaks.json y ui/command_block_screen.json: Cuadrícula oscura de autocompletado (Tab, Shift+Tab, Up, Down) en chat y bloques de comandos.
+• ui/ui_template_tabs.json: Oculta la pestaña de ayuda (?) en mesas de trabajo sin generar errores en la 1.26.71.1.
+• ui/crafting_screen.json, ui/furnace_screen.json, ui/trade_2_screen.json, ui/trade_2_screen_pocket.json: Pantallas oscuras de crafteo, hornos y aldeanos.
+
+C. Modo Técnico (subpacks/modo_tecnico/)
+
+• subpacks/modo_tecnico/entity/armor_stand.entity.json:
+	• Pose 1 (pose_index == 1): Bordes de Chunk (controller.render.st_chunk).
+	• Pose 2 (pose_index == 2): Slime Chunks (controller.render.st_slime).
+	• Poses activas (pose_index > 0) + ítem en mano: Radios de aparición, distancia de simulación, faro (beacon), aldeas, guardianes, brujas, spawners, etc. (sin requerir cohete ni concha de nautilo).
+• subpacks/modo_tecnico/entity/*.entity.json: 45+ entidades fusionadas con Hitboxes 3D (BakuJavaHi) y Vida visible por 3 segundos (hpi_text con v.hpi_recent && v.hpi_alive).
+• subpacks/modo_tecnico/textures/blocks/ + flipbook_textures.json: Texturas direccionales HD para Tolvas (hopper_outside/, hopper_top/) y Observadores (observer/).
+
+D. Entorno y Supervivencia (Raíz)
+
+• fogs/*.json: Niebla limpia / optimizada en todos los biomas y dimensiones.
+• textures/blocks/fire_0.png y fire_1.png: Fuego bajo en pantalla.
+• textures/items/potion_bottle_*.png y textures/trims/color_palettes/*.png: Iconos de pociones y paletas de armadura mejoradas.
+• sounds/: Sonidos personalizados de interfaz y daño (click.ogg, levelup.ogg, orb.ogg, hit1..3.ogg).
+
+4. Instrucciones Iniciales para el Nuevo Chat
+
+Al iniciar el nuevo chat:
+1. Pega este CONTEXTO MAESTRO.txt junto con tu archivo estructura.txt.
+2. Pide reconstruir o corregir primero Simple_Technician/ui/chest_screen.json (para que los cofres normales, cofres dobles, cofres de cobre grandes, barriles y shulkers muestren su textura HD encajada al frente sin panel oscuro sobrante, y los botones rápidos quick_loot + tu botón adicional queden alineados al lateral derecho del contenedor).
+Guarda este texto en tu archivo CONTEXTO MAESTRO.txt. Cuando abras el nuevo chat y lo pegues junto con estructura.txt, dime qué botón extra quieres añadir en los cofres para dejar ui/chest_screen.json terminado desde el primer mensaje.
