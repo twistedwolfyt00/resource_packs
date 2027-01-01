@@ -1,0 +1,26 @@
+name: Generar Estructura
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar tree y generar estructura.txt
+        run: |
+          sudo apt-get update && sudo apt-get install -y tree
+          tree -a -I ".git|.github|scripts|*.mcpack|.DS_Store|Thumbs.db|estructura.txt" > estructura.txt
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add estructura.txt
+          git diff --staged --quiet || git commit -m "Actualizar estructura.txt"
+          git push

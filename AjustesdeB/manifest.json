@@ -1,0 +1,61 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": " Ajustes de Bedrock",
+		"description": "Bedrock Tweaks §aResource Packs§r\n§6Utility§r\n  Music Disc Redstone Level Preview\n  Sticky Piston Sides\n  Directional Hoppers\n  Directional Observers\n§6Unobtrusive§r\n  Lower Fire\n  Translucent Pumpkin Overlay\n§6GUI§r\n  Trading Helper",
+		"uuid": "7c8e3347-063d-4587-a261-b96ace6b9317",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			26,
+			20
+		]
+	},
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "110a6db3-e26a-4f5b-9f1d-80c59c5a0b5d",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	],
+	"metadata": {
+		"authors": [
+			"VanillaTweaks",
+			"BedrockTweaks"
+		],
+		"generated_with": {
+			"bedrock_tweaks": [
+				"5.2.7"
+			]
+		},
+		"url": "https://bedrocktweaks.net/download/20f7aca0-2839-4b9a-9b59-0cb8892e26e8/Ajustes-de-Bedrock.mcpack",
+		"selected_packs": {
+			"combinations": [],
+			"utility": [
+				"music_disc_redstone_level_preview",
+				"sticky_piston_sides",
+				"directional_hoppers",
+				"directional_observers"
+			],
+			"unobtrusive": [
+				"lower_fire",
+				"translucent_pumpkin_overlay"
+			],
+			"gui": [
+				"trading_helper"
+			]
+		}
+	},
+	"dependencies": [],
+	"capabilities": [
+		"pbr"
+	]
+}
