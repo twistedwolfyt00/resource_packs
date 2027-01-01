@@ -1,0 +1,80 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Red player and mob hitboxes | Global resource pack | Created by Baku",
+    "name": "Baku Java Hitbox PRO v3.4 - Compatibility",
+    "uuid": "c324b925-f6d4-4586-aa86-afe2ab3a00a2",
+    "version": [
+      3,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "pack_scope": "any"
+  },
+  "modules": [
+    {
+      "description": "Player visibility rebuild by Baku",
+      "type": "resources",
+      "uuid": "3f35c29f-9e4b-4a94-98b9-6889ff9b8b63",
+      "version": [
+        3,
+        4,
+        0
+      ]
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "BoxOnly",
+      "name": "pack.subpack.box_only",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "NoRay",
+      "name": "pack.subpack.no_ray",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "Lime",
+      "name": "pack.subpack.lime",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "Yellow",
+      "name": "pack.subpack.yellow",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "Cyan",
+      "name": "pack.subpack.cyan",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "PlayerOnly",
+      "name": "pack.subpack.starter",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "White",
+      "name": "pack.subpack.white",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "On",
+      "name": "pack.subpack.on",
+      "memory_tier": 0
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Baku"
+    ],
+    "license": "All Rights Reserved © Baku",
+    "url": "https://www.curseforge.com/minecraft-bedrock/texture-packs/java-hitbox-by-baku"
+  }
+}

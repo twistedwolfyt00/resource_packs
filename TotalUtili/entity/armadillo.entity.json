@@ -1,0 +1,140 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:armadillo",
+      "materials": {
+        "default": "armadillo",
+        "hpi_text": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.armadillo",
+        "baby": "geometry.armadillo.baby",
+        "hpi_heart": "geometry.hpi.heart",
+        "hpi_c1": "geometry.hpi.c1",
+        "hpi_c2": "geometry.hpi.c2",
+        "hpi_c3": "geometry.hpi.c3",
+        "hpi_sl": "geometry.hpi.sl",
+        "hpi_m1": "geometry.hpi.m1",
+        "hpi_m2": "geometry.hpi.m2",
+        "hpi_m3": "geometry.hpi.m3"
+      },
+      "textures": {
+        "default": "textures/entity/armadillo",
+        "baby": "textures/entity/armadillo/armadillo_baby",
+        "hpi_d0": "textures/hpi/digit_0",
+        "hpi_d1": "textures/hpi/digit_1",
+        "hpi_d2": "textures/hpi/digit_2",
+        "hpi_d3": "textures/hpi/digit_3",
+        "hpi_d4": "textures/hpi/digit_4",
+        "hpi_d5": "textures/hpi/digit_5",
+        "hpi_d6": "textures/hpi/digit_6",
+        "hpi_d7": "textures/hpi/digit_7",
+        "hpi_d8": "textures/hpi/digit_8",
+        "hpi_d9": "textures/hpi/digit_9",
+        "hpi_blank": "textures/hpi/blank",
+        "hpi_heart": "textures/hpi/heart",
+        "hpi_slash": "textures/hpi/slash"
+      },
+      "render_controllers": [
+        "controller.render.armadillo.v2",
+        "controller.render.hpi.heart",
+        "controller.render.hpi.c1",
+        "controller.render.hpi.c2",
+        "controller.render.hpi.c3",
+        "controller.render.hpi.sl",
+        "controller.render.hpi.m1",
+        "controller.render.hpi.m2",
+        "controller.render.hpi.m3"
+      ],
+      "scripts": {
+        "scale": "query.is_baby ? (1 / 0.6) : 1.0",
+        "pre_animation": [
+          "variable.x_head_rotation = math.clamp(query.target_x_rotation, -32.5, 32.5);",
+          "variable.y_head_rotation = math.clamp(query.target_y_rotation, -22.5, 25);",
+          "variable.is_rolled_up = query.property('minecraft:armadillo_state') != 'unrolled';",
+          "variable.rolled_up_time = variable.is_rolled_up ? ((variable.rolled_up_time ?? 0.0) + query.delta_time) : 0.0;",
+          "variable.is_peeking = query.property('minecraft:armadillo_state') == 'rolled_up_peeking';",
+          "variable.is_unrolling = query.property('minecraft:armadillo_state') == 'rolled_up_unrolling';",
+          "variable.unrolling_time = variable.is_unrolling ? ((variable.unrolling_time ?? 0.0) + query.delta_time) : 0.0;",
+          "variable.use_rolled_up_model = variable.rolled_up_time >= 0.2083 && (variable.unrolling_time == 0.0 || variable.unrolling_time <= 1.25 );",
+          "variable.walking = query.modified_move_speed > 0.01 && !variable.is_rolled_up;",
+          "variable.walk_anim_time_update = query.anim_time + math.min(3.0, math.lerp(2.0, 5.0, query.modified_move_speed)) * query.delta_time;",
+          "variable.hpi_trk = math.max(variable.hpi_trk ?? 0.0, query.health);",
+          "variable.hpi_mx = math.max(query.max_health > 0.0 ? query.max_health : variable.hpi_trk, query.health);",
+          "variable.hpi_cur = math.clamp(math.ceil(query.health), 0, 999);",
+          "variable.hpi_max = math.clamp(math.ceil(variable.hpi_mx), 1, 999);",
+          "variable.hpi_nc = variable.hpi_cur >= 100 ? 3 : (variable.hpi_cur >= 10 ? 2 : 1);",
+          "variable.hpi_nm = variable.hpi_max >= 100 ? 3 : (variable.hpi_max >= 10 ? 2 : 1);",
+          "variable.hpi_c1 = variable.hpi_nc >= 3 ? math.floor(variable.hpi_cur / 100) : 10;",
+          "variable.hpi_c2 = variable.hpi_nc >= 2 ? math.floor(math.mod(variable.hpi_cur, 100) / 10) : 10;",
+          "variable.hpi_c3 = math.mod(variable.hpi_cur, 10);",
+          "variable.hpi_m1 = variable.hpi_nm >= 3 ? math.floor(variable.hpi_max / 100) : 10;",
+          "variable.hpi_m2 = variable.hpi_nm >= 2 ? math.floor(math.mod(variable.hpi_max, 100) / 10) : 10;",
+          "variable.hpi_m3 = math.mod(variable.hpi_max, 10);",
+          "variable.hpi_alive = query.health > 0.0;",
+          "variable.hpi_prev = variable.hpi_prev ?? query.health;",
+          "variable.hpi_hit = variable.hpi_hit ?? -9999.0;",
+          "variable.hpi_hit = query.health < variable.hpi_prev ? query.life_time : variable.hpi_hit;",
+          "variable.hpi_prev = query.health;",
+          "variable.hpi_recent = (query.life_time - variable.hpi_hit) < 8;",
+          "variable.hpi_w = 11 + 6 * variable.hpi_nc;",
+          "variable.hpi_l = -0.5 * variable.hpi_w;",
+          "variable.hpi_s1 = variable.hpi_l + 11;",
+          "variable.hpi_s2 = variable.hpi_s1 + 6 * variable.hpi_nc + 6;",
+          "variable.hpi_xheart = -0.8 * (variable.hpi_l + 4.5);",
+          "variable.hpi_xc1 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 3) + 3);",
+          "variable.hpi_xc2 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 2) + 3);",
+          "variable.hpi_xc3 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 1) + 3);",
+          "variable.hpi_xsl = -0.8 * (variable.hpi_s1 + 6 * variable.hpi_nc + 3);",
+          "variable.hpi_xm1 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 3) + 3);",
+          "variable.hpi_xm2 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 2) + 3);",
+          "variable.hpi_xm3 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 1) + 3);",
+          "variable.hpi_sx = 0.55 / ((query.is_baby ? (1 / 0.6) : 1.0) * (query.is_baby ? 0.6 : 1));",
+          "variable.hpi_sy = 0.55 / ((query.is_baby ? (1 / 0.6) : 1.0) * (query.is_baby ? 0.6 : 1));",
+          "variable.hpi_sz = 0.55 / ((query.is_baby ? (1 / 0.6) : 1.0) * (query.is_baby ? 0.6 : 1));",
+          "variable.hpi_y = (query.is_baby ? 10.24 : 14.4) / ((query.is_baby ? (1 / 0.6) : 1.0) * (query.is_baby ? 0.6 : 1));"
+        ],
+        "animate": [
+          "look_at_target_controller",
+          "walk_controller",
+          "roll_up_controller",
+          "hpi",
+          "hpi_nametag"
+        ],
+        "should_update_effects_offscreen": "1.0"
+      },
+      "animations": {
+        "look_at_target": "animation.armadillo.look_at_target",
+        "look_at_target_controller": "controller.animation.armadillo.look_at_target",
+        "walk": "animation.armadillo.walk",
+        "walk_controller": "controller.animation.armadillo.walk",
+        "roll_up": "animation.armadillo.roll_up",
+        "rolled_up": "animation.armadillo.rolled_up",
+        "peek": "animation.armadillo.peek",
+        "unroll": "animation.armadillo.unroll",
+        "unroll_fast": "animation.armadillo.unroll_fast",
+        "roll_up_controller": "controller.animation.armadillo.roll_up",
+        "baby_walk": "animation.armadillo.baby_walk",
+        "baby_roll_up": "animation.armadillo.baby_roll_up",
+        "baby_rolled_up": "animation.armadillo.baby_rolled_up",
+        "baby_peek": "animation.armadillo.baby_peek",
+        "baby_unroll": "animation.armadillo.baby_unroll",
+        "baby_unroll_fast": "animation.armadillo.baby_unroll_fast",
+        "hpi": "animation.hpi.display",
+        "hpi_raise": "animation.hpi.raise",
+        "hpi_nametag": "controller.animation.hpi.nametag"
+      },
+      "sound_effects": {
+        "roll": "mob.armadillo.roll",
+        "land": "mob.armadillo.land",
+        "peek": "mob.armadillo.peek",
+        "unroll_start": "mob.armadillo.unroll_start",
+        "unroll_finish": "mob.armadillo.unroll_finish"
+      },
+      "spawn_egg": {
+        "texture": "spawn_egg_armadillo"
+      }
+    }
+  }
+}

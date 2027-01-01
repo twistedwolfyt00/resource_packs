@@ -1,0 +1,2 @@
+Baku Java Hitbox PRO v3.4.0
+Based on the user-confirmed singleplayer v3.3 rendering. Optional client entity engine-version gates removed; global/world pack scope, fresh UUIDs, existing 8 modes preserved. Invisible entities filtered; standard depth-tested material. Activate only this version in Global Resources. Server resource pack conflicts may still prevent rendering. Static validation only; not tested in Minecraft. Created by Baku.

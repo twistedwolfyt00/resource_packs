@@ -1,0 +1,34 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "minecraft:ice_ball",
+            "materials": {
+                "default": "ice_ball",
+                "defaultt": "entity_emissive_alpha"
+            },
+            "textures": {
+                "default": "textures/items/ice_ball",
+                "hb": "textures/hitbox/hb"
+            },
+            "geometry": {
+                "default": "geometry.item_sprite",
+                "hb": "geometry.hb_projectile"
+            },
+            "render_controllers": [
+                "controller.render.item_sprite",
+                "controller.render.hb_box"
+            ],
+            "animations": {
+                "flying": "animation.actor.billboard",
+                "hb": "animation.hb_static"
+            },
+            "scripts": {
+                "animate": [
+                    "flying",
+                    "hb"
+                ]
+            }
+        }
+    }
+}

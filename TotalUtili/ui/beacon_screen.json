@@ -1,0 +1,17 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Faro
+// Qué hace: Ajusta la posición de los botones rápidos.
+// Origen:   Arrow Studios
+// ==================================================================
+{
+  "beacon_panel": {
+    "$ql_offset": [
+      171,
+      -28.5
+    ],
+    "$ql_border_size": [
+      0,
+      0
+    ]
+  }
+}

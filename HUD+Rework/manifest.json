@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "By Bruhh69.\n\nSharing this Pack using download link §eOther Than MCPEDL, ModBay, Or CurseForge§r from §ethe Creator§r are §cProhibited§r",
+    "name": "HUD+ Reworked V1.30",
+    "uuid": "2518cd2d-1929-4d4b-a6cb-3037a12b242a",
+    "version": [
+      1,
+      30,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f65c5761-746d-4ea3-a021-f8103d375451",
+      "version": [
+        1,
+        30,
+        0
+      ]
+    }
+  ]
+}

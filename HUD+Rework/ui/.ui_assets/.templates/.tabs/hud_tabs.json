@@ -1,0 +1,12 @@
+{
+  "namespace": "hud_tabs",
+  "hud_tab_right": {
+    "type": "input_panel",
+    "prevent_touch_input": true,
+    "controls": [
+      {
+        "tb@common_tabs.tab_right": {}
+      }
+    ]
+  }
+}

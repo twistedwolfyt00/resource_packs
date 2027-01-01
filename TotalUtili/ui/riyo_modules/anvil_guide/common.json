@@ -1,0 +1,556 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Guías: piezas compartidas
+// Qué hace: Panel, pestañas y botones que usan la guía del yunque y la de pociones.
+// Origen:   ItzRiyo157
+// ==================================================================
+{
+  "namespace": "ryCGE:common",
+
+  // Casilla con icono y ayuda al pasar el ratón o mantener pulsado
+  "container_item_view": {
+    "type": "panel",
+    "size": [
+      18,
+      18
+    ],
+    "layer": 4,
+    "$use_item_renderer|default": false,
+    "$item_rend_texture|default": "stick",
+    "$cont_item_hover_text|default": "ngebug",
+    "$item_renderer_id_aux|default": "332637",
+    "$additional_control|default": "common.empty_panel",
+    "controls": [
+      {
+        "item_cell": {
+          "type": "panel",
+          "size": [
+            18,
+            18
+          ],
+          "layer": 0,
+          "controls": [
+            {
+              "cell_image@common.cell_image": {}
+            },
+            {
+              "item": {
+                "type": "panel",
+                "size": [
+                  16,
+                  16
+                ],
+                "layer": 0,
+                "controls": [
+                  {
+                    "item_texture": {
+                      "ignored": "$use_item_renderer",
+                      "type": "image",
+                      "texture": "('textures/items/' + $item_rend_texture)",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "layer": 7
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "button_trigger": {
+                "type": "button",
+                "hover_control": "hover",
+                "layer": 14,
+                "controls": [
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/riyo_modules/container_guide/border",
+                      "size": [
+                        "100% + 1px",
+                        "100% + 1px"
+                      ],
+                      "layer": 19,
+                      "controls": [
+                        {
+                          "hover_text_panel@ryCGE:common.hover_text_panel": {
+                            "$hover_text": "$cont_item_hover_text"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "pressed_control": "hover"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "additional_module@$additional_control": {}
+      }
+    ]
+  },
+
+  // Zona con desplazamiento de cada pestaña
+  "scrolling_panel@common.container_scroll_panel": {
+    "$background_size_touch": [
+      "100%",
+      "100%"
+    ],
+    "$scrolling_pane_size_touch": [
+      "100%",
+      "100%"
+    ],
+    "$scroll_view_port_size_touch": [
+      "100%",
+      "100%"
+    ],
+    "$scroll_track_image_control": "common.empty_panel",
+    "$scroll_box_mouse_image_control": "common.empty_panel",
+    "$scroll_box_touch_image_control": "common.empty_panel",
+    "$allow_scrolling_even_when_content_fits": true,
+    "visible": false,
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$scrolling_panel_toggle",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  // Texto de ayuda flotante
+  "hover_text_panel": {
+    "type": "panel",
+    "allow_clipping": false,
+    "$hover_text|default": "",
+    "controls": [
+      {
+        "hover_text_renderer@common.hover_text": {
+          "allow_clipping": false,
+          "layer": 512,
+          "property_bag": {
+            "#hover_text_label": "$hover_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "#hover_text_label",
+              "target_property_name": "#hover_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Icono de los botones libro/cofre
+  "layout_toggle_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "image@$toggle_image": {}
+      },
+      {
+        "icon": {
+          "type": "image",
+          "size": [
+            19,
+            13
+          ],
+          "texture": "('textures/ui/' + $layout_toggle_icon)",
+          "offset": [
+            0,
+            -1
+          ],
+          "anchor_to": "top_middle",
+          "anchor_from": "top_middle",
+          "layer": 1
+        }
+      }
+    ]
+  },
+
+  // Texturas de esos botones
+  "layout_template_toggle@common_toggles.light_template_toggle": {
+    "$default_texture": "textures/ui/recipe_book_button_borderless_light",
+    "$hover_texture": "textures/ui/recipe_book_button_borderless_lightpressednohover",
+    "$pressed_texture": "textures/ui/recipe_book_button_borderless_lighthover",
+    "$pressed_no_hover_texture": "textures/ui/recipe_book_button_borderless_lightpressed"
+  },
+
+  // Botón que abre o cierra la guía
+  "layout_toggle@common_toggles.light_image_toggle": {
+    "size": [
+      25,
+      18
+    ],
+    "$button_content": "ryCGE:common.layout_toggle_content",
+    "$toggle_name": "container_guide_layout_toggle",
+    "$template_toggle": "ryCGE:common.layout_template_toggle",
+    "$radio_toggle_group": true,
+    "$toggle_group_default_selected": 0
+  },
+
+  // Barra superior: libro, cofre y cerrar
+  "toolbar_panel@common.root_panel": {
+    "size": [
+      "100%c",
+      20
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "bottom_right",
+    "controls": [
+      {
+        "toolbar_background": {
+          "type": "image",
+          "texture": "textures/ui/toolbar_background",
+          "size": [
+            "100%cm",
+            "100% + 8px"
+          ],
+          "offset": [
+            0,
+            -3
+          ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "controls": [
+            {
+              "toolbar_stack_panel": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  "default",
+                  "100% - 8px"
+                ],
+                "offset": [
+                  0,
+                  3
+                ],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "controls": [
+                  {
+                    "padding_0": {
+                      "type": "panel",
+                      "size": [
+                        8,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "container_guide_layout_toggle_panel": {
+                      "type": "panel",
+                      "size": [
+                        "100%c",
+                        "100%"
+                      ],
+                      "controls": [
+                        {
+                          "container_guide_layout_toggle@ryCGE:common.layout_toggle": {
+                            "$toggle_group_forced_index": 1,
+                            "$toggle_view_binding_name": "container_guide_toggle",
+                            "$layout_toggle_icon": "recipe_book_icon"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "padding_1": {
+                      "type": "panel",
+                      "size": [
+                        2,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "root_panel_layout_toggle_panel": {
+                      "type": "panel",
+                      "size": [
+                        "100%c",
+                        "100%"
+                      ],
+                      "controls": [
+                        {
+                          "root_panel_layout_toggle@ryCGE:common.layout_toggle": {
+                            "$toggle_default_state": true,
+                            "$toggle_group_forced_index": 0,
+                            "$layout_toggle_icon": "inventory_icon"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "padding_3": {
+                      "type": "panel",
+                      "size": [
+                        4,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "close_button_panel": {
+                      "type": "panel",
+                      "size": [
+                        15,
+                        "100%"
+                      ],
+                      "controls": [
+                        {
+                          "close_button@common.light_close_button": {
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "padding_4": {
+                      "type": "panel",
+                      "size": [
+                        6,
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Punto donde se engancha la barra
+  "toolbar_anchor": {
+    "type": "panel",
+    "size": [
+      0,
+      "100%"
+    ],
+    "controls": [
+      {
+        "toolbar_panel@ryCGE:common.toolbar_panel": {
+          "anchor_from": "top_right",
+          "anchor_to": "bottom_right"
+        }
+      }
+    ]
+  },
+
+  // Unión entre la guía y el inventario
+  "center_fold@common.root_panel": {
+    "size": [
+      4,
+      "100%"
+    ],
+    "visible": false,
+    "controls": [
+      {
+        "center_bg": {
+          "type": "image",
+          "texture": "textures/ui/recipe_back_panel",
+          "size": [
+            "100% + 8px",
+            "100% - 6px"
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "container_guide_toggle",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  // Título de la pestaña
+  "container_guide_title": {
+    "type": "label",
+    "size": [
+      "100%",
+      10
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "text_alignment": "right",
+    "color": "$title_text_color",
+    "layer": 2,
+    "text": "$tab_title_text",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "$tab_navigation_toggle",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  // Icono de la pestaña
+  "tab_icon_panel": {
+    "type": "panel",
+    "size": [
+      16,
+      16
+    ],
+    "$tab_icon_texture|default": "empty",
+    "controls": [
+      {
+        "icon": {
+          "type": "image",
+          "texture": "('textures/ui/riyo_modules/container_guide/' + $tab_icon_texture)"
+        }
+      }
+    ]
+  },
+
+  // Botón de pestaña
+  "tab_navigation@common_tabs.tab_top": {
+    "$toggle_name": "container_guide_tab",
+    "$radio_toggle_group": true,
+    "$toggle_group_default_selected": 0,
+    "$tab_content": "ryCGE:common.tab_icon_panel"
+  },
+
+  // Panel completo de la guía
+  "container_guide_panel@common.root_panel": {
+    "size": [
+      146,
+      "100%"
+    ],
+    "visible": false,
+    "$tab_title_text|default": "test",
+    "$container_guide_tab_navigation_panel_controls|default": [],
+    "$container_guide_title_panel_controls|default": [],
+    "controls": [
+      {
+        "common_panel@common.common_panel": {}
+      },
+      {
+        "tab_navigation_panel": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "100%",
+            23
+          ],
+          "layer": 5,
+          "anchor_from": "top_left",
+          "anchor_to": "bottom_left",
+          "controls": [
+            {
+              "navigation_tabs": {
+                "type": "panel",
+                "size": [
+                  "fill",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "content": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        "100%",
+                        "100% + 4px"
+                      ],
+                      "anchor_to": "top_left",
+                      "anchor_from": "top_left",
+                      "controls": "$container_guide_tab_navigation_panel_controls"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "tab_content": {
+          "type": "panel",
+          "layer": 8,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "controls": [
+            {
+              "content": {
+                "type": "stack_panel",
+                "size": [
+                  "100% - 12px",
+                  "100% - 12px"
+                ],
+                "orientation": "vertical",
+                "controls": [
+                  {
+                    "padding_1@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "container_guide_title_panel": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        10
+                      ],
+                      "controls": "$container_guide_title_panel_controls"
+                    }
+                  },
+                  {
+                    "padding_3@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "scrolling_content_control@$scrolling_content_control": {
+                      "layer": 8,
+                      "size": [
+                        "100%",
+                        "fill"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "container_guide_toggle",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ui_defs": [
+    "ui/.ui_assets/type.json",
+    "ui/.ui_assets/.screens/.common/pocket_warning.json",
+    "ui/.ui_assets/.screens/.hud/boss_percent.json",
+    "ui/.ui_assets/.screens/.hud/bossbar.json",
+    "ui/.ui_assets/.screens/.hud/ore_viz.json",
+    "ui/.ui_assets/.screens/.hud/durability.json",
+    "ui/.ui_assets/.screens/.hud/playerlist.json",
+    "ui/.ui_assets/.screens/.hud/debug.json",
+    "ui/.ui_assets/.screens/.hud/invent_hud.json",
+    "ui/.ui_assets/.screens/.hud/essentials.json",
+    "ui/.ui_assets/.screens/.hud/xp_counter.json",
+    "ui/.ui_assets/.screens/.hud/custom_crosshair.json",
+    "ui/.ui_assets/.screens/.hud/menu.json",
+    "ui/.ui_assets/.screens/.hud/gamma.json",
+    "ui/.ui_assets/.screens/.hud/item_name.json",
+    "ui/.ui_assets/.screens/.hud/custom_hotbar.json",
+    "ui/.ui_assets/.screens/.hud/hotbar_selector.json",
+    "ui/.ui_assets/.screens/.hud/rgb_xp_bar.json",
+    "ui/.ui_assets/.screens/.hud/coord_and_day.json",
+    "ui/.ui_assets/.screens/.hud/custom_selected_hotbar.json",
+    "ui/.ui_assets/.templates/.buttons/button.json",
+    "ui/.ui_assets/.templates/.toggles/toggle.json",
+    "ui/.ui_assets/.templates/.common/ratio_to_percent.json",
+    "ui/.ui_assets/.templates/.common/bindings.json",
+    "ui/.ui_assets/.screens/.pause/pause_layout.json",
+    "ui/.ui_assets/.templates/.common/helpers.json",
+    "ui/.ui_assets/.templates/.tabs/hud_tabs.json"
+  ]
+}

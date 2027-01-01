@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "minecraft:small_fireball",
+            "materials": {
+                "default": "fireball",
+                "defaultt": "entity_emissive_alpha"
+            },
+            "textures": {
+                "default": "textures/items/fireball",
+                "hb": "textures/hitbox/hb"
+            },
+            "geometry": {
+                "default": "geometry.fireball",
+                "hb": "geometry.hb_small_fire"
+            },
+            "animations": {
+                "face_player": "animation.actor.billboard",
+                "hb": "animation.hb_static"
+            },
+            "scripts": {
+                "scale": "0.5",
+                "animate": [
+                    "face_player",
+                    "hb"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.fireball",
+                "controller.render.hb_box"
+            ]
+        }
+    }
+}

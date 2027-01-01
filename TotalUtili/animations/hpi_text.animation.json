@@ -1,0 +1,103 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hpi.display": {
+      "loop": true,
+      "bones": {
+        "hpi_root": {
+          "position": [
+            0.0,
+            "(variable.hpi_y ?? 0.0)",
+            0.0
+          ],
+          "rotation": [
+            "query.camera_rotation(0)",
+            "query.camera_rotation(1) - query.body_y_rotation",
+            0.0
+          ],
+          "scale": [
+            "(variable.hpi_sx ?? 0.0) * ((variable.hpi_alive ?? 0.0) * (1.0 - query.is_invisible) * (1.0 - query.is_in_ui) * (1.0 - (query.has_rider * (query.distance_from_camera < 3.5))) * (query.distance_from_camera < 10))",
+            "(variable.hpi_sy ?? 0.0) * ((variable.hpi_alive ?? 0.0) * (1.0 - query.is_invisible) * (1.0 - query.is_in_ui) * (1.0 - (query.has_rider * (query.distance_from_camera < 3.5))) * (query.distance_from_camera < 10))",
+            "(variable.hpi_sz ?? 0.0) * ((variable.hpi_alive ?? 0.0) * (1.0 - query.is_invisible) * (1.0 - query.is_in_ui) * (1.0 - (query.has_rider * (query.distance_from_camera < 3.5))) * (query.distance_from_camera < 10))"
+          ]
+        },
+        "hpi_heart": {
+          "position": [
+            "(variable.hpi_xheart ?? 0.0)",
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_c1": {
+          "position": [
+            "(variable.hpi_xc1 ?? 0.0)",
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_c2": {
+          "position": [
+            "(variable.hpi_xc2 ?? 0.0)",
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_c3": {
+          "position": [
+            "(variable.hpi_xc3 ?? 0.0)",
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_sl": {
+          "position": [
+            "(variable.hpi_xsl ?? 0.0)",
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_m1": {
+          "position": [
+            "(variable.hpi_xm1 ?? 0.0)",
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_m2": {
+          "position": [
+            "(variable.hpi_xm2 ?? 0.0)",
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hpi_m3": {
+          "position": [
+            "(variable.hpi_xm3 ?? 0.0)",
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

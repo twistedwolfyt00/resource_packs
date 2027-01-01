@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.hpi.nametag": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            { "hpi_raise": "query.get_name != ''" }
+          ]
+        }
+      }
+    },
+    "controller.animation.hpi.nametag_player": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            { "hpi_raise": "query.get_name != '' && !query.is_local_player" }
+          ]
+        }
+      }
+    }
+  }
+}

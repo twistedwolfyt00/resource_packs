@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:zombie_nautilus",
+      "materials": {
+        "default": "nautilus",
+        "emissive": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/nautilus/zombie_nautilus",
+        "coral": "textures/entity/nautilus/zombie_nautilus_coral",
+        "saddle": "textures/entity/nautilus/nautilus_saddle",
+        "armor_none": "textures/entity/horse2/armor/horse_armor_none",
+        "armor_copper": "textures/entity/nautilus/armor/nautilus_armor_copper",
+        "armor_iron": "textures/entity/nautilus/armor/nautilus_armor_iron",
+        "armor_gold": "textures/entity/nautilus/armor/nautilus_armor_gold",
+        "armor_diamond": "textures/entity/nautilus/armor/nautilus_armor_diamond",
+        "armor_netherite": "textures/entity/nautilus/armor/nautilus_armor_netherite",
+        "hitbox": "textures/entity/baku_hitbox/mob_hitbox"
+      },
+      "geometry": {
+        "default": "geometry.nautilus",
+        "coral": "geometry.zombie_nautilus_coral",
+        "saddle": "geometry.nautilus_saddle",
+        "armor": "geometry.nautilus_armor",
+        "hitbox": "geometry.baku_hostile_box.zombie_nautilus"
+      },
+      "animations": {
+        "breathe": "animation.nautilus.breathe",
+        "swim": "animation.nautilus.swim",
+        "look_at_target": "animation.common.look_at_target",
+        "dashing": "animation.nautilus.dashing",
+        "sound_controller": "controller.animation.nautilus.sound",
+        "general_controller": "controller.animation.nautilus.general"
+      },
+      "scripts": {
+        "animate": [
+          "general_controller",
+          "sound_controller"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.zombie_nautilus",
+        "controller.render.nautilus_saddle",
+        "controller.render.nautilus_armor",
+        {
+          "controller.render.baku_hitbox": "!query.is_invisible && !query.is_in_ui"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zombie_nautilus"
+      }
+    }
+  }
+}

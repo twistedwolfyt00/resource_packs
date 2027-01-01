@@ -1,0 +1,26 @@
+Total Utility PE v3.0 - Créditos de los packs incluidos
+=========================================================
+- White Outline & Full Grass v1.2 . LazyLegend95
+- Better Clouds v2 ................ (recreación del mod de qendolin)
+- Just Health Indicator v1.0.1 .... willy
+- Durability Display v1.7.4 ....... CraftStudio
+- Quick Move & Loot v2.0 .......... Arrow Studios
+- RGB XP Bar v1.6 ................. Bruhh69
+- Ultramarine Nightfall (texturas de interfaz oscura) . Team Nicverse
+- Fast Better Grass v1.12.3 ....... Honey Studios
+- Combination ..................... Bedrock Tweaks / Vanilla Tweaks
+- Item Rarity Viewer v2.2 ........ Bruhh69 (ayuda de ItzRiyo157)
+- Guía del yunque ................. ItzRiyo157
+- Guía de pociones ............... hecha para este pack (panel basado en el de ItzRiyo157)
+- Bordes de chunk ................. de Total Utility PE V2.2 (BE Tech RP)
+- Logo .......................... JhonsitoMC
+- Panorama submarino .............. creado para Total Utility PE
+- Fuego ......................... Total Utility PE
+- Coordenadas, brújulas y días .. Total Utility PE
+- Nombre del objeto ............. Total Utility PE
+- No Fog Ultra v2.3 (niebla) .... Levicraft
+- Villagers Trade Unlocker v1.1.1  NeBux
+
+Opciones fijas (los subpacks originales no se pueden combinar):
+- Durability Display: Números, a la derecha
+- Just Health Indicator: visible a 10 bloques

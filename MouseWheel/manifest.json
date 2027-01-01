@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "§7v1.2.0 by §e@Itzriyo157\n§fAdded functions to the mouse scroll wheel for inventory management.",
+    "name": "Mouse Wheel Tweaks",
+    "uuid": "90909090-909a-9110-9e91-a157aa222439",
+    "version": [
+      1,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "Created by @Itzriyo157",
+      "type": "resources",
+      "uuid": "11709090-9a90-90a0-9e11-922d2334db20",
+      "version": [
+        1,
+        2,
+        0
+      ]
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "move_all",
+      "name": "Move all as default",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "move_one",
+      "name": "Move one as default",
+      "memory_tier": 0
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Itzriyo157"
+    ]
+  }
+}

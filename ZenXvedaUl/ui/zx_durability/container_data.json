@@ -1,0 +1,4466 @@
+{
+  "namespace": "dd_container",
+  "selected_item_durability": {
+    "type": "panel",
+    "$selected_slot_binding_name|default": "#is_selected_slot",
+    "bindings": [
+      {
+        "binding_name": "#item_durability_current_amount",
+        "binding_type": "collection",
+        "binding_collection_name": "$collection_name"
+      },
+      {
+        "binding_name": "#item_durability_total_amount",
+        "binding_type": "collection",
+        "binding_collection_name": "$collection_name"
+      },
+      {
+        "binding_name": "$selected_slot_binding_name",
+        "binding_name_override": "#is_selected_slot",
+        "binding_type": "collection",
+        "binding_collection_name": "$collection_name"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#item_durability_current_amount * #is_selected_slot)",
+        "target_property_name": "#selected_item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#item_durability_total_amount * #is_selected_slot)",
+        "target_property_name": "#selected_item_durability_total_amount"
+      }
+    ]
+  },
+  "item_data": {
+    "type": "collection_panel",
+    "size": [
+      0,
+      0
+    ],
+    "collection_name": "$collection_name"
+  },
+  "offhand_items@dd_container.item_data": {
+    "$collection_name": "offhand_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "offhand_items_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "offhand_items_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "#c0",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "#t0",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "offhand_items_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      }
+    ]
+  },
+  "armor_items@dd_container.item_data": {
+    "$collection_name": "armor_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "armor_items_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "armor_items_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "armor_items_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "armor_items_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "armor_items_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      }
+    ]
+  },
+  "hotbar_items@dd_container.item_data": {
+    "$collection_name": "hotbar_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_4",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_4",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_5",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_5",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_6",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_6",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_7",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_7",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_8",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "hotbar_items_slot_8",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t8"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3 + #c4 + #c5 + #c6 + #c7 + #c8)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3 + #t4 + #t5 + #t6 + #t7 + #t8)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "hotbar_items_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "hotbar_items_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "hotbar_items_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "hotbar_items_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      },
+      {
+        "hotbar_items_slot_4@dd_container.selected_item_durability": {
+          "collection_index": 4
+        }
+      },
+      {
+        "hotbar_items_slot_5@dd_container.selected_item_durability": {
+          "collection_index": 5
+        }
+      },
+      {
+        "hotbar_items_slot_6@dd_container.selected_item_durability": {
+          "collection_index": 6
+        }
+      },
+      {
+        "hotbar_items_slot_7@dd_container.selected_item_durability": {
+          "collection_index": 7
+        }
+      },
+      {
+        "hotbar_items_slot_8@dd_container.selected_item_durability": {
+          "collection_index": 8
+        }
+      }
+    ]
+  },
+  "inventory_items@dd_container.item_data": {
+    "$collection_name": "inventory_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_4",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_4",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_5",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_5",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_6",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_6",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_7",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_7",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_8",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_8",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_9",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_9",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_10",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_10",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_11",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_11",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_12",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_12",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_13",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_13",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_14",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_14",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_15",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_15",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_16",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_16",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_17",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_17",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_18",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_18",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_19",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_19",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_20",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_20",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_21",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_21",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_22",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_22",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_23",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_23",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_24",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_24",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_25",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_25",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_26",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inventory_items_slot_26",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t26"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3 + #c4 + #c5 + #c6 + #c7 + #c8 + #c9 + #c10 + #c11 + #c12 + #c13 + #c14 + #c15 + #c16 + #c17 + #c18 + #c19 + #c20 + #c21 + #c22 + #c23 + #c24 + #c25 + #c26)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3 + #t4 + #t5 + #t6 + #t7 + #t8 + #t9 + #t10 + #t11 + #t12 + #t13 + #t14 + #t15 + #t16 + #t17 + #t18 + #t19 + #t20 + #t21 + #t22 + #t23 + #t24 + #t25 + #t26)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "inventory_items_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "inventory_items_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "inventory_items_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "inventory_items_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      },
+      {
+        "inventory_items_slot_4@dd_container.selected_item_durability": {
+          "collection_index": 4
+        }
+      },
+      {
+        "inventory_items_slot_5@dd_container.selected_item_durability": {
+          "collection_index": 5
+        }
+      },
+      {
+        "inventory_items_slot_6@dd_container.selected_item_durability": {
+          "collection_index": 6
+        }
+      },
+      {
+        "inventory_items_slot_7@dd_container.selected_item_durability": {
+          "collection_index": 7
+        }
+      },
+      {
+        "inventory_items_slot_8@dd_container.selected_item_durability": {
+          "collection_index": 8
+        }
+      },
+      {
+        "inventory_items_slot_9@dd_container.selected_item_durability": {
+          "collection_index": 9
+        }
+      },
+      {
+        "inventory_items_slot_10@dd_container.selected_item_durability": {
+          "collection_index": 10
+        }
+      },
+      {
+        "inventory_items_slot_11@dd_container.selected_item_durability": {
+          "collection_index": 11
+        }
+      },
+      {
+        "inventory_items_slot_12@dd_container.selected_item_durability": {
+          "collection_index": 12
+        }
+      },
+      {
+        "inventory_items_slot_13@dd_container.selected_item_durability": {
+          "collection_index": 13
+        }
+      },
+      {
+        "inventory_items_slot_14@dd_container.selected_item_durability": {
+          "collection_index": 14
+        }
+      },
+      {
+        "inventory_items_slot_15@dd_container.selected_item_durability": {
+          "collection_index": 15
+        }
+      },
+      {
+        "inventory_items_slot_16@dd_container.selected_item_durability": {
+          "collection_index": 16
+        }
+      },
+      {
+        "inventory_items_slot_17@dd_container.selected_item_durability": {
+          "collection_index": 17
+        }
+      },
+      {
+        "inventory_items_slot_18@dd_container.selected_item_durability": {
+          "collection_index": 18
+        }
+      },
+      {
+        "inventory_items_slot_19@dd_container.selected_item_durability": {
+          "collection_index": 19
+        }
+      },
+      {
+        "inventory_items_slot_20@dd_container.selected_item_durability": {
+          "collection_index": 20
+        }
+      },
+      {
+        "inventory_items_slot_21@dd_container.selected_item_durability": {
+          "collection_index": 21
+        }
+      },
+      {
+        "inventory_items_slot_22@dd_container.selected_item_durability": {
+          "collection_index": 22
+        }
+      },
+      {
+        "inventory_items_slot_23@dd_container.selected_item_durability": {
+          "collection_index": 23
+        }
+      },
+      {
+        "inventory_items_slot_24@dd_container.selected_item_durability": {
+          "collection_index": 24
+        }
+      },
+      {
+        "inventory_items_slot_25@dd_container.selected_item_durability": {
+          "collection_index": 25
+        }
+      },
+      {
+        "inventory_items_slot_26@dd_container.selected_item_durability": {
+          "collection_index": 26
+        }
+      }
+    ]
+  },
+  "inventory_items_pocket@dd_container.item_data": {
+    "$collection_name": "combined_hotbar_and_inventory_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_4",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_4",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_5",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_5",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_6",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_6",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_7",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_7",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_8",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_8",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_9",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_9",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_10",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_10",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_11",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_11",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_12",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_12",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_13",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_13",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_14",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_14",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_15",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_15",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_16",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_16",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_17",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_17",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_18",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_18",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_19",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_19",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_20",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_20",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_21",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_21",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_22",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_22",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_23",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_23",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_24",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_24",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_25",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_25",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_26",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_26",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_27",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c27"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_27",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t27"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_28",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c28"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_28",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t28"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_29",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c29"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_29",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t29"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_30",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c30"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_30",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t30"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_31",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c31"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_31",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t31"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_32",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c32"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_32",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t32"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_33",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c33"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_33",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t33"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_34",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c34"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_34",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t34"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_35",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c35"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "inv_pocket_slot_35",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t35"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3 + #c4 + #c5 + #c6 + #c7 + #c8 + #c9 + #c10 + #c11 + #c12 + #c13 + #c14 + #c15 + #c16 + #c17 + #c18 + #c19 + #c20 + #c21 + #c22 + #c23 + #c24 + #c25 + #c26 + #c27 + #c28 + #c29 + #c30 + #c31 + #c32 + #c33 + #c34 + #c35)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3 + #t4 + #t5 + #t6 + #t7 + #t8 + #t9 + #t10 + #t11 + #t12 + #t13 + #t14 + #t15 + #t16 + #t17 + #t18 + #t19 + #t20 + #t21 + #t22 + #t23 + #t24 + #t25 + #t26 + #t27 + #t28 + #t29 + #t30 + #t31 + #t32 + #t33 + #t34 + #t35)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "inv_pocket_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "inv_pocket_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "inv_pocket_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "inv_pocket_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      },
+      {
+        "inv_pocket_slot_4@dd_container.selected_item_durability": {
+          "collection_index": 4
+        }
+      },
+      {
+        "inv_pocket_slot_5@dd_container.selected_item_durability": {
+          "collection_index": 5
+        }
+      },
+      {
+        "inv_pocket_slot_6@dd_container.selected_item_durability": {
+          "collection_index": 6
+        }
+      },
+      {
+        "inv_pocket_slot_7@dd_container.selected_item_durability": {
+          "collection_index": 7
+        }
+      },
+      {
+        "inv_pocket_slot_8@dd_container.selected_item_durability": {
+          "collection_index": 8
+        }
+      },
+      {
+        "inv_pocket_slot_9@dd_container.selected_item_durability": {
+          "collection_index": 9
+        }
+      },
+      {
+        "inv_pocket_slot_10@dd_container.selected_item_durability": {
+          "collection_index": 10
+        }
+      },
+      {
+        "inv_pocket_slot_11@dd_container.selected_item_durability": {
+          "collection_index": 11
+        }
+      },
+      {
+        "inv_pocket_slot_12@dd_container.selected_item_durability": {
+          "collection_index": 12
+        }
+      },
+      {
+        "inv_pocket_slot_13@dd_container.selected_item_durability": {
+          "collection_index": 13
+        }
+      },
+      {
+        "inv_pocket_slot_14@dd_container.selected_item_durability": {
+          "collection_index": 14
+        }
+      },
+      {
+        "inv_pocket_slot_15@dd_container.selected_item_durability": {
+          "collection_index": 15
+        }
+      },
+      {
+        "inv_pocket_slot_16@dd_container.selected_item_durability": {
+          "collection_index": 16
+        }
+      },
+      {
+        "inv_pocket_slot_17@dd_container.selected_item_durability": {
+          "collection_index": 17
+        }
+      },
+      {
+        "inv_pocket_slot_18@dd_container.selected_item_durability": {
+          "collection_index": 18
+        }
+      },
+      {
+        "inv_pocket_slot_19@dd_container.selected_item_durability": {
+          "collection_index": 19
+        }
+      },
+      {
+        "inv_pocket_slot_20@dd_container.selected_item_durability": {
+          "collection_index": 20
+        }
+      },
+      {
+        "inv_pocket_slot_21@dd_container.selected_item_durability": {
+          "collection_index": 21
+        }
+      },
+      {
+        "inv_pocket_slot_22@dd_container.selected_item_durability": {
+          "collection_index": 22
+        }
+      },
+      {
+        "inv_pocket_slot_23@dd_container.selected_item_durability": {
+          "collection_index": 23
+        }
+      },
+      {
+        "inv_pocket_slot_24@dd_container.selected_item_durability": {
+          "collection_index": 24
+        }
+      },
+      {
+        "inv_pocket_slot_25@dd_container.selected_item_durability": {
+          "collection_index": 25
+        }
+      },
+      {
+        "inv_pocket_slot_26@dd_container.selected_item_durability": {
+          "collection_index": 26
+        }
+      },
+      {
+        "inv_pocket_slot_27@dd_container.selected_item_durability": {
+          "collection_index": 27
+        }
+      },
+      {
+        "inv_pocket_slot_28@dd_container.selected_item_durability": {
+          "collection_index": 28
+        }
+      },
+      {
+        "inv_pocket_slot_29@dd_container.selected_item_durability": {
+          "collection_index": 29
+        }
+      },
+      {
+        "inv_pocket_slot_30@dd_container.selected_item_durability": {
+          "collection_index": 30
+        }
+      },
+      {
+        "inv_pocket_slot_31@dd_container.selected_item_durability": {
+          "collection_index": 31
+        }
+      },
+      {
+        "inv_pocket_slot_32@dd_container.selected_item_durability": {
+          "collection_index": 32
+        }
+      },
+      {
+        "inv_pocket_slot_33@dd_container.selected_item_durability": {
+          "collection_index": 33
+        }
+      },
+      {
+        "inv_pocket_slot_34@dd_container.selected_item_durability": {
+          "collection_index": 34
+        }
+      },
+      {
+        "inv_pocket_slot_35@dd_container.selected_item_durability": {
+          "collection_index": 35
+        }
+      }
+    ]
+  },
+  "chest_items_small@dd_container.item_data": {
+    "$collection_name": "container_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_4",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_4",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_5",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_5",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_6",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_6",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_7",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_7",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_8",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_8",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_9",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_9",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_10",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_10",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_11",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_11",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_12",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_12",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_13",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_13",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_14",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_14",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_15",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_15",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_16",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_16",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_17",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_17",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_18",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_18",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_19",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_19",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_20",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_20",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_21",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_21",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_22",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_22",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_23",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_23",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_24",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_24",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_25",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_25",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_26",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_small_slot_26",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t26"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3 + #c4 + #c5 + #c6 + #c7 + #c8 + #c9 + #c10 + #c11 + #c12 + #c13 + #c14 + #c15 + #c16 + #c17 + #c18 + #c19 + #c20 + #c21 + #c22 + #c23 + #c24 + #c25 + #c26)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3 + #t4 + #t5 + #t6 + #t7 + #t8 + #t9 + #t10 + #t11 + #t12 + #t13 + #t14 + #t15 + #t16 + #t17 + #t18 + #t19 + #t20 + #t21 + #t22 + #t23 + #t24 + #t25 + #t26)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "chest_small_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "chest_small_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "chest_small_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "chest_small_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      },
+      {
+        "chest_small_slot_4@dd_container.selected_item_durability": {
+          "collection_index": 4
+        }
+      },
+      {
+        "chest_small_slot_5@dd_container.selected_item_durability": {
+          "collection_index": 5
+        }
+      },
+      {
+        "chest_small_slot_6@dd_container.selected_item_durability": {
+          "collection_index": 6
+        }
+      },
+      {
+        "chest_small_slot_7@dd_container.selected_item_durability": {
+          "collection_index": 7
+        }
+      },
+      {
+        "chest_small_slot_8@dd_container.selected_item_durability": {
+          "collection_index": 8
+        }
+      },
+      {
+        "chest_small_slot_9@dd_container.selected_item_durability": {
+          "collection_index": 9
+        }
+      },
+      {
+        "chest_small_slot_10@dd_container.selected_item_durability": {
+          "collection_index": 10
+        }
+      },
+      {
+        "chest_small_slot_11@dd_container.selected_item_durability": {
+          "collection_index": 11
+        }
+      },
+      {
+        "chest_small_slot_12@dd_container.selected_item_durability": {
+          "collection_index": 12
+        }
+      },
+      {
+        "chest_small_slot_13@dd_container.selected_item_durability": {
+          "collection_index": 13
+        }
+      },
+      {
+        "chest_small_slot_14@dd_container.selected_item_durability": {
+          "collection_index": 14
+        }
+      },
+      {
+        "chest_small_slot_15@dd_container.selected_item_durability": {
+          "collection_index": 15
+        }
+      },
+      {
+        "chest_small_slot_16@dd_container.selected_item_durability": {
+          "collection_index": 16
+        }
+      },
+      {
+        "chest_small_slot_17@dd_container.selected_item_durability": {
+          "collection_index": 17
+        }
+      },
+      {
+        "chest_small_slot_18@dd_container.selected_item_durability": {
+          "collection_index": 18
+        }
+      },
+      {
+        "chest_small_slot_19@dd_container.selected_item_durability": {
+          "collection_index": 19
+        }
+      },
+      {
+        "chest_small_slot_20@dd_container.selected_item_durability": {
+          "collection_index": 20
+        }
+      },
+      {
+        "chest_small_slot_21@dd_container.selected_item_durability": {
+          "collection_index": 21
+        }
+      },
+      {
+        "chest_small_slot_22@dd_container.selected_item_durability": {
+          "collection_index": 22
+        }
+      },
+      {
+        "chest_small_slot_23@dd_container.selected_item_durability": {
+          "collection_index": 23
+        }
+      },
+      {
+        "chest_small_slot_24@dd_container.selected_item_durability": {
+          "collection_index": 24
+        }
+      },
+      {
+        "chest_small_slot_25@dd_container.selected_item_durability": {
+          "collection_index": 25
+        }
+      },
+      {
+        "chest_small_slot_26@dd_container.selected_item_durability": {
+          "collection_index": 26
+        }
+      }
+    ]
+  },
+  "chest_items_large@dd_container.item_data": {
+    "$collection_name": "container_items",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_0",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_0",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t0"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_1",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_1",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t1"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_2",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_2",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t2"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_3",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_3",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t3"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_4",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_4",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t4"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_5",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_5",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t5"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_6",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_6",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t6"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_7",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_7",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t7"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_8",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_8",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t8"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_9",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_9",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t9"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_10",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_10",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t10"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_11",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_11",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t11"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_12",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_12",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t12"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_13",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_13",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t13"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_14",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_14",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t14"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_15",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_15",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t15"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_16",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_16",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t16"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_17",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_17",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t17"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_18",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_18",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t18"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_19",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_19",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t19"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_20",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_20",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t20"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_21",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_21",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t21"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_22",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_22",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t22"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_23",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_23",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t23"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_24",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_24",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t24"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_25",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_25",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t25"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_26",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_26",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t26"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_27",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c27"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_27",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t27"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_28",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c28"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_28",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t28"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_29",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c29"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_29",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t29"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_30",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c30"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_30",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t30"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_31",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c31"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_31",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t31"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_32",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c32"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_32",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t32"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_33",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c33"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_33",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t33"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_34",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c34"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_34",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t34"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_35",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c35"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_35",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t35"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_36",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c36"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_36",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t36"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_37",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c37"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_37",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t37"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_38",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c38"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_38",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t38"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_39",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c39"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_39",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t39"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_40",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c40"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_40",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t40"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_41",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c41"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_41",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t41"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_42",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c42"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_42",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t42"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_43",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c43"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_43",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t43"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_44",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c44"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_44",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t44"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_45",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c45"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_45",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t45"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_46",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c46"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_46",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t46"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_47",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c47"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_47",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t47"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_48",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c48"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_48",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t48"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_49",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c49"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_49",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t49"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_50",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c50"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_50",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t50"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_51",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c51"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_51",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t51"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_52",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c52"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_52",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t52"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_53",
+        "source_property_name": "#selected_item_durability_current_amount",
+        "target_property_name": "#c53"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "chest_large_slot_53",
+        "source_property_name": "#selected_item_durability_total_amount",
+        "target_property_name": "#t53"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#c0 + #c1 + #c2 + #c3 + #c4 + #c5 + #c6 + #c7 + #c8 + #c9 + #c10 + #c11 + #c12 + #c13 + #c14 + #c15 + #c16 + #c17 + #c18 + #c19 + #c20 + #c21 + #c22 + #c23 + #c24 + #c25 + #c26 + #c27 + #c28 + #c29 + #c30 + #c31 + #c32 + #c33 + #c34 + #c35 + #c36 + #c37 + #c38 + #c39 + #c40 + #c41 + #c42 + #c43 + #c44 + #c45 + #c46 + #c47 + #c48 + #c49 + #c50 + #c51 + #c52 + #c53)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#t0 + #t1 + #t2 + #t3 + #t4 + #t5 + #t6 + #t7 + #t8 + #t9 + #t10 + #t11 + #t12 + #t13 + #t14 + #t15 + #t16 + #t17 + #t18 + #t19 + #t20 + #t21 + #t22 + #t23 + #t24 + #t25 + #t26 + #t27 + #t28 + #t29 + #t30 + #t31 + #t32 + #t33 + #t34 + #t35 + #t36 + #t37 + #t38 + #t39 + #t40 + #t41 + #t42 + #t43 + #t44 + #t45 + #t46 + #t47 + #t48 + #t49 + #t50 + #t51 + #t52 + #t53)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ],
+    "controls": [
+      {
+        "chest_large_slot_0@dd_container.selected_item_durability": {
+          "collection_index": 0
+        }
+      },
+      {
+        "chest_large_slot_1@dd_container.selected_item_durability": {
+          "collection_index": 1
+        }
+      },
+      {
+        "chest_large_slot_2@dd_container.selected_item_durability": {
+          "collection_index": 2
+        }
+      },
+      {
+        "chest_large_slot_3@dd_container.selected_item_durability": {
+          "collection_index": 3
+        }
+      },
+      {
+        "chest_large_slot_4@dd_container.selected_item_durability": {
+          "collection_index": 4
+        }
+      },
+      {
+        "chest_large_slot_5@dd_container.selected_item_durability": {
+          "collection_index": 5
+        }
+      },
+      {
+        "chest_large_slot_6@dd_container.selected_item_durability": {
+          "collection_index": 6
+        }
+      },
+      {
+        "chest_large_slot_7@dd_container.selected_item_durability": {
+          "collection_index": 7
+        }
+      },
+      {
+        "chest_large_slot_8@dd_container.selected_item_durability": {
+          "collection_index": 8
+        }
+      },
+      {
+        "chest_large_slot_9@dd_container.selected_item_durability": {
+          "collection_index": 9
+        }
+      },
+      {
+        "chest_large_slot_10@dd_container.selected_item_durability": {
+          "collection_index": 10
+        }
+      },
+      {
+        "chest_large_slot_11@dd_container.selected_item_durability": {
+          "collection_index": 11
+        }
+      },
+      {
+        "chest_large_slot_12@dd_container.selected_item_durability": {
+          "collection_index": 12
+        }
+      },
+      {
+        "chest_large_slot_13@dd_container.selected_item_durability": {
+          "collection_index": 13
+        }
+      },
+      {
+        "chest_large_slot_14@dd_container.selected_item_durability": {
+          "collection_index": 14
+        }
+      },
+      {
+        "chest_large_slot_15@dd_container.selected_item_durability": {
+          "collection_index": 15
+        }
+      },
+      {
+        "chest_large_slot_16@dd_container.selected_item_durability": {
+          "collection_index": 16
+        }
+      },
+      {
+        "chest_large_slot_17@dd_container.selected_item_durability": {
+          "collection_index": 17
+        }
+      },
+      {
+        "chest_large_slot_18@dd_container.selected_item_durability": {
+          "collection_index": 18
+        }
+      },
+      {
+        "chest_large_slot_19@dd_container.selected_item_durability": {
+          "collection_index": 19
+        }
+      },
+      {
+        "chest_large_slot_20@dd_container.selected_item_durability": {
+          "collection_index": 20
+        }
+      },
+      {
+        "chest_large_slot_21@dd_container.selected_item_durability": {
+          "collection_index": 21
+        }
+      },
+      {
+        "chest_large_slot_22@dd_container.selected_item_durability": {
+          "collection_index": 22
+        }
+      },
+      {
+        "chest_large_slot_23@dd_container.selected_item_durability": {
+          "collection_index": 23
+        }
+      },
+      {
+        "chest_large_slot_24@dd_container.selected_item_durability": {
+          "collection_index": 24
+        }
+      },
+      {
+        "chest_large_slot_25@dd_container.selected_item_durability": {
+          "collection_index": 25
+        }
+      },
+      {
+        "chest_large_slot_26@dd_container.selected_item_durability": {
+          "collection_index": 26
+        }
+      },
+      {
+        "chest_large_slot_27@dd_container.selected_item_durability": {
+          "collection_index": 27
+        }
+      },
+      {
+        "chest_large_slot_28@dd_container.selected_item_durability": {
+          "collection_index": 28
+        }
+      },
+      {
+        "chest_large_slot_29@dd_container.selected_item_durability": {
+          "collection_index": 29
+        }
+      },
+      {
+        "chest_large_slot_30@dd_container.selected_item_durability": {
+          "collection_index": 30
+        }
+      },
+      {
+        "chest_large_slot_31@dd_container.selected_item_durability": {
+          "collection_index": 31
+        }
+      },
+      {
+        "chest_large_slot_32@dd_container.selected_item_durability": {
+          "collection_index": 32
+        }
+      },
+      {
+        "chest_large_slot_33@dd_container.selected_item_durability": {
+          "collection_index": 33
+        }
+      },
+      {
+        "chest_large_slot_34@dd_container.selected_item_durability": {
+          "collection_index": 34
+        }
+      },
+      {
+        "chest_large_slot_35@dd_container.selected_item_durability": {
+          "collection_index": 35
+        }
+      },
+      {
+        "chest_large_slot_36@dd_container.selected_item_durability": {
+          "collection_index": 36
+        }
+      },
+      {
+        "chest_large_slot_37@dd_container.selected_item_durability": {
+          "collection_index": 37
+        }
+      },
+      {
+        "chest_large_slot_38@dd_container.selected_item_durability": {
+          "collection_index": 38
+        }
+      },
+      {
+        "chest_large_slot_39@dd_container.selected_item_durability": {
+          "collection_index": 39
+        }
+      },
+      {
+        "chest_large_slot_40@dd_container.selected_item_durability": {
+          "collection_index": 40
+        }
+      },
+      {
+        "chest_large_slot_41@dd_container.selected_item_durability": {
+          "collection_index": 41
+        }
+      },
+      {
+        "chest_large_slot_42@dd_container.selected_item_durability": {
+          "collection_index": 42
+        }
+      },
+      {
+        "chest_large_slot_43@dd_container.selected_item_durability": {
+          "collection_index": 43
+        }
+      },
+      {
+        "chest_large_slot_44@dd_container.selected_item_durability": {
+          "collection_index": 44
+        }
+      },
+      {
+        "chest_large_slot_45@dd_container.selected_item_durability": {
+          "collection_index": 45
+        }
+      },
+      {
+        "chest_large_slot_46@dd_container.selected_item_durability": {
+          "collection_index": 46
+        }
+      },
+      {
+        "chest_large_slot_47@dd_container.selected_item_durability": {
+          "collection_index": 47
+        }
+      },
+      {
+        "chest_large_slot_48@dd_container.selected_item_durability": {
+          "collection_index": 48
+        }
+      },
+      {
+        "chest_large_slot_49@dd_container.selected_item_durability": {
+          "collection_index": 49
+        }
+      },
+      {
+        "chest_large_slot_50@dd_container.selected_item_durability": {
+          "collection_index": 50
+        }
+      },
+      {
+        "chest_large_slot_51@dd_container.selected_item_durability": {
+          "collection_index": 51
+        }
+      },
+      {
+        "chest_large_slot_52@dd_container.selected_item_durability": {
+          "collection_index": 52
+        }
+      },
+      {
+        "chest_large_slot_53@dd_container.selected_item_durability": {
+          "collection_index": 53
+        }
+      }
+    ]
+  },
+  "crafting_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "craft_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "crafting_input_items",
+          "controls": [
+            {
+              "craft_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            },
+            {
+              "craft_in_1@dd_container.selected_item_durability": {
+                "collection_index": 1
+              }
+            },
+            {
+              "craft_in_2@dd_container.selected_item_durability": {
+                "collection_index": 2
+              }
+            },
+            {
+              "craft_in_3@dd_container.selected_item_durability": {
+                "collection_index": 3
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_1",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c1"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_1",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t1"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_2",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c2"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_2",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t2"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_3",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c3"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_in_3",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t3"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#c0 + #c1 + #c2 + #c3)",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t0 + #t1 + #t2 + #t3)",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "craft_out_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "crafting_output_items",
+          "controls": [
+            {
+              "craft_out_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_out_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "craft_out_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "craft_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#craft_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "craft_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#craft_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "craft_out_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#craft_out_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "craft_out_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#craft_out_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#craft_in_dc + #craft_out_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#craft_in_dt + #craft_out_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "anvil_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "anvil_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "anvil_input_items",
+          "controls": [
+            {
+              "anvil_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "anvil_mat_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "anvil_material_items",
+          "controls": [
+            {
+              "anvil_mat_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_mat_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_mat_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "anvil_res_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "anvil_result_items",
+          "controls": [
+            {
+              "anvil_res_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_res_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "anvil_res_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#anvil_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#anvil_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_mat_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#anvil_mat_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_mat_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#anvil_mat_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_res_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#anvil_res_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "anvil_res_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#anvil_res_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#anvil_in_dc + #anvil_mat_dc + #anvil_res_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#anvil_in_dt + #anvil_mat_dt + #anvil_res_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "grindstone_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "grind_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "grindstone_input_items",
+          "controls": [
+            {
+              "grind_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "grind_add_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "grindstone_additional_items",
+          "controls": [
+            {
+              "grind_add_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_add_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_add_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "grind_res_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "grindstone_result_items",
+          "controls": [
+            {
+              "grind_res_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_res_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "grind_res_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#grind_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#grind_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_add_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#grind_add_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_add_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#grind_add_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_res_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#grind_res_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "grind_res_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#grind_res_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#grind_in_dc + #grind_add_dc + #grind_res_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#grind_in_dt + #grind_add_dt + #grind_res_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "smithing_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "smith_tpl_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "smithing_table_template_items",
+          "controls": [
+            {
+              "smith_tpl_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_tpl_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_tpl_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "smith_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "smithing_table_input_items",
+          "controls": [
+            {
+              "smith_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "smith_mat_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "smithing_table_material_items",
+          "controls": [
+            {
+              "smith_mat_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_mat_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_mat_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "smith_res_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "smithing_table_result_items",
+          "controls": [
+            {
+              "smith_res_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_res_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "smith_res_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_tpl_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#smith_tpl_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_tpl_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#smith_tpl_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#smith_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#smith_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_mat_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#smith_mat_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_mat_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#smith_mat_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_res_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#smith_res_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "smith_res_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#smith_res_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#smith_tpl_dc + #smith_in_dc + #smith_mat_dc + #smith_res_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#smith_tpl_dt + #smith_in_dt + #smith_mat_dt + #smith_res_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "enchanting_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "ench_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "enchanting_input_items",
+          "controls": [
+            {
+              "ench_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "ench_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "ench_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "ench_lap_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "enchanting_lapis_items",
+          "controls": [
+            {
+              "ench_lap_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "ench_lap_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "ench_lap_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "ench_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#ench_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "ench_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#ench_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "ench_lap_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#ench_lap_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "ench_lap_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#ench_lap_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#ench_in_dc + #ench_lap_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#ench_in_dt + #ench_lap_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "furnace_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "furn_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "furnace_ingredient_items",
+          "controls": [
+            {
+              "furn_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "furn_fuel_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "furnace_fuel_items",
+          "controls": [
+            {
+              "furn_fuel_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_fuel_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_fuel_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "furn_out_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "furnace_output_items",
+          "controls": [
+            {
+              "furn_out_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_out_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "furn_out_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#furn_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#furn_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_fuel_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#furn_fuel_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_fuel_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#furn_fuel_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_out_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#furn_out_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "furn_out_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#furn_out_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#furn_in_dc + #furn_fuel_dc + #furn_out_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#furn_in_dt + #furn_fuel_dt + #furn_out_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "brewing_items": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "brew_in_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "brewing_input_item",
+          "controls": [
+            {
+              "brew_in_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_in_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_in_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "brew_fuel_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "brewing_fuel_item",
+          "controls": [
+            {
+              "brew_fuel_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_fuel_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_fuel_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#c0",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "#t0",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      },
+      {
+        "brew_res_sub": {
+          "type": "collection_panel",
+          "size": [
+            0,
+            0
+          ],
+          "collection_name": "brewing_result_items",
+          "controls": [
+            {
+              "brew_res_0@dd_container.selected_item_durability": {
+                "collection_index": 0
+              }
+            },
+            {
+              "brew_res_1@dd_container.selected_item_durability": {
+                "collection_index": 1
+              }
+            },
+            {
+              "brew_res_2@dd_container.selected_item_durability": {
+                "collection_index": 2
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_0",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_0",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t0"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_1",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c1"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_1",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t1"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_2",
+              "source_property_name": "#selected_item_durability_current_amount",
+              "target_property_name": "#c2"
+            },
+            {
+              "binding_type": "view",
+              "source_control_name": "brew_res_2",
+              "source_property_name": "#selected_item_durability_total_amount",
+              "target_property_name": "#t2"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#c0 + #c1 + #c2)",
+              "target_property_name": "#dc"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#t0 + #t1 + #t2)",
+              "target_property_name": "#dt"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_in_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#brew_in_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_in_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#brew_in_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_fuel_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#brew_fuel_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_fuel_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#brew_fuel_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_res_sub",
+        "source_property_name": "#dc",
+        "target_property_name": "#brew_res_dc"
+      },
+      {
+        "binding_type": "view",
+        "source_control_name": "brew_res_sub",
+        "source_property_name": "#dt",
+        "target_property_name": "#brew_res_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#brew_in_dc + #brew_fuel_dc + #brew_res_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#brew_in_dt + #brew_fuel_dt + #brew_res_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  },
+  "data": {
+    "visible": false,
+    "type": "panel",
+    "$is_inventory_screen|default": false,
+    "$is_chest_screen|default": false,
+    "$is_large_chest|default": false,
+    "$is_anvil_screen|default": false,
+    "$is_grindstone_screen|default": false,
+    "$is_smithing_screen|default": false,
+    "$is_enchanting_screen|default": false,
+    "$is_furnace_screen|default": false,
+    "$is_brewing_screen|default": false,
+    "$use_combined_hotbar_and_inventory|default": false,
+    "property_bag": {
+      "#item_durability_current_amount": 0,
+      "#item_durability_total_amount": 0,
+      "#armor_dc": 0,
+      "#armor_dt": 0,
+      "#offhand_dc": 0,
+      "#offhand_dt": 0,
+      "#inv_dc": 0,
+      "#inv_dt": 0,
+      "#inv_pocket_dc": 0,
+      "#inv_pocket_dt": 0,
+      "#hotbar_dc": 0,
+      "#hotbar_dt": 0,
+      "#chest_s_dc": 0,
+      "#chest_s_dt": 0,
+      "#chest_l_dc": 0,
+      "#chest_l_dt": 0,
+      "#craft_dc": 0,
+      "#craft_dt": 0,
+      "#anvil_dc": 0,
+      "#anvil_dt": 0,
+      "#grind_dc": 0,
+      "#grind_dt": 0,
+      "#smith_dc": 0,
+      "#smith_dt": 0,
+      "#ench_dc": 0,
+      "#ench_dt": 0,
+      "#furn_dc": 0,
+      "#furn_dt": 0,
+      "#brew_dc": 0,
+      "#brew_dt": 0
+    },
+    "controls": [
+      {
+        "armor_items@dd_container.armor_items": {
+          "ignored": "(not $is_inventory_screen)"
+        }
+      },
+      {
+        "offhand_items@dd_container.offhand_items": {
+          "ignored": "(not $is_inventory_screen)"
+        }
+      },
+      {
+        "crafting_items@dd_container.crafting_items": {
+          "ignored": "(not $is_inventory_screen)"
+        }
+      },
+      {
+        "inventory_items_pocket@dd_container.inventory_items_pocket": {
+          "ignored": "(not $use_combined_hotbar_and_inventory)"
+        }
+      },
+      {
+        "inventory_items@dd_container.inventory_items": {
+          "ignored": "$use_combined_hotbar_and_inventory"
+        }
+      },
+      {
+        "hotbar_items@dd_container.hotbar_items": {
+          "ignored": "$use_combined_hotbar_and_inventory"
+        }
+      },
+      {
+        "chest_items_small@dd_container.chest_items_small": {
+          "ignored": "((not $is_chest_screen) or $is_large_chest)"
+        }
+      },
+      {
+        "chest_items_large@dd_container.chest_items_large": {
+          "ignored": "(not $is_large_chest)"
+        }
+      },
+      {
+        "anvil_items@dd_container.anvil_items": {
+          "ignored": "(not $is_anvil_screen)"
+        }
+      },
+      {
+        "grindstone_items@dd_container.grindstone_items": {
+          "ignored": "(not $is_grindstone_screen)"
+        }
+      },
+      {
+        "smithing_items@dd_container.smithing_items": {
+          "ignored": "(not $is_smithing_screen)"
+        }
+      },
+      {
+        "enchanting_items@dd_container.enchanting_items": {
+          "ignored": "(not $is_enchanting_screen)"
+        }
+      },
+      {
+        "furnace_items@dd_container.furnace_items": {
+          "ignored": "(not $is_furnace_screen)"
+        }
+      },
+      {
+        "brewing_items@dd_container.brewing_items": {
+          "ignored": "(not $is_brewing_screen)"
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "armor_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#armor_dc"
+      },
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "armor_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#armor_dt"
+      },
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "offhand_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#offhand_dc"
+      },
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "offhand_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#offhand_dt"
+      },
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "crafting_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#craft_dc"
+      },
+      {
+        "ignored": "(not $is_inventory_screen)",
+        "binding_type": "view",
+        "source_control_name": "crafting_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#craft_dt"
+      },
+      {
+        "ignored": "(not $use_combined_hotbar_and_inventory)",
+        "binding_type": "view",
+        "source_control_name": "inventory_items_pocket",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#inv_pocket_dc"
+      },
+      {
+        "ignored": "(not $use_combined_hotbar_and_inventory)",
+        "binding_type": "view",
+        "source_control_name": "inventory_items_pocket",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#inv_pocket_dt"
+      },
+      {
+        "ignored": "$use_combined_hotbar_and_inventory",
+        "binding_type": "view",
+        "source_control_name": "inventory_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#inv_dc"
+      },
+      {
+        "ignored": "$use_combined_hotbar_and_inventory",
+        "binding_type": "view",
+        "source_control_name": "inventory_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#inv_dt"
+      },
+      {
+        "ignored": "$use_combined_hotbar_and_inventory",
+        "binding_type": "view",
+        "source_control_name": "hotbar_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#hotbar_dc"
+      },
+      {
+        "ignored": "$use_combined_hotbar_and_inventory",
+        "binding_type": "view",
+        "source_control_name": "hotbar_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#hotbar_dt"
+      },
+      {
+        "ignored": "((not $is_chest_screen) or $is_large_chest)",
+        "binding_type": "view",
+        "source_control_name": "chest_items_small",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#chest_s_dc"
+      },
+      {
+        "ignored": "((not $is_chest_screen) or $is_large_chest)",
+        "binding_type": "view",
+        "source_control_name": "chest_items_small",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#chest_s_dt"
+      },
+      {
+        "ignored": "(not $is_large_chest)",
+        "binding_type": "view",
+        "source_control_name": "chest_items_large",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#chest_l_dc"
+      },
+      {
+        "ignored": "(not $is_large_chest)",
+        "binding_type": "view",
+        "source_control_name": "chest_items_large",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#chest_l_dt"
+      },
+      {
+        "ignored": "(not $is_anvil_screen)",
+        "binding_type": "view",
+        "source_control_name": "anvil_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#anvil_dc"
+      },
+      {
+        "ignored": "(not $is_anvil_screen)",
+        "binding_type": "view",
+        "source_control_name": "anvil_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#anvil_dt"
+      },
+      {
+        "ignored": "(not $is_grindstone_screen)",
+        "binding_type": "view",
+        "source_control_name": "grindstone_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#grind_dc"
+      },
+      {
+        "ignored": "(not $is_grindstone_screen)",
+        "binding_type": "view",
+        "source_control_name": "grindstone_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#grind_dt"
+      },
+      {
+        "ignored": "(not $is_smithing_screen)",
+        "binding_type": "view",
+        "source_control_name": "smithing_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#smith_dc"
+      },
+      {
+        "ignored": "(not $is_smithing_screen)",
+        "binding_type": "view",
+        "source_control_name": "smithing_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#smith_dt"
+      },
+      {
+        "ignored": "(not $is_enchanting_screen)",
+        "binding_type": "view",
+        "source_control_name": "enchanting_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#ench_dc"
+      },
+      {
+        "ignored": "(not $is_enchanting_screen)",
+        "binding_type": "view",
+        "source_control_name": "enchanting_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#ench_dt"
+      },
+      {
+        "ignored": "(not $is_furnace_screen)",
+        "binding_type": "view",
+        "source_control_name": "furnace_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#furn_dc"
+      },
+      {
+        "ignored": "(not $is_furnace_screen)",
+        "binding_type": "view",
+        "source_control_name": "furnace_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#furn_dt"
+      },
+      {
+        "ignored": "(not $is_brewing_screen)",
+        "binding_type": "view",
+        "source_control_name": "brewing_items",
+        "source_property_name": "#item_durability_current_amount",
+        "target_property_name": "#brew_dc"
+      },
+      {
+        "ignored": "(not $is_brewing_screen)",
+        "binding_type": "view",
+        "source_control_name": "brewing_items",
+        "source_property_name": "#item_durability_total_amount",
+        "target_property_name": "#brew_dt"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hotbar_dc + #inv_dc + #inv_pocket_dc + #armor_dc + #offhand_dc + #craft_dc + #chest_s_dc + #chest_l_dc + #anvil_dc + #grind_dc + #smith_dc + #ench_dc + #furn_dc + #brew_dc)",
+        "target_property_name": "#item_durability_current_amount"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#hotbar_dt + #inv_dt + #inv_pocket_dt + #armor_dt + #offhand_dt + #craft_dt + #chest_s_dt + #chest_l_dt + #anvil_dt + #grind_dt + #smith_dt + #ench_dt + #furn_dt + #brew_dt)",
+        "target_property_name": "#item_durability_total_amount"
+      }
+    ]
+  }
+}

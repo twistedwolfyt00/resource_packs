@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:zoglin",
+      "materials": {
+        "default": "zoglin",
+        "emissive": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/zoglin/zoglin",
+        "baby": "textures/entity/zoglin/zoglin_baby",
+        "hitbox": "textures/entity/baku_hitbox/mob_hitbox"
+      },
+      "geometry": {
+        "default": "geometry.hoglin",
+        "baby": "geometry.hoglin.baby",
+        "hitbox": "geometry.baku_hostile_box.zoglin"
+      },
+      "animations": {
+        "walk": "animation.hoglin.walk",
+        "look_at_target": "animation.hoglin.look_at_target",
+        "attack": "animation.hoglin.attack",
+        "hoglin_baby_scaling": "animation.hoglin.baby_scaling",
+        "baku_baby_scale": "animation.baku_hitbox.hostile_baby_scale"
+      },
+      "scripts": {
+        "scale": "query.is_baby ? 2.0 : 1.0",
+        "pre_animation": [
+          "variable.tcos_right_side = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.tcos_left_side = -variable.tcos_right_side;",
+          "variable.attack_head_rot = Math.sin(variable.attack_time * 180.0) * -37.3;"
+        ],
+        "animate": [
+          "walk",
+          "look_at_target",
+          {
+            "attack": "variable.has_target && variable.attack_time >= 0.0"
+          },
+          "baku_baby_scale"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.zoglin.v2",
+        {
+          "controller.render.baku_hitbox": "!query.is_invisible && !query.is_in_ui"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_zoglin"
+      }
+    }
+  }
+}

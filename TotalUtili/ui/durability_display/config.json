@@ -1,0 +1,14 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Durabilidad: opciones
+// Qué hace: Números o porcentaje, y texto con color.
+// Origen:   CraftStudio
+// ==================================================================
+{
+  "namespace": "dd_config",
+
+  // $use_percentage: true = porcentaje, false = números
+  "settings": {
+    "$use_percentage": false,
+    "$use_colored_text": true
+  }
+}

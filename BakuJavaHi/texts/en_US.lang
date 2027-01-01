@@ -1,0 +1,10 @@
+pack.name=Baku Java Hitbox PRO v3.4.0
+pack.subpack.on=DEFAULT: Red Hitboxes (Players + Mobs)
+pack.subpack.box_only=Mode: Hitbox Only
+pack.subpack.no_ray=Mode: Hitbox + Eye (No Look-Ray)
+pack.subpack.lime=Box Color: Lime Green
+pack.subpack.yellow=Box Color: Yellow
+pack.subpack.cyan=Box Color: Cyan
+pack.description=Original Java-style visual hitboxes for players and 44 mobs. Red by default. Created by Baku.
+pack.subpack.starter=Player Only (INTENTIONALLY hides all mobs)
+pack.subpack.white=Box Color: White

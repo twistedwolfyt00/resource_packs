@@ -1,0 +1,30 @@
+{
+  "panel": {
+    "$use_combined_hotbar_and_inventory": true
+  },
+  "ender_chest_panel": {
+    "$is_chest_screen": true
+  },
+  "small_chest_panel": {
+    "$is_chest_screen": true
+  },
+  "large_chest_panel": {
+    "$is_chest_screen": true,
+    "$is_large_chest": true
+  },
+  "shulker_box_panel": {
+    "$is_chest_screen": true
+  },
+  "barrel_panel": {
+    "$is_chest_screen": true
+  },
+  "hopper_panel": {
+    "$is_chest_screen": true
+  },
+  "dispenser_panel": {
+    "$is_chest_screen": true
+  },
+  "dropper_panel": {
+    "$is_chest_screen": true
+  }
+}

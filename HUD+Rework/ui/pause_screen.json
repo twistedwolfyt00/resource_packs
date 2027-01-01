@@ -1,0 +1,101 @@
+{
+  "pause_screen@common.base_screen": {
+    "variables": [
+      {
+        "requires": "$ignore_edu_pause",
+        "$screen_content": "pause_layout.pause_screen_root",
+        "$screen_bg_content": "pause_layout.screen_background"
+      },
+      {
+        "requires": "(not $ignore_edu_pause)",
+        "$screen_content": "edu_pause.pause_screen_content"
+      }
+    ],
+    "$use_loading_bars": false
+  },
+  "menu_background@pause.transparent_background": {
+    "controls": [
+      {
+        "button_panel": {
+          "type": "stack_panel",
+          "size": [
+            "100% - 8px",
+            "100%c"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "controls": [
+            {
+              "return_to_game_button@pause.return_to_game_button": {}
+            },
+            {
+              "return@pause.vertical_padding": {}
+            },
+            {
+              "realms_stories_button_panel@pause.realms_stories_button_panel": {}
+            },
+            {
+              "realms_stories@pause.vertical_padding": {
+                "bindings": [
+                  {
+                    "binding_name": "#is_realm_level",
+                    "binding_name_override": "#visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            },
+            {
+              "settings_button@pause.settings_button": {}
+            },
+            {
+              "settings@pause.vertical_padding": {}
+            },
+            {
+              "buy_button@pause.buy_button": {}
+            },
+            {
+              "buy@pause.vertical_padding": {
+                "bindings": [
+                  {
+                    "binding_name": "#is_trial_version",
+                    "binding_name_override": "#visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            },
+            {
+              "store_button_panel@pause.store_button_panel": {}
+            },
+            {
+              "server@pause.vertical_padding": {
+                "ignored": "$is_secondary_client",
+                "bindings": [
+                  {
+                    "binding_name": "#store_button_visible",
+                    "binding_name_override": "#visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            },
+            {
+              "quit_button@pause.quit_button": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "quit_button@pause_layout.quit_confirm_button_template": {
+    "$toggle_view_binding_name": "open_qd",
+    "$button_text": "pauseScreen.quit",
+    "size": [
+      "100%",
+      28
+    ],
+    "$toggle_group_forced_index": 1,
+    "$hover_texture": "textures/ui/button_borderless_light"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hb": {
+      "loop": true,
+      "bones": {
+        "ray": {
+          "rotation": [ "query.target_x_rotation", "query.target_y_rotation", 0.0 ],
+          "position": [ 0.0, "query.is_sneaking ? -4.25 : 0.0", 0.0 ]
+        },
+        "hb": {
+          "rotation": [ 0, "-query.body_y_rotation", 0 ]
+        }
+      }
+    },
+    "animation.hb_box": {
+      "loop": true,
+      "bones": {
+        "hb": {
+          "rotation": [ 0, "-query.body_y_rotation", 0 ]
+        }
+      }
+    },
+    "animation.hb_static": {
+      "loop": true,
+      "bones": {
+        "hb": {
+          "rotation": [ 0, 0, 0 ]
+        }
+      }
+    }
+  }
+}

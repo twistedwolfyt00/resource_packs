@@ -1,0 +1,20 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Animaciones
+// Qué hace: Plantilla de animación por fotogramas que usa la barra XP.
+// Origen:   Bruhh69
+// ==================================================================
+{
+  "namespace": "helpers",
+  "ui_anim_fb": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "fps": "",
+    "reversible": false,
+    "easing": "linear",
+    "frame_count": "",
+    "frame_step": ""
+  }
+}

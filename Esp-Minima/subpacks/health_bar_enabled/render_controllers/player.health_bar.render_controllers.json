@@ -1,0 +1,70 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.player.health_bar_frame": {
+      "geometry": "Geometry.health_bar",
+      "materials": [
+        { "*": "Material.health_bar" }
+      ],
+      "textures": [
+        "Texture.health_bar"
+      ],
+      "part_visibility": [
+        { "health_bar_root": "query.is_alive" },
+        { "heart_bg_0": "query.is_alive" },
+        { "heart_bg_1": "query.is_alive" },
+        { "heart_bg_2": "query.is_alive" },
+        { "heart_bg_3": "query.is_alive" },
+        { "heart_bg_4": "query.is_alive" },
+        { "heart_bg_5": "query.is_alive" },
+        { "heart_bg_6": "query.is_alive" },
+        { "heart_bg_7": "query.is_alive" },
+        { "heart_bg_8": "query.is_alive" },
+        { "heart_bg_9": "query.is_alive" },
+        { "heart_0": false },
+        { "heart_1": false },
+        { "heart_2": false },
+        { "heart_3": false },
+        { "heart_4": false },
+        { "heart_5": false },
+        { "heart_6": false },
+        { "heart_7": false },
+        { "heart_8": false },
+        { "heart_9": false }
+      ]
+    },
+
+    "controller.render.player.health_bar_fill": {
+      "geometry": "Geometry.health_bar",
+      "materials": [
+        { "*": "Material.health_bar" }
+      ],
+      "textures": [
+        "Texture.health_bar"
+      ],
+      "part_visibility": [
+        { "health_bar_root": true },
+        { "heart_bg_0": false },
+        { "heart_bg_1": false },
+        { "heart_bg_2": false },
+        { "heart_bg_3": false },
+        { "heart_bg_4": false },
+        { "heart_bg_5": false },
+        { "heart_bg_6": false },
+        { "heart_bg_7": false },
+        { "heart_bg_8": false },
+        { "heart_bg_9": false },
+        { "heart_0": "query.health > 0" },
+        { "heart_1": "query.health > 2" },
+        { "heart_2": "query.health > 4" },
+        { "heart_3": "query.health > 6" },
+        { "heart_4": "query.health > 8" },
+        { "heart_5": "query.health > 10" },
+        { "heart_6": "query.health > 12" },
+        { "heart_7": "query.health > 14" },
+        { "heart_8": "query.health > 16" },
+        { "heart_9": "query.health > 18" }
+      ]
+    }
+  }
+}

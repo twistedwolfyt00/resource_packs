@@ -1,0 +1,2 @@
+v3.4.0: Removed optional min_engine_version from all 45 client entity definitions. Fresh pack identity, explicit global/world scope, invisible entity filter. Models, textures and animation files unchanged. No dynamic aim.
+3.3.0: updated engine selection to 1.26.70; separate opaque player hitbox texture and controller; removed old player overlay animation routing; preserved mob overlays and eight modes. Player hitbox is a standing-size visual approximation.

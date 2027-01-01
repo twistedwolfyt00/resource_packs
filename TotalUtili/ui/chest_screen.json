@@ -1,0 +1,14 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Cofres (clásica)
+// Qué hace: Indica a los módulos que es un cofre pequeño o grande.
+// Origen:   CraftStudio
+// ==================================================================
+{
+  "small_chest_panel": {
+    "$is_chest_screen": true
+  },
+  "large_chest_panel": {
+    "$is_chest_screen": true,
+    "$is_large_chest": true
+  }
+}

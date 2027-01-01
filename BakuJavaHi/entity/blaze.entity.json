@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:blaze",
+      "materials": {
+        "body": "blaze_body",
+        "head": "blaze_head",
+        "emissive": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/blaze",
+        "hitbox": "textures/entity/baku_hitbox/mob_hitbox"
+      },
+      "geometry": {
+        "default": "geometry.blaze",
+        "hitbox": "geometry.baku_hostile_box.blaze"
+      },
+      "animations": {
+        "look_at_target": "animation.common.look_at_target",
+        "move": "animation.blaze.move"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.blaze.move"
+        },
+        {
+          "flame": "controller.animation.blaze.flame"
+        }
+      ],
+      "particle_effects": {
+        "charged_flames": "minecraft:mobflame_emitter"
+      },
+      "render_controllers": [
+        "controller.render.blaze",
+        {
+          "controller.render.baku_hitbox": "!query.is_invisible && !query.is_in_ui"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_blaze"
+      }
+    }
+  }
+}

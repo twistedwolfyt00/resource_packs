@@ -1,0 +1,53 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.player.health_bar": {
+      "loop": true,
+      "bones": {
+        "health_bar_root": {
+          "position": [
+            "(query.health / query.max_health < 0.3) ? math.sin(query.life_time * 25.0) * 0.15 * (1.0 - query.health / query.max_health / 0.3) : 0.0",
+            0.0,
+            0.0
+          ],
+          "scale": [
+            "1.0 + 0.03 * math.abs(math.sin(query.life_time * math.lerp(2.0, 6.0, 1.0 - math.clamp(query.health / query.max_health, 0.0, 1.0))))",
+            "1.0 + 0.03 * math.abs(math.sin(query.life_time * math.lerp(2.0, 6.0, 1.0 - math.clamp(query.health / query.max_health, 0.0, 1.0))))",
+            1.0
+          ]
+        },
+
+        "heart_0": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0)", 0]
+        },
+        "heart_1": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 0.63)", 0]
+        },
+        "heart_2": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 1.26)", 0]
+        },
+        "heart_3": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 1.88)", 0]
+        },
+        "heart_4": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 2.51)", 0]
+        },
+        "heart_5": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 3.14)", 0]
+        },
+        "heart_6": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 3.77)", 0]
+        },
+        "heart_7": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 4.40)", 0]
+        },
+        "heart_8": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 5.03)", 0]
+        },
+        "heart_9": {
+          "position": [0, "0.10 * math.sin(query.life_time * 5.0 + 5.65)", 0]
+        }
+      }
+    }
+  }
+}

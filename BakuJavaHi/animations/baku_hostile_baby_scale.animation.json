@@ -1,0 +1,19 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.baku_hitbox.hostile_baby_scale": {
+      "loop": true,
+      "bones": {
+        "baku_hostile_frame": {
+          "scale": "query.is_baby ? 0.25 : 1.0"
+        },
+        "baku_hostile_eye": {
+          "scale": "query.is_baby ? 0.25 : 1.0"
+        },
+        "baku_hostile_direction": {
+          "scale": "query.is_baby ? 0.25 : 1.0"
+        }
+      }
+    }
+  }
+}

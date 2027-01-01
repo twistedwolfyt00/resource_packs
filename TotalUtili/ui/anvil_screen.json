@@ -1,0 +1,100 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Yunque
+// Qué hace: Coloca la guía a la izquierda del yunque. Se usa en interfaz clásica y de bolsillo.
+// Origen:   ItzRiyo157, adaptado por Total Utility PE
+// ==================================================================
+{
+  "namespace": "anvil",
+
+  // Fila: guía | unión | yunque | barra con botones libro/cofre/cerrar
+  "anvil_panel": {
+    "$show_close_button": false,
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "default",
+      166
+    ],
+    "modifications": [
+      {
+        "control_name": "container_gamepad_helpers",
+        "operation": "remove"
+      },
+      {
+        "control_name": "selected_item_details_factory",
+        "operation": "remove"
+      },
+      {
+        "control_name": "item_lock_notification_factory",
+        "operation": "remove"
+      },
+      {
+        "control_name": "flying_item_renderer",
+        "operation": "remove"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "anvil_guide_center_fold@ryCGE:common.center_fold": {}
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "anvil_guide_panel@ryCGE:anvil_guide.anvil_guide_panel": {}
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "anvil_guide_toolbar_anchor@ryCGE:common.toolbar_anchor": {}
+        }
+      }
+    ]
+  },
+
+  // Contenedor con los ayudantes que necesita el juego
+  "modified_anvil_panel": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      },
+      {
+        "anvil_panel@anvil.anvil_panel": {}
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 12
+        }
+      }
+    ]
+  },
+
+  // Qué panel abre cada tipo de interfaz
+  "anvil_screen": {
+    "variables": [
+      {
+        "requires": "$desktop_screen",
+        "$screen_content": "anvil.modified_anvil_panel",
+        "$screen_bg_content": "common.screen_background",
+        "$screen_background_alpha": 0.4
+      },
+      {
+        "requires": "$pocket_screen",
+        "$screen_content": "anvil.modified_anvil_panel",
+        "$screen_bg_content": "common.screen_background",
+        "$screen_background_alpha": 0.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:endermite",
+      "materials": {
+        "default": "endermite",
+        "emissive": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/endermite",
+        "hitbox": "textures/entity/baku_hitbox/mob_hitbox"
+      },
+      "geometry": {
+        "default": "geometry.endermite",
+        "hitbox": "geometry.baku_hostile_box.endermite"
+      },
+      "animations": {
+        "move": "animation.endermite.move"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.endermite.move"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.endermite",
+        {
+          "controller.render.baku_hitbox": "!query.is_invisible && !query.is_in_ui"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_endermite"
+      }
+    }
+  }
+}

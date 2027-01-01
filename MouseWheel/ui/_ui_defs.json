@@ -1,0 +1,6 @@
+{
+	"ui_defs": [
+		"ui/déesse_modules/mouse_wheel_tweaks/main.json",
+		"ui/déesse_modules/mouse_wheel_tweaks/_defs.json"
+	]
+}

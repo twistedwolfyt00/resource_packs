@@ -1,0 +1,180 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:zombie_villager",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "default": "zombie_villager",
+        "hpi_text": "entity_alphatest"
+      },
+      "textures": {
+        "smith": "textures/entity/zombie_villager/zombie_smith",
+        "butcher": "textures/entity/zombie_villager/zombie_butcher",
+        "librarian": "textures/entity/zombie_villager/zombie_librarian",
+        "priest": "textures/entity/zombie_villager/zombie_priest",
+        "farmer": "textures/entity/zombie_villager/zombie_farmer",
+        "hpi_d0": "textures/hpi/digit_0",
+        "hpi_d1": "textures/hpi/digit_1",
+        "hpi_d2": "textures/hpi/digit_2",
+        "hpi_d3": "textures/hpi/digit_3",
+        "hpi_d4": "textures/hpi/digit_4",
+        "hpi_d5": "textures/hpi/digit_5",
+        "hpi_d6": "textures/hpi/digit_6",
+        "hpi_d7": "textures/hpi/digit_7",
+        "hpi_d8": "textures/hpi/digit_8",
+        "hpi_d9": "textures/hpi/digit_9",
+        "hpi_blank": "textures/hpi/blank",
+        "hpi_heart": "textures/hpi/heart",
+        "hpi_slash": "textures/hpi/slash"
+      },
+      "geometry": {
+        "default": "geometry.zombie.villager.v1.8",
+        "hpi_heart": "geometry.hpi.heart",
+        "hpi_c1": "geometry.hpi.c1",
+        "hpi_c2": "geometry.hpi.c2",
+        "hpi_c3": "geometry.hpi.c3",
+        "hpi_sl": "geometry.hpi.sl",
+        "hpi_m1": "geometry.hpi.m1",
+        "hpi_m2": "geometry.hpi.m2",
+        "hpi_m3": "geometry.hpi.m3"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.hpi_trk = math.max(variable.hpi_trk ?? 0.0, query.health);",
+          "variable.hpi_mx = math.max(query.max_health > 0.0 ? query.max_health : variable.hpi_trk, query.health);",
+          "variable.hpi_cur = math.clamp(math.ceil(query.health), 0, 999);",
+          "variable.hpi_max = math.clamp(math.ceil(variable.hpi_mx), 1, 999);",
+          "variable.hpi_nc = variable.hpi_cur >= 100 ? 3 : (variable.hpi_cur >= 10 ? 2 : 1);",
+          "variable.hpi_nm = variable.hpi_max >= 100 ? 3 : (variable.hpi_max >= 10 ? 2 : 1);",
+          "variable.hpi_c1 = variable.hpi_nc >= 3 ? math.floor(variable.hpi_cur / 100) : 10;",
+          "variable.hpi_c2 = variable.hpi_nc >= 2 ? math.floor(math.mod(variable.hpi_cur, 100) / 10) : 10;",
+          "variable.hpi_c3 = math.mod(variable.hpi_cur, 10);",
+          "variable.hpi_m1 = variable.hpi_nm >= 3 ? math.floor(variable.hpi_max / 100) : 10;",
+          "variable.hpi_m2 = variable.hpi_nm >= 2 ? math.floor(math.mod(variable.hpi_max, 100) / 10) : 10;",
+          "variable.hpi_m3 = math.mod(variable.hpi_max, 10);",
+          "variable.hpi_alive = query.health > 0.0;",
+          "variable.hpi_prev = variable.hpi_prev ?? query.health;",
+          "variable.hpi_hit = variable.hpi_hit ?? -9999.0;",
+          "variable.hpi_hit = query.health < variable.hpi_prev ? query.life_time : variable.hpi_hit;",
+          "variable.hpi_prev = query.health;",
+          "variable.hpi_recent = (query.life_time - variable.hpi_hit) < 8;",
+          "variable.hpi_w = 11 + 6 * variable.hpi_nc;",
+          "variable.hpi_l = -0.5 * variable.hpi_w;",
+          "variable.hpi_s1 = variable.hpi_l + 11;",
+          "variable.hpi_s2 = variable.hpi_s1 + 6 * variable.hpi_nc + 6;",
+          "variable.hpi_xheart = -0.8 * (variable.hpi_l + 4.5);",
+          "variable.hpi_xc1 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 3) + 3);",
+          "variable.hpi_xc2 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 2) + 3);",
+          "variable.hpi_xc3 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 1) + 3);",
+          "variable.hpi_xsl = -0.8 * (variable.hpi_s1 + 6 * variable.hpi_nc + 3);",
+          "variable.hpi_xm1 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 3) + 3);",
+          "variable.hpi_xm2 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 2) + 3);",
+          "variable.hpi_xm3 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 1) + 3);",
+          "variable.hpi_sx = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_sy = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_sz = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_y = (query.is_baby ? 21 : 38) / (1.0 * (query.is_baby ? 0.5 : 1));"
+        ]
+      },
+      "animations": {
+        "humanoid_big_head": "animation.humanoid.big_head",
+        "humanoid_base_pose": "animation.humanoid.base_pose",
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "move": "animation.humanoid.move",
+        "riding.arms": "animation.humanoid.riding.arms",
+        "riding.legs": "animation.humanoid.riding.legs",
+        "holding": "animation.humanoid.holding",
+        "brandish_spear": "animation.humanoid.brandish_spear",
+        "charging": "animation.humanoid.charging",
+        "attack.rotations": "animation.humanoid.attack.rotations",
+        "sneaking": "animation.humanoid.sneaking",
+        "bob": "animation.humanoid.bob",
+        "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+        "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+        "use_item_progress": "animation.humanoid.use_item_progress",
+        "zombie_attack_bare_hand": "animation.zombie.attack_bare_hand",
+        "swimming": "animation.zombie.swimming",
+        "hpi": "animation.hpi.display",
+        "hpi_raise": "animation.hpi.raise",
+        "riding.body": "animation.humanoid.riding.body",
+        "baby_zombie_attack_bare_hand": "animation.zombie.baby_attack_bare_hand"
+      },
+      "animation_controllers": [
+        {
+          "humanoid_baby_big_head": "controller.animation.humanoid.baby_big_head"
+        },
+        {
+          "humanoid_base_pose": "controller.animation.humanoid.base_pose"
+        },
+        {
+          "look_at_target": "controller.animation.humanoid.look_at_target"
+        },
+        {
+          "move": "controller.animation.humanoid.move"
+        },
+        {
+          "riding": "controller.animation.humanoid.riding"
+        },
+        {
+          "holding": "controller.animation.humanoid.holding"
+        },
+        {
+          "brandish_spear": "controller.animation.humanoid.brandish_spear"
+        },
+        {
+          "charging": "controller.animation.humanoid.charging"
+        },
+        {
+          "attack": "controller.animation.humanoid.attack"
+        },
+        {
+          "sneaking": "controller.animation.humanoid.sneaking"
+        },
+        {
+          "bob": "controller.animation.humanoid.bob"
+        },
+        {
+          "damage_nearby_mobs": "controller.animation.humanoid.damage_nearby_mobs"
+        },
+        {
+          "bow_and_arrow": "controller.animation.humanoid.bow_and_arrow"
+        },
+        {
+          "use_item_progress": "controller.animation.humanoid.use_item_progress"
+        },
+        {
+          "zombie_attack_bare_hand": "controller.animation.zombie.attack_bare_hand"
+        },
+        {
+          "swimming": "controller.animation.zombie.swimming"
+        },
+        {
+          "hpi": "controller.animation.hpi.display"
+        },
+        {
+          "hpi_nametag": "controller.animation.hpi.nametag"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.zombie_villager",
+        "controller.render.hpi.heart",
+        "controller.render.hpi.c1",
+        "controller.render.hpi.c2",
+        "controller.render.hpi.c3",
+        "controller.render.hpi.sl",
+        "controller.render.hpi.m1",
+        "controller.render.hpi.m2",
+        "controller.render.hpi.m3"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "texture": "spawn_egg",
+        "texture_index": 42
+      }
+    }
+  }
+}

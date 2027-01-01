@@ -1,0 +1,199 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Ajustes generales
+// Qué hace: Variables que usan todas las pantallas: posiciones, interruptores y colores de texto del modo oscuro.
+// Origen:   Total Utility PE; variables $dd de CraftStudio y colores de Team Nicverse
+// ==================================================================
+{
+
+  // DURABILIDAD: posición del texto en el HUD
+  "$dd_hud_offset": [
+    -3,
+    -3
+  ],
+  "$dd_hud_anchor_from": "bottom_right",
+  "$dd_hud_anchor_to": "bottom_right",
+
+  // DURABILIDAD: posición del panel de armadura
+  "$dd_armor_offset": [
+    -4,
+    -28
+  ],
+  "$dd_armor_anchor_from": "bottom_right",
+  "$dd_armor_anchor_to": "bottom_right",
+
+  // DURABILIDAD: opacidad del fondo en el inventario
+  "$dd_inv_bg_alpha": 0.55,
+
+  // DURABILIDAD: aviso cuando queda menos de este %
+  "$dd_low_durability_threshold": 25,
+
+  // MODO OSCURO: desde aquí, colores de texto [rojo, verde, azul] de 0 a 1
+  "$light_button_default_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$light_button_locked_text_color": [
+    0.7,
+    0.7,
+    0.7
+  ],
+  "$light_toggle_default_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$light_toggle_checked_default_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_locked_text_color": [
+    0.7,
+    0.7,
+    0.7
+  ],
+  "$tab_unchecked_locked_hover_text_color": [
+    0.7,
+    0.7,
+    0.7
+  ],
+  "$tab_checked_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_checked_locked_text_color": [
+    0.7,
+    0.7,
+    0.7
+  ],
+  "$tab_checked_locked_hover_text_color": [
+    0.7,
+    0.7,
+    0.7
+  ],
+  "$title_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$pocket_title_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$light_glyph_default_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_hover_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_locked_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_unchecked_locked_hover_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_checked_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_checked_hover_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_checked_locked_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$tab_checked_locked_hover_glyph_color": [
+    1,
+    1,
+    1
+  ],
+  "$dressing_room_semi_dark_bg_color": [
+    0.13,
+    0.13,
+    0.13
+  ],
+  "$dressing_room_right_side_dark_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$dressing_room_dark_button_color": [
+    1,
+    1,
+    1
+  ],
+  "$dark_button_secondary_default_text_color": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "$dark_body_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$store_sales_banner_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$new_offer_icon_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$store_dark_grey_text_color": [
+    1,
+    1,
+    1
+  ],
+  "$profile_create_character_selected_color": [
+    1,
+    1,
+    1
+  ],
+
+  // MODO OSCURO: colores de costes
+  "$enchanting_cost_success_color": [
+    0,
+    0.6,
+    0
+  ],
+  "$enchanting_cost_fail_color": [
+    0.75,
+    0,
+    0
+  ],
+  "$smithing_table_cost_fail_text_color": [
+    1,
+    1,
+    1
+  ]
+}

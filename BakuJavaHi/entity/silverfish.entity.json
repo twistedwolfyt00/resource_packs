@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:silverfish",
+      "materials": {
+        "default": "silverfish",
+        "body_layer": "silverfish_layers",
+        "emissive": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/silverfish",
+        "hitbox": "textures/entity/baku_hitbox/mob_hitbox"
+      },
+      "geometry": {
+        "default": "geometry.silverfish",
+        "hitbox": "geometry.baku_hostile_box.silverfish"
+      },
+      "animations": {
+        "move": "animation.silverfish.move"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.silverfish.move"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.silverfish",
+        {
+          "controller.render.baku_hitbox": "!query.is_invisible && !query.is_in_ui"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_silverfish"
+      }
+    }
+  }
+}

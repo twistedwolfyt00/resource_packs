@@ -1,0 +1,110 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:snow_golem",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "default": "snow_golem",
+        "head": "snow_golem_pumpkin",
+        "hpi_text": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/snow_golem",
+        "hpi_d0": "textures/hpi/digit_0",
+        "hpi_d1": "textures/hpi/digit_1",
+        "hpi_d2": "textures/hpi/digit_2",
+        "hpi_d3": "textures/hpi/digit_3",
+        "hpi_d4": "textures/hpi/digit_4",
+        "hpi_d5": "textures/hpi/digit_5",
+        "hpi_d6": "textures/hpi/digit_6",
+        "hpi_d7": "textures/hpi/digit_7",
+        "hpi_d8": "textures/hpi/digit_8",
+        "hpi_d9": "textures/hpi/digit_9",
+        "hpi_blank": "textures/hpi/blank",
+        "hpi_heart": "textures/hpi/heart",
+        "hpi_slash": "textures/hpi/slash"
+      },
+      "geometry": {
+        "default": "geometry.snowgolem.v1.8",
+        "hpi_heart": "geometry.hpi.heart",
+        "hpi_c1": "geometry.hpi.c1",
+        "hpi_c2": "geometry.hpi.c2",
+        "hpi_c3": "geometry.hpi.c3",
+        "hpi_sl": "geometry.hpi.sl",
+        "hpi_m1": "geometry.hpi.m1",
+        "hpi_m2": "geometry.hpi.m2",
+        "hpi_m3": "geometry.hpi.m3"
+      },
+      "animations": {
+        "move": "animation.snowgolem.move.v1.8",
+        "look_at_target": "animation.common.look_at_target",
+        "hpi": "animation.hpi.display",
+        "hpi_raise": "animation.hpi.raise"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.snowgolem.move.v1.8"
+        },
+        {
+          "hpi": "controller.animation.hpi.display"
+        },
+        {
+          "hpi_nametag": "controller.animation.hpi.nametag"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.snowgolem",
+        "controller.render.hpi.heart",
+        "controller.render.hpi.c1",
+        "controller.render.hpi.c2",
+        "controller.render.hpi.c3",
+        "controller.render.hpi.sl",
+        "controller.render.hpi.m1",
+        "controller.render.hpi.m2",
+        "controller.render.hpi.m3"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_snow_golem"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.hpi_trk = math.max(variable.hpi_trk ?? 0.0, query.health);",
+          "variable.hpi_mx = math.max(query.max_health > 0.0 ? query.max_health : variable.hpi_trk, query.health);",
+          "variable.hpi_cur = math.clamp(math.ceil(query.health), 0, 999);",
+          "variable.hpi_max = math.clamp(math.ceil(variable.hpi_mx), 1, 999);",
+          "variable.hpi_nc = variable.hpi_cur >= 100 ? 3 : (variable.hpi_cur >= 10 ? 2 : 1);",
+          "variable.hpi_nm = variable.hpi_max >= 100 ? 3 : (variable.hpi_max >= 10 ? 2 : 1);",
+          "variable.hpi_c1 = variable.hpi_nc >= 3 ? math.floor(variable.hpi_cur / 100) : 10;",
+          "variable.hpi_c2 = variable.hpi_nc >= 2 ? math.floor(math.mod(variable.hpi_cur, 100) / 10) : 10;",
+          "variable.hpi_c3 = math.mod(variable.hpi_cur, 10);",
+          "variable.hpi_m1 = variable.hpi_nm >= 3 ? math.floor(variable.hpi_max / 100) : 10;",
+          "variable.hpi_m2 = variable.hpi_nm >= 2 ? math.floor(math.mod(variable.hpi_max, 100) / 10) : 10;",
+          "variable.hpi_m3 = math.mod(variable.hpi_max, 10);",
+          "variable.hpi_alive = query.health > 0.0;",
+          "variable.hpi_prev = variable.hpi_prev ?? query.health;",
+          "variable.hpi_hit = variable.hpi_hit ?? -9999.0;",
+          "variable.hpi_hit = query.health < variable.hpi_prev ? query.life_time : variable.hpi_hit;",
+          "variable.hpi_prev = query.health;",
+          "variable.hpi_recent = (query.life_time - variable.hpi_hit) < 8;",
+          "variable.hpi_w = 11 + 6 * variable.hpi_nc;",
+          "variable.hpi_l = -0.5 * variable.hpi_w;",
+          "variable.hpi_s1 = variable.hpi_l + 11;",
+          "variable.hpi_s2 = variable.hpi_s1 + 6 * variable.hpi_nc + 6;",
+          "variable.hpi_xheart = -0.8 * (variable.hpi_l + 4.5);",
+          "variable.hpi_xc1 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 3) + 3);",
+          "variable.hpi_xc2 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 2) + 3);",
+          "variable.hpi_xc3 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 1) + 3);",
+          "variable.hpi_xsl = -0.8 * (variable.hpi_s1 + 6 * variable.hpi_nc + 3);",
+          "variable.hpi_xm1 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 3) + 3);",
+          "variable.hpi_xm2 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 2) + 3);",
+          "variable.hpi_xm3 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 1) + 3);",
+          "variable.hpi_sx = 0.55 / (1.0);",
+          "variable.hpi_sy = 0.55 / (1.0);",
+          "variable.hpi_sz = 0.55 / (1.0);",
+          "variable.hpi_y = 32.8 / (1.0);"
+        ]
+      }
+    }
+  }
+}

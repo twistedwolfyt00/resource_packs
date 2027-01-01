@@ -1,0 +1,21 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Pantalla de bolsillo: beacon
+// Qué hace: Añade los botones rápidos: columna a la derecha.
+// Origen:   Total Utility PE
+// ==================================================================
+{
+  "namespace": "beacon_pocket",
+  "beacon_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "tu_quick_buttons@totalutility:quick_pocket.column": {}
+          }
+        ]
+      }
+    ]
+  }
+}

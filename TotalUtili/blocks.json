@@ -1,0 +1,541 @@
+{
+  "format_version": "1.21.40",
+  "grass": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "grass_side",
+      "side": "grass_side",
+      "up": "grass_top"
+    },
+    "carried_textures": {
+      "down": "grass_carried_top",
+      "side": "grass_carried_top",
+      "up": "grass_carried_top"
+    },
+    "sound": "grass"
+  },
+  "grass_path": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "grass_path_top",
+      "side": "grass_path_top",
+      "up": "grass_path_top"
+    },
+    "sound": "grass"
+  },
+  "mycelium": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "mycelium_top",
+      "side": "mycelium_top",
+      "up": "mycelium_top"
+    },
+    "sound": "grass"
+  },
+  "warped_nylium": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "warped_nylium_top",
+      "east": "warped_nylium_top",
+      "north": "warped_nylium_top",
+      "south": "warped_nylium_top",
+      "up": "warped_nylium_top",
+      "west": "warped_nylium_top"
+    },
+    "sound": "nylium"
+  },
+  "crimson_nylium": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "crimson_nylium_top",
+      "east": "crimson_nylium_top",
+      "north": "crimson_nylium_top",
+      "south": "crimson_nylium_top",
+      "up": "crimson_nylium_top",
+      "west": "crimson_nylium_top"
+    },
+    "sound": "nylium"
+  },
+  "podzol": {
+    "isotropic": {
+      "up": true,
+      "down": true
+    },
+    "textures": {
+      "down": "dirt_podzol_top",
+      "side": "dirt_podzol_top",
+      "up": "dirt_podzol_top"
+    },
+    "sound": "gravel"
+  },
+  "hopper": {
+    "textures": {
+      "down": "hopper_inside",
+      "east": "hopper_outside_east",
+      "north": "hopper_outside_north",
+      "south": "hopper_outside_south",
+      "up": "hopper_top",
+      "west": "hopper_outside_west"
+    },
+    "sound": "metal"
+  },
+  "sticky_piston": {
+    "textures": {
+      "down": "piston_bottom",
+      "side": "piston_side_sticky",
+      "up": "piston_top"
+    },
+    "carried_textures": {
+      "down": "piston_bottom",
+      "side": "piston_side_sticky",
+      "up": "piston_top_sticky"
+    },
+    "sound": "stone"
+  },
+  "waxed_copper": {
+    "isotropic": false,
+    "textures": "copper_block",
+    "sound": "copper",
+    "carried_textures": "waxed_copper_block"
+  },
+  "waxed_exposed_copper": {
+    "isotropic": false,
+    "textures": "exposed_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_exposed_copper"
+  },
+  "waxed_weathered_copper": {
+    "isotropic": false,
+    "textures": "weathered_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_weathered_copper"
+  },
+  "waxed_oxidized_copper": {
+    "isotropic": false,
+    "textures": "oxidized_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_oxidized_copper"
+  },
+  "waxed_cut_copper": {
+    "isotropic": false,
+    "textures": "cut_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_cut_copper"
+  },
+  "waxed_exposed_cut_copper": {
+    "isotropic": false,
+    "textures": "exposed_cut_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_exposed_cut_copper"
+  },
+  "waxed_weathered_cut_copper": {
+    "isotropic": false,
+    "textures": "weathered_cut_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_weathered_cut_copper"
+  },
+  "waxed_oxidized_cut_copper": {
+    "isotropic": false,
+    "textures": "oxidized_cut_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_oxidized_cut_copper"
+  },
+  "waxed_cut_copper_slab": {
+    "isotropic": false,
+    "textures": "cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "up": "waxed_cut_copper",
+      "down": "waxed_cut_copper",
+      "side": "waxed_copper_double1"
+    }
+  },
+  "waxed_exposed_cut_copper_slab": {
+    "isotropic": false,
+    "textures": "exposed_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "up": "waxed_exposed_cut_copper",
+      "down": "waxed_exposed_cut_copper",
+      "side": "waxed_exposed_copper_double1"
+    }
+  },
+  "waxed_weathered_cut_copper_slab": {
+    "isotropic": false,
+    "textures": "weathered_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "up": "waxed_weathered_cut_copper",
+      "down": "waxed_weathered_cut_copper",
+      "side": "waxed_weathered_copper_double1"
+    }
+  },
+  "waxed_oxidized_cut_copper_slab": {
+    "isotropic": false,
+    "textures": "oxidized_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "up": "waxed_oxidized_cut_copper",
+      "down": "waxed_oxidized_cut_copper",
+      "side": "waxed_oxidized_copper_double1"
+    }
+  },
+  "waxed_cut_copper_stairs": {
+    "isotropic": false,
+    "textures": "cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "east": "waxed_copper_stairs2",
+      "west": "waxed_copper_stairs1",
+      "south": "waxed_copper_double1",
+      "up": "waxed_copper_double1",
+      "north": "waxed_cut_copper",
+      "down": "waxed_copper_double2"
+    }
+  },
+  "waxed_exposed_cut_copper_stairs": {
+    "isotropic": false,
+    "textures": "exposed_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "east": "waxed_exposed_copper_stairs2",
+      "west": "waxed_exposed_copper_stairs1",
+      "south": "waxed_exposed_copper_double1",
+      "up": "waxed_exposed_copper_double1",
+      "north": "waxed_exposed_cut_copper",
+      "down": "waxed_exposed_copper_double2"
+    }
+  },
+  "waxed_weathered_cut_copper_stairs": {
+    "isotropic": false,
+    "textures": "weathered_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "east": "waxed_weathered_copper_stairs2",
+      "west": "waxed_weathered_copper_stairs1",
+      "south": "waxed_weathered_copper_double1",
+      "up": "waxed_weathered_copper_double1",
+      "north": "waxed_weathered_cut_copper",
+      "down": "waxed_weathered_copper_double2"
+    }
+  },
+  "waxed_oxidized_cut_copper_stairs": {
+    "isotropic": false,
+    "textures": "oxidized_cut_copper",
+    "sound": "copper",
+    "carried_textures": {
+      "east": "waxed_oxidized_copper_stairs2",
+      "west": "waxed_oxidized_copper_stairs1",
+      "south": "waxed_oxidized_copper_double1",
+      "up": "waxed_oxidized_copper_double1",
+      "north": "waxed_oxidized_cut_copper",
+      "down": "waxed_oxidized_copper_double2"
+    }
+  },
+  "waxed_chiseled_copper": {
+    "textures": "chiseled_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_chiseled_copper"
+  },
+  "waxed_exposed_chiseled_copper": {
+    "textures": "exposed_chiseled_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_exposed_chiseled_copper"
+  },
+  "waxed_oxidized_chiseled_copper": {
+    "textures": "oxidized_chiseled_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_oxidized_chiseled_copper"
+  },
+  "waxed_weathered_chiseled_copper": {
+    "textures": "weathered_chiseled_copper",
+    "sound": "copper",
+    "carried_textures": "waxed_weathered_chiseled_copper"
+  },
+  "waxed_copper_bulb": {
+    "isotropic": false,
+    "textures": "copper_bulb",
+    "sound": "copper_bulb",
+    "carried_textures": "waxed_copper_bulb"
+  },
+  "waxed_exposed_copper_bulb": {
+    "isotropic": false,
+    "textures": "exposed_copper_bulb",
+    "sound": "copper_bulb",
+    "carried_textures": "waxed_exposed_copper_bulb"
+  },
+  "waxed_oxidized_copper_bulb": {
+    "isotropic": false,
+    "textures": "oxidized_copper_bulb",
+    "sound": "copper_bulb",
+    "carried_textures": "waxed_oxidized_copper_bulb"
+  },
+  "waxed_weathered_copper_bulb": {
+    "isotropic": false,
+    "textures": "weathered_copper_bulb",
+    "sound": "copper_bulb",
+    "carried_textures": "waxed_weathered_copper_bulb"
+  },
+  "waxed_copper_grate": {
+    "textures": "copper_grate",
+    "sound": "copper_grate",
+    "carried_textures": "waxed_copper_grate"
+  },
+  "waxed_exposed_copper_grate": {
+    "textures": "exposed_copper_grate",
+    "sound": "copper_grate",
+    "carried_textures": "waxed_exposed_copper_grate"
+  },
+  "waxed_oxidized_copper_grate": {
+    "textures": "oxidized_copper_grate",
+    "sound": "copper_grate",
+    "carried_textures": "waxed_oxidized_copper_grate"
+  },
+  "waxed_weathered_copper_grate": {
+    "textures": "weathered_copper_grate",
+    "sound": "copper_grate",
+    "carried_textures": "waxed_weathered_copper_grate"
+  },
+  "waxed_copper_trapdoor": {
+    "textures": "copper_trapdoor",
+    "sound": "copper",
+    "carried_textures": "waxed_copper_trapdoor"
+  },
+  "waxed_exposed_copper_trapdoor": {
+    "textures": "exposed_copper_trapdoor",
+    "sound": "copper",
+    "carried_textures": "waxed_exposed_copper_trapdoor"
+  },
+  "waxed_oxidized_copper_trapdoor": {
+    "textures": "oxidized_copper_trapdoor",
+    "sound": "copper",
+    "carried_textures": "waxed_oxidized_copper_trapdoor"
+  },
+  "waxed_weathered_copper_trapdoor": {
+    "textures": "weathered_copper_trapdoor",
+    "sound": "copper",
+    "carried_textures": "waxed_weathered_copper_trapdoor"
+  },
+  "waxed_copper_bars": {
+    "textures": "copper_bars",
+    "sound": "copper",
+    "carried_textures": "waxed_copper_bars"
+  },
+  "waxed_copper_chain": {
+    "textures": {
+      "down": "copper_chain1",
+      "side": "copper_chain2",
+      "up": "copper_chain1"
+    },
+    "carried_textures": "waxed_copper_chain",
+    "sound": "chain"
+  },
+  "waxed_copper_chest": {
+    "textures": {
+      "down": "waxed_copper_chest_inventory_top",
+      "east": "waxed_copper_chest_inventory_side",
+      "north": "waxed_copper_chest_inventory_side",
+      "south": "waxed_copper_chest_inventory_front",
+      "up": "waxed_copper_chest_inventory_top",
+      "west": "waxed_copper_chest_inventory_side"
+    },
+    "isotropic": false,
+    "sound": "copper_chest"
+  },
+  "waxed_copper_lantern": {
+    "textures": "copper_lantern",
+    "carried_textures": "waxed_copper_lantern",
+    "sound": "lantern"
+  },
+  "waxed_exposed_copper_bars": {
+    "textures": "exposed_copper_bars",
+    "sound": "copper",
+    "carried_textures": "waxed_exposed_copper_bars"
+  },
+  "waxed_exposed_copper_chain": {
+    "textures": {
+      "down": "exposed_copper_chain1",
+      "side": "exposed_copper_chain2",
+      "up": "exposed_copper_chain1"
+    },
+    "carried_textures": "waxed_exposed_copper_chain",
+    "sound": "chain"
+  },
+  "waxed_exposed_copper_chest": {
+    "textures": {
+      "down": "waxed_exposed_copper_chest_inventory_top",
+      "east": "waxed_exposed_copper_chest_inventory_side",
+      "north": "waxed_exposed_copper_chest_inventory_side",
+      "south": "waxed_exposed_copper_chest_inventory_front",
+      "up": "waxed_exposed_copper_chest_inventory_top",
+      "west": "waxed_exposed_copper_chest_inventory_side"
+    },
+    "isotropic": false,
+    "sound": "copper_chest"
+  },
+  "waxed_exposed_copper_lantern": {
+    "textures": "exposed_copper_lantern",
+    "carried_textures": "waxed_exposed_copper_lantern",
+    "sound": "lantern"
+  },
+  "waxed_oxidized_copper_bars": {
+    "textures": "oxidized_copper_bars",
+    "sound": "copper",
+    "carried_textures": "waxed_oxidized_copper_bars"
+  },
+  "waxed_oxidized_copper_chain": {
+    "textures": {
+      "down": "oxidized_copper_chain1",
+      "side": "oxidized_copper_chain2",
+      "up": "oxidized_copper_chain1"
+    },
+    "carried_textures": "waxed_oxidized_copper_chain",
+    "sound": "chain"
+  },
+  "waxed_oxidized_copper_chest": {
+    "textures": {
+      "down": "waxed_oxidized_copper_chest_inventory_top",
+      "east": "waxed_oxidized_copper_chest_inventory_side",
+      "north": "waxed_oxidized_copper_chest_inventory_side",
+      "south": "waxed_oxidized_copper_chest_inventory_front",
+      "up": "waxed_oxidized_copper_chest_inventory_top",
+      "west": "waxed_oxidized_copper_chest_inventory_side"
+    },
+    "isotropic": false,
+    "sound": "copper_chest_oxidized"
+  },
+  "waxed_oxidized_copper_lantern": {
+    "textures": "oxidized_copper_lantern",
+    "carried_textures": "waxed_oxidized_copper_lantern",
+    "sound": "lantern"
+  },
+  "waxed_weathered_copper_bars": {
+    "textures": "weathered_copper_bars",
+    "sound": "copper",
+    "carried_textures": "waxed_weathered_copper_bars"
+  },
+  "waxed_weathered_copper_chain": {
+    "textures": {
+      "down": "weathered_copper_chain1",
+      "side": "weathered_copper_chain2",
+      "up": "weathered_copper_chain1"
+    },
+    "carried_textures": "waxed_weathered_copper_chain",
+    "sound": "chain"
+  },
+  "waxed_weathered_copper_chest": {
+    "textures": {
+      "down": "waxed_weathered_copper_chest_inventory_top",
+      "east": "waxed_weathered_copper_chest_inventory_side",
+      "north": "waxed_weathered_copper_chest_inventory_side",
+      "south": "waxed_weathered_copper_chest_inventory_front",
+      "up": "waxed_weathered_copper_chest_inventory_top",
+      "west": "waxed_weathered_copper_chest_inventory_side"
+    },
+    "isotropic": false,
+    "sound": "copper_chest_weathered"
+  },
+  "waxed_weathered_copper_lantern": {
+    "textures": "weathered_copper_lantern",
+    "carried_textures": "waxed_weathered_copper_lantern",
+    "sound": "lantern"
+  },
+  "waxed_exposed_lightning_rod": {
+    "isotropic": false,
+    "textures": {
+      "up": "waxed_exposed_lightning_rod",
+      "side": "exposed_lightning_rod",
+      "down": "exposed_lightning_rod"
+    },
+    "sound": "copper"
+  },
+  "waxed_lightning_rod": {
+    "isotropic": false,
+    "textures": {
+      "up": "waxed_lightning_rod",
+      "side": "lightning_rod",
+      "down": "lightning_rod"
+    },
+    "sound": "copper"
+  },
+  "waxed_oxidized_lightning_rod": {
+    "isotropic": false,
+    "textures": {
+      "up": "waxed_oxidized_lightning_rod",
+      "side": "oxidized_lightning_rod",
+      "down": "oxidized_lightning_rod"
+    },
+    "sound": "copper"
+  },
+  "waxed_weathered_lightning_rod": {
+    "isotropic": false,
+    "textures": {
+      "up": "waxed_weathered_lightning_rod",
+      "side": "weathered_lightning_rod",
+      "down": "weathered_lightning_rod"
+    },
+    "sound": "copper"
+  },
+  "infested_chiseled_stone_bricks": {
+    "textures": "infested_chiseled_stone_bricks",
+    "sound": "stone",
+    "carried_textures": "infested_chiseled_stone_bricks_carried"
+  },
+  "infested_cobblestone": {
+    "textures": "infested_cobblestone",
+    "sound": "stone",
+    "carried_textures": "infested_cobblestone_carried"
+  },
+  "infested_cracked_stone_bricks": {
+    "textures": "infested_cracked_stone_bricks",
+    "sound": "stone",
+    "carried_textures": "infested_cracked_stone_bricks_carried"
+  },
+  "infested_deepslate": {
+    "isotropic": {
+      "down": true,
+      "up": true
+    },
+    "textures": {
+      "down": "deepslate_top",
+      "side": "deepslate",
+      "up": "deepslate_top"
+    },
+    "sound": "deepslate",
+    "carried_textures": {
+      "down": "infested_deepslate_top_carried",
+      "side": "infested_deepslate_carried",
+      "up": "infested_deepslate_top_carried"
+    }
+  },
+  "infested_mossy_stone_bricks": {
+    "textures": "infested_mossy_stone_bricks",
+    "sound": "stone",
+    "carried_textures": "infested_mossy_stone_bricks_carried"
+  },
+  "infested_stone": {
+    "textures": "infested_stone",
+    "sound": "stone",
+    "carried_textures": "infested_stone_carried"
+  },
+  "infested_stone_bricks": {
+    "textures": "infested_stone_bricks",
+    "sound": "stone",
+    "carried_textures": "infested_stone_bricks_carried"
+  }
+}

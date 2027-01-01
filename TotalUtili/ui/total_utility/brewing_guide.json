@@ -1,0 +1,4750 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Guía de pociones
+// Qué hace: 4 pestañas: pociones, dañinas, mejorar y cómo empezar. Las alturas van en píxeles fijos: si cambias un texto y ocupa más líneas (10 px cada una), sube también $panel_size y $body_size.
+// Origen:   Total Utility PE, con el panel base de ItzRiyo157
+// ==================================================================
+{
+  "namespace": "totalutility:brewing_guide",
+
+  // Casilla con icono y ayuda
+  "slot": {
+    "type": "panel",
+    "size": [
+      18,
+      18
+    ],
+    "layer": 4,
+    "$tex|default": "textures/ui/brewing_guide/ii",
+    "$tip|default": "",
+    "controls": [
+      {
+        "cell_image@common.cell_image": {}
+      },
+      {
+        "icon": {
+          "type": "image",
+          "texture": "$tex",
+          "size": [
+            16,
+            16
+          ],
+          "layer": 7
+        }
+      },
+      {
+        "button_trigger": {
+          "type": "button",
+          "hover_control": "hover",
+          "pressed_control": "hover",
+          "layer": 14,
+          "controls": [
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/riyo_modules/container_guide/border",
+                "size": [
+                  "100% + 1px",
+                  "100% + 1px"
+                ],
+                "layer": 19,
+                "controls": [
+                  {
+                    "hover_text_panel@ryCGE:common.hover_text_panel": {
+                      "$hover_text": "$tip"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Receta: base + ingrediente = resultado
+  "recipe_row": {
+    "type": "panel",
+    "size": [
+      "100%",
+      20
+    ],
+    "controls": [
+      {
+        "stacking": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            99,
+            18
+          ],
+          "controls": [
+            {
+              "base@totalutility:brewing_guide.slot": {
+                "$tex": "$base_tex",
+                "$tip": "$base_name"
+              }
+            },
+            {
+              "plus": {
+                "type": "panel",
+                "size": [
+                  19,
+                  18
+                ],
+                "controls": [
+                  {
+                    "plus_sign@anvil.plus_sign_icon": {}
+                  }
+                ]
+              }
+            },
+            {
+              "ingredient@totalutility:brewing_guide.slot": {
+                "$tex": "$ing_tex",
+                "$tip": "$ing_name"
+              }
+            },
+            {
+              "arrow": {
+                "type": "panel",
+                "size": [
+                  26,
+                  18
+                ],
+                "controls": [
+                  {
+                    "arrow_icon@anvil.arrow_icon": {}
+                  }
+                ]
+              }
+            },
+            {
+              "result@totalutility:brewing_guide.slot": {
+                "$tex": "$result_tex",
+                "$tip": "$full_name"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Desplegable de una poción
+  "potion": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "main_toggle@common_toggles.light_content_toggle": {
+          "$button_content": "totalutility:brewing_guide.potion_toggle_content",
+          "$toggle_name": "('brewing_guide_item_' + $id)",
+          "$toggle_view_binding_name": "('brewing_guide_open_' + $id)",
+          "size": [
+            "100%",
+            20
+          ]
+        }
+      },
+      {
+        "explain_panel": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": "$panel_size",
+          "layer": 1,
+          "visible": false,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "('brewing_guide_open_' + $id)",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": "$body_size",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  0,
+                  5
+                ],
+                "controls": "$body"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Botón del desplegable: icono, nombre y +/-
+  "potion_toggle_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "stacking": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "item_panel": {
+                "type": "panel",
+                "size": [
+                  "100%y",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "item": {
+                      "type": "image",
+                      "texture": "$result_tex",
+                      "size": [
+                        16,
+                        16
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "padding@common.empty_panel": {
+                "size": [
+                  6,
+                  "100%"
+                ]
+              }
+            },
+            {
+              "label_panel": {
+                "type": "panel",
+                "size": [
+                  "fill",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "label_display": {
+                      "type": "label",
+                      "text": "$name",
+                      "size": [
+                        "100%",
+                        "default"
+                      ],
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "show_icon": {
+          "$_icon_texture|default": "dark_plus",
+          "type": "image",
+          "texture": "('textures/ui/' + $_icon_texture)",
+          "size": [
+            8,
+            8
+          ],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [
+            -4,
+            0
+          ],
+          "layer": 2,
+          "variables": [
+            {
+              "requires": "($toggle_checked or $toggle_checked_hover)",
+              "$_icon_texture": "dark_minus"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA 1: pociones útiles (datos)
+  "good_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "heal@totalutility:brewing_guide.potion": {
+          "$id": "heal",
+          "$name": "Curación",
+          "$full_name": "Poción de curación",
+          "$result_tex": "textures/items/potion_bottle_heal",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Rodaja de sandía resplandeciente",
+          "$ing_tex": "textures/items/melon_speckled",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nRodaja de sandía\nresplandeciente",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Recupera 2\ncorazones al\ninstante.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: instantánea",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "II: 4 corazones",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "regen@totalutility:brewing_guide.potion": {
+          "$id": "regen",
+          "$name": "Regeneración",
+          "$full_name": "Poción de regeneración",
+          "$result_tex": "textures/items/potion_bottle_regeneration",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Lágrima de ghast",
+          "$ing_tex": "textures/items/ghast_tear",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nLágrima de ghast",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Recupera vida poco\na poco.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 0:45",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 2:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 0:22",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "strength@totalutility:brewing_guide.potion": {
+          "$id": "strength",
+          "$name": "Fuerza",
+          "$full_name": "Poción de fuerza",
+          "$result_tex": "textures/items/potion_bottle_damageBoost",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Polvo de blaze",
+          "$ing_tex": "textures/items/blaze_powder",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Polvo\nde blaze",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Haces más daño\ncuerpo a cuerpo.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 1:30",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "speed@totalutility:brewing_guide.potion": {
+          "$id": "speed",
+          "$name": "Rapidez",
+          "$full_name": "Poción de rapidez",
+          "$result_tex": "textures/items/potion_bottle_moveSpeed",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Azúcar",
+          "$ing_tex": "textures/items/sugar",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nAzúcar",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Caminas y corres\nmás rápido.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 1:30",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "leap@totalutility:brewing_guide.potion": {
+          "$id": "leap",
+          "$name": "Salto",
+          "$full_name": "Poción de salto",
+          "$result_tex": "textures/items/potion_bottle_jump",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Pata de conejo",
+          "$ing_tex": "textures/items/rabbit_foot",
+          "$panel_size": [
+            "100%",
+            143
+          ],
+          "$body_size": [
+            112,
+            133
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Pata\nde conejo",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Saltas más alto y las\ncaídas duelen\nmenos.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 1:30",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fire@totalutility:brewing_guide.potion": {
+          "$id": "fire",
+          "$name": "Antifuego",
+          "$full_name": "Poción de resistencia al fuego",
+          "$result_tex": "textures/items/potion_bottle_fireResistance",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Crema de magma",
+          "$ing_tex": "textures/items/magma_cream",
+          "$panel_size": [
+            "100%",
+            113
+          ],
+          "$body_size": [
+            112,
+            103
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Crema\nde magma",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "El fuego y la lava no\nte hacen daño.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "water@totalutility:brewing_guide.potion": {
+          "$id": "water",
+          "$name": "Respiración",
+          "$full_name": "Poción de respiración",
+          "$result_tex": "textures/items/potion_bottle_waterBreathing",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Pez globo",
+          "$ing_tex": "textures/items/fish_pufferfish_raw",
+          "$panel_size": [
+            "100%",
+            113
+          ],
+          "$body_size": [
+            112,
+            103
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Pez\nglobo",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Respiras bajo el\nagua.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "night@totalutility:brewing_guide.potion": {
+          "$id": "night",
+          "$name": "Visión nocturna",
+          "$full_name": "Poción de visión nocturna",
+          "$result_tex": "textures/items/potion_bottle_nightVision",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Zanahoria de oro",
+          "$ing_tex": "textures/items/carrot_golden",
+          "$panel_size": [
+            "100%",
+            113
+          ],
+          "$body_size": [
+            112,
+            103
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nZanahoria de oro",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Ves todo iluminado,\ntambién bajo el agua.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "invis@totalutility:brewing_guide.potion": {
+          "$id": "invis",
+          "$name": "Invisibilidad",
+          "$full_name": "Poción de invisibilidad",
+          "$result_tex": "textures/items/potion_bottle_invisibility",
+          "$base_name": "Poción de visión nocturna",
+          "$base_tex": "textures/items/potion_bottle_nightVision",
+          "$ing_name": "Ojo de araña fermentado",
+          "$ing_tex": "textures/items/spider_eye_fermented",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción de visión\nnocturna + Ojo de\naraña fermentado",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "No te ven, pero tu\narmadura y lo que\nllevas en la mano sí.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 8:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slowfall@totalutility:brewing_guide.potion": {
+          "$id": "slowfall",
+          "$name": "Caída lenta",
+          "$full_name": "Poción de caída lenta",
+          "$result_tex": "textures/items/potion_bottle_slowFall",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Membrana de fantasma",
+          "$ing_tex": "textures/items/phantom_membrane",
+          "$panel_size": [
+            "100%",
+            123
+          ],
+          "$body_size": [
+            112,
+            113
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nMembrana de\nfantasma",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Caes despacio y sin\nrecibir daño.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 1:30",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 4:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "turtle@totalutility:brewing_guide.potion": {
+          "$id": "turtle",
+          "$name": "Tortuga",
+          "$full_name": "Poción del maestro tortuga",
+          "$result_tex": "textures/items/potion_bottle_turtleMaster",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Caparazón de tortuga",
+          "$ing_tex": "textures/items/turtle_helmet",
+          "$panel_size": [
+            "100%",
+            153
+          ],
+          "$body_size": [
+            112,
+            143
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nCaparazón de\ntortuga",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Recibes mucho menos\ndaño, pero caminas\nmuy lento.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 0:20",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 0:40",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 0:20",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA 2: pociones dañinas (datos)
+  "bad_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "poison@totalutility:brewing_guide.potion": {
+          "$id": "poison",
+          "$name": "Veneno",
+          "$full_name": "Poción de veneno",
+          "$result_tex": "textures/items/potion_bottle_poison",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Ojo de araña",
+          "$ing_tex": "textures/items/spider_eye",
+          "$panel_size": [
+            "100%",
+            133
+          ],
+          "$body_size": [
+            112,
+            123
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Ojo de\naraña",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Quita vida poco a\npoco.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 0:45",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 2:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel II: 0:22",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "weak@totalutility:brewing_guide.potion": {
+          "$id": "weak",
+          "$name": "Debilidad",
+          "$full_name": "Poción de debilidad",
+          "$result_tex": "textures/items/potion_bottle_weakness",
+          "$base_name": "Botella de agua",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Ojo de araña fermentado",
+          "$ing_tex": "textures/items/spider_eye_fermented",
+          "$panel_size": [
+            "100%",
+            163
+          ],
+          "$body_size": [
+            112,
+            153
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Botella de agua +\nOjo de araña\nfermentado",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "El objetivo hace\nmenos daño.\nArrojadiza y con\nuna manzana dorada,\ncura a los aldeanos\nzombi.",
+                "size": [
+                  112,
+                  60
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 1:30",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 4:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "harm@totalutility:brewing_guide.potion": {
+          "$id": "harm",
+          "$name": "Daño",
+          "$full_name": "Poción de daño",
+          "$result_tex": "textures/items/potion_bottle_harm",
+          "$base_name": "Poción de veneno",
+          "$base_tex": "textures/items/potion_bottle_poison",
+          "$ing_name": "Ojo de araña fermentado",
+          "$ing_tex": "textures/items/spider_eye_fermented",
+          "$panel_size": [
+            "100%",
+            153
+          ],
+          "$body_size": [
+            112,
+            143
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción de veneno +\nOjo de araña\nfermentado",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Quita 3 corazones al\ninstante. Cura a los\nno muertos. También\nse hace con la de\ncuración.",
+                "size": [
+                  112,
+                  50
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: instantánea",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "II: 6 corazones",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slow@totalutility:brewing_guide.potion": {
+          "$id": "slow",
+          "$name": "Lentitud",
+          "$full_name": "Poción de lentitud",
+          "$result_tex": "textures/items/potion_bottle_moveSlowdown",
+          "$base_name": "Poción de rapidez",
+          "$base_tex": "textures/items/potion_bottle_moveSpeed",
+          "$ing_name": "Ojo de araña fermentado",
+          "$ing_tex": "textures/items/spider_eye_fermented",
+          "$panel_size": [
+            "100%",
+            153
+          ],
+          "$body_size": [
+            112,
+            143
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción de rapidez +\nOjo de araña\nfermentado",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "El objetivo camina\nmás lento. También se\nhace con la de salto.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 1:30",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "redstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/redstone_dust",
+                      "$tip": "Polvo de redstone"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Dura 4:00",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g5@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "glowstone": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": [
+                  112,
+                  18
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "slot@totalutility:brewing_guide.slot": {
+                      "$tex": "textures/items/glowstone_dust",
+                      "$tip": "Polvo de piedra luminosa"
+                    }
+                  },
+                  {
+                    "gap@common.empty_panel": {
+                      "size": [
+                        5,
+                        18
+                      ]
+                    }
+                  },
+                  {
+                    "text_panel": {
+                      "type": "panel",
+                      "size": [
+                        89,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "Nivel IV: 0:20",
+                            "size": [
+                              89,
+                              10
+                            ],
+                            "layer": 3,
+                            "color": "$f_color_format",
+                            "shadow": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "g6@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "infest@totalutility:brewing_guide.potion": {
+          "$id": "infest",
+          "$name": "Infestación",
+          "$full_name": "Poción de infestación",
+          "$result_tex": "textures/items/potion_bottle_infested",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Piedra",
+          "$ing_tex": "textures/blocks/stone",
+          "$panel_size": [
+            "100%",
+            115
+          ],
+          "$body_size": [
+            112,
+            105
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Piedra",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Al recibir daño\npueden salir peces\nde plata.",
+                "size": [
+                  112,
+                  30
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "nothing": {
+                "type": "label",
+                "text": "No se puede alargar\nni potenciar.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g7@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ooze@totalutility:brewing_guide.potion": {
+          "$id": "ooze",
+          "$name": "Exudación",
+          "$full_name": "Poción de exudación",
+          "$result_tex": "textures/items/potion_bottle_oozing",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Bloque de slime",
+          "$ing_tex": "textures/blocks/slime",
+          "$panel_size": [
+            "100%",
+            115
+          ],
+          "$body_size": [
+            112,
+            105
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Bloque\nde slime",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Al morir aparecen 2\nslimes.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "nothing": {
+                "type": "label",
+                "text": "No se puede alargar\nni potenciar.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g7@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "weave@totalutility:brewing_guide.potion": {
+          "$id": "weave",
+          "$name": "Tejedura",
+          "$full_name": "Poción de tejedura",
+          "$result_tex": "textures/items/potion_bottle_weaving",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Telaraña",
+          "$ing_tex": "textures/blocks/web",
+          "$panel_size": [
+            "100%",
+            115
+          ],
+          "$body_size": [
+            112,
+            105
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara +\nTelaraña",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Al morir deja\ntelarañas.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "nothing": {
+                "type": "label",
+                "text": "No se puede alargar\nni potenciar.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g7@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wind@totalutility:brewing_guide.potion": {
+          "$id": "wind",
+          "$name": "Vendaval",
+          "$full_name": "Poción de vendaval",
+          "$result_tex": "textures/items/potion_bottle_windCharged",
+          "$base_name": "Poción rara",
+          "$base_tex": "textures/items/potion_bottle_drinkable",
+          "$ing_name": "Vara de vorágine",
+          "$ing_tex": "textures/items/breeze_rod",
+          "$panel_size": [
+            "100%",
+            115
+          ],
+          "$body_size": [
+            112,
+            105
+          ],
+          "$body": [
+            {
+              "recipe@totalutility:brewing_guide.recipe_row": {}
+            },
+            {
+              "g1@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            },
+            {
+              "mix": {
+                "type": "label",
+                "text": "Poción rara + Vara\nde vorágine",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g2@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "effect": {
+                "type": "label",
+                "text": "Al morir suelta una\nráfaga de viento.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g3@common.empty_panel": {
+                "size": [
+                  112,
+                  3
+                ]
+              }
+            },
+            {
+              "time": {
+                "type": "label",
+                "text": "Duración: 3:00",
+                "size": [
+                  112,
+                  10
+                ],
+                "layer": 3,
+                "color": "$f_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g4@common.empty_panel": {
+                "size": [
+                  112,
+                  4
+                ]
+              }
+            },
+            {
+              "nothing": {
+                "type": "label",
+                "text": "No se puede alargar\nni potenciar.",
+                "size": [
+                  112,
+                  20
+                ],
+                "layer": 3,
+                "color": "$7_color_format",
+                "shadow": true
+              }
+            },
+            {
+              "g7@common.empty_panel": {
+                "size": [
+                  112,
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA 3: cómo mejorar una poción
+  "mods_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "card_0": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            41
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  31
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/redstone_dust",
+                            "$tip": "Polvo de redstone"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "Redstone",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "La poción dura más.",
+                      "size": [
+                        112,
+                        10
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_0@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_1": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            71
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  61
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/glowstone_dust",
+                            "$tip": "Polvo de piedra luminosa"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "Piedra luminosa",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Sube el nivel del\nefecto. No se\ncombina con\nredstone.",
+                      "size": [
+                        112,
+                        40
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_1@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_2": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            51
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  41
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/gunpowder",
+                            "$tip": "Pólvora"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "Pólvora",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "La vuelve\narrojadiza.",
+                      "size": [
+                        112,
+                        20
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_2@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_3": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            61
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  51
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/dragons_breath",
+                            "$tip": "Aliento de dragón"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "Aliento de\ndragón",
+                                  "size": [
+                                    89,
+                                    20
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Una arrojadiza pasa\na persistente: deja\nuna nube en el suelo.",
+                      "size": [
+                        112,
+                        30
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_3@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_4": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            91
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  81
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/spider_eye_fermented",
+                            "$tip": "Ojo de araña fermentado"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "Ojo fermentado",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Invierte el efecto:\nRapidez o Salto:\nLentitud\nCuración o Veneno:\nDaño\nVisión: Invisibilidad",
+                      "size": [
+                        112,
+                        60
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_4@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA 4: pasos para empezar
+  "how_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "card_0": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            61
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  51
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/blaze_powder",
+                            "$tip": "Polvo de blaze"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "1. Combustible",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Pon polvo de blaze a\nla izquierda. Cada\nuno da 20 usos.",
+                      "size": [
+                        112,
+                        30
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_0@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_1": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            51
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  41
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/potion_bottle_drinkable",
+                            "$tip": "Botella de agua"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "2. Agua",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Pon hasta 3 botellas\nde agua abajo.",
+                      "size": [
+                        112,
+                        20
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_1@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_2": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            71
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  61
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/nether_wart",
+                            "$tip": "Verruga del Nether"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "3. Verruga",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Ponla arriba para\nhacer la Poción\nrara, la base de casi\ntodas.",
+                      "size": [
+                        112,
+                        40
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_2@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_3": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            61
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  51
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/sugar",
+                            "$tip": "Ingrediente"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "4. Ingrediente",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Mira en las pestañas\ncuál necesitas y\nponlo arriba.",
+                      "size": [
+                        112,
+                        30
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_3@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      },
+      {
+        "card_4": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            61
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  112,
+                  51
+                ],
+                "controls": [
+                  {
+                    "head": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        112,
+                        18
+                      ],
+                      "controls": [
+                        {
+                          "slot@totalutility:brewing_guide.slot": {
+                            "$tex": "textures/items/redstone_dust",
+                            "$tip": "Mejoras"
+                          }
+                        },
+                        {
+                          "gap@common.empty_panel": {
+                            "size": [
+                              5,
+                              18
+                            ]
+                          }
+                        },
+                        {
+                          "title_panel": {
+                            "type": "panel",
+                            "size": [
+                              89,
+                              18
+                            ],
+                            "controls": [
+                              {
+                                "title": {
+                                  "type": "label",
+                                  "text": "5. Mejoras",
+                                  "size": [
+                                    89,
+                                    10
+                                  ],
+                                  "layer": 3,
+                                  "color": "$e_color_format",
+                                  "shadow": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "g1@common.empty_panel": {
+                      "size": [
+                        112,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "body": {
+                      "type": "label",
+                      "text": "Alarga, potencia o\nvuelve arrojadiza la\npoción.",
+                      "size": [
+                        112,
+                        30
+                      ],
+                      "layer": 3,
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "gap_4@common.empty_panel": {
+          "size": [
+            "100%",
+            2
+          ]
+        }
+      }
+    ]
+  },
+
+  // Une cada pestaña con su contenido
+  "scrolling_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "good_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "brewing_good_toggle",
+          "$scrolling_content": "totalutility:brewing_guide.good_content"
+        }
+      },
+      {
+        "bad_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "brewing_bad_toggle",
+          "$scrolling_content": "totalutility:brewing_guide.bad_content"
+        }
+      },
+      {
+        "mods_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "brewing_mods_toggle",
+          "$scrolling_content": "totalutility:brewing_guide.mods_content"
+        }
+      },
+      {
+        "how_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "brewing_how_toggle",
+          "$scrolling_content": "totalutility:brewing_guide.how_content"
+        }
+      }
+    ]
+  },
+
+  // Icono de las pestañas
+  "tab_icon": {
+    "type": "panel",
+    "size": [
+      16,
+      16
+    ],
+    "controls": [
+      {
+        "icon": {
+          "type": "image",
+          "texture": "$tab_tex",
+          "size": [
+            16,
+            16
+          ]
+        }
+      }
+    ]
+  },
+
+  // Panel final: títulos y botones de pestaña
+  "brewing_guide_panel@ryCGE:common.container_guide_panel": {
+    "$scrolling_content_control": "totalutility:brewing_guide.scrolling_content",
+    "$container_guide_title_panel_controls": [
+      {
+        "good_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Pociones",
+          "$tab_navigation_toggle": "brewing_good_toggle"
+        }
+      },
+      {
+        "bad_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Pociones dañinas",
+          "$tab_navigation_toggle": "brewing_bad_toggle"
+        }
+      },
+      {
+        "mods_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Mejorar pociones",
+          "$tab_navigation_toggle": "brewing_mods_toggle"
+        }
+      },
+      {
+        "how_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Cómo empezar",
+          "$tab_navigation_toggle": "brewing_how_toggle"
+        }
+      }
+    ],
+    "$container_guide_tab_navigation_panel_controls": [
+      {
+        "good_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "$is_left_most_tab": true,
+          "controls": [
+            {
+              "good_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "brewing_good_toggle",
+                "$toggle_group_forced_index": 0,
+                "$tab_content": "totalutility:brewing_guide.tab_icon",
+                "$tab_tex": "textures/items/potion_bottle_heal",
+                "$toggle_default_state": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "bad_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "bad_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "brewing_bad_toggle",
+                "$toggle_group_forced_index": 1,
+                "$tab_content": "totalutility:brewing_guide.tab_icon",
+                "$tab_tex": "textures/items/potion_bottle_poison"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "mods_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "mods_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "brewing_mods_toggle",
+                "$toggle_group_forced_index": 2,
+                "$tab_content": "totalutility:brewing_guide.tab_icon",
+                "$tab_tex": "textures/items/glowstone_dust"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "how_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "how_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "brewing_how_toggle",
+                "$toggle_group_forced_index": 3,
+                "$tab_content": "totalutility:brewing_guide.tab_icon",
+                "$tab_tex": "textures/items/brewing_stand"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

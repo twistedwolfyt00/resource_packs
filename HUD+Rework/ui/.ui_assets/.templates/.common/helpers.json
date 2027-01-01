@@ -1,0 +1,87 @@
+{
+  "namespace": "helpers",
+  "ct_hover@t.i": {
+    "texture": "textures/ui/purpleBorder",
+    "size": [
+      "100%c+8px",
+      "100%c+6px"
+    ],
+    "visible": "($hover_state or $pressed_state)",
+    "controls": [
+      {
+        "label": {
+          "text": "$cthvtxt",
+          "type": "label",
+          "max_size": "$hvms",
+          "$hvms|default": [
+            "default",
+            "default"
+          ],
+          "layer": 39497545
+        }
+      }
+    ],
+    "$cthvtxt|default": "",
+    "offset": "$hvofs",
+    "allow_clipping": false,
+    "layer": 39497544
+  },
+  "not_touch_scrolling_panel@common.scrolling_panel": {
+    "$scroll_track_image_control": "common.container_scrollbar_track",
+    "$scroll_box_mouse_image_control": "common.container_scroll_box_image"
+  },
+  "hud_scrolling_panel": {
+    "type": "input_panel",
+    "prevent_touch_input": true,
+    "controls": [
+      {
+        "scll@common.scrolling_panel": {}
+      }
+    ]
+  },
+  "ui_anim_fb": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "fps": "",
+    "reversible": false,
+    "easing": "linear",
+    "frame_count": "",
+    "frame_step": ""
+  },
+  "ui_scale_ref": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "property_bag": {
+      "#scale_ready": true,
+      "#scale_seed": "42727568683639"
+    }
+  },
+  "credit_label": {
+    "type": "label",
+    "text": "$credit_text",
+    "$credit_text|default": "bui.credit",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": "$credit_offset",
+    "$credit_offset|default": [
+      0,
+      2
+    ],
+    "font_scale_factor": 0.8,
+    "color": [
+      0.85,
+      0.85,
+      0.85
+    ],
+    "alpha": 0.75,
+    "shadow": true,
+    "layer": 60,
+    "$credit_seed|default": "42727568683639"
+  }
+}

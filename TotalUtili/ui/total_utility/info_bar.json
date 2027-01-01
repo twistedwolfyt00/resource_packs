@@ -1,0 +1,253 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Barra de información
+// Qué hace: Coordenadas de colores, brújulas, reloj y días jugados sobre la barra rápida.
+// Origen:   Total Utility PE (código propio)
+// ==================================================================
+{
+  "namespace": "tu_info",
+  "linea": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "100%c",
+      10
+    ],
+    "controls": [
+      {
+        "coordenadas": {
+          "type": "label",
+          "size": [
+            "default",
+            10
+          ],
+          "text": "#text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#player_position_text",
+              "binding_name_override": "#text",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "h1": {
+          "type": "panel",
+          "size": [
+            4,
+            10
+          ]
+        }
+      },
+      {
+        "b1": {
+          "type": "label",
+          "size": [
+            "default",
+            10
+          ],
+          "text": "|",
+          "color": [
+            1,
+            0.67,
+            0
+          ],
+          "shadow": true,
+          "layer": 2
+        }
+      },
+      {
+        "h2": {
+          "type": "panel",
+          "size": [
+            4,
+            10
+          ]
+        }
+      },
+      {
+        "recuperacion": {
+          "type": "panel",
+          "size": [
+            13,
+            10
+          ],
+          "controls": [
+            {
+              "dibujo": {
+                "type": "custom",
+                "renderer": "inventory_item_renderer",
+                "size": [
+                  11,
+                  11
+                ],
+                "layer": 2,
+                "property_bag": {
+                  "#item_id_aux": 43319296
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "brujula": {
+          "type": "panel",
+          "size": [
+            13,
+            10
+          ],
+          "controls": [
+            {
+              "dibujo": {
+                "type": "custom",
+                "renderer": "inventory_item_renderer",
+                "size": [
+                  11,
+                  11
+                ],
+                "layer": 2,
+                "property_bag": {
+                  "#item_id_aux": 22609920
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "reloj": {
+          "type": "panel",
+          "size": [
+            13,
+            10
+          ],
+          "controls": [
+            {
+              "dibujo": {
+                "type": "custom",
+                "renderer": "inventory_item_renderer",
+                "size": [
+                  11,
+                  11
+                ],
+                "layer": 2,
+                "property_bag": {
+                  "#item_id_aux": 22740992
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "h3": {
+          "type": "panel",
+          "size": [
+            3,
+            10
+          ]
+        }
+      },
+      {
+        "b2": {
+          "type": "label",
+          "size": [
+            "default",
+            10
+          ],
+          "text": "|",
+          "color": [
+            1,
+            0.67,
+            0
+          ],
+          "shadow": true,
+          "layer": 2
+        }
+      },
+      {
+        "h4": {
+          "type": "panel",
+          "size": [
+            4,
+            10
+          ]
+        }
+      },
+      {
+        "dias": {
+          "type": "label",
+          "size": [
+            "default",
+            10
+          ],
+          "text": "#text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#number_of_days_played_text",
+              "binding_name_override": "#text",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "panel": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%c",
+      "100%c"
+    ],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "layer": 5,
+    "controls": [
+      {
+        "linea@tu_info.linea": {}
+      },
+      {
+        "hueco_survival": {
+          "type": "panel",
+          "size": [
+            1,
+            29
+          ],
+          "bindings": [
+            {
+              "binding_name": "#show_survival_ui",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hueco_base": {
+          "type": "panel",
+          "size": [
+            1,
+            27
+          ]
+        }
+      }
+    ]
+  }
+}

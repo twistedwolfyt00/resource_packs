@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hpi.raise": {
+      "loop": true,
+      "bones": {
+        "hpi_root": {
+          "position": [0.0, "8.0 * (variable.hpi_sy ?? 0.0) / 0.55", 0.0]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "biomes": {
+    "default": {
+      "water_surface_color": "#44AFF5",
+      "water_surface_transparency": 0.15,
+      "fog_identifier": "minecraft:fog_default",
+      "remove_all_prior_fog": true,
+      "inherit_from_prior_fog": false
+    }
+  }
+}

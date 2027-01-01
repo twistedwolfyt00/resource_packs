@@ -1,0 +1,221 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Botones rápidos (bolsillo)
+// Qué hace: Los 4 botones de movimiento rápido, en 3 formas según el hueco de cada pantalla.
+// Origen:   Total Utility PE, con los botones de Quick Move (Arrow Studios)
+// ==================================================================
+{
+  "namespace": "totalutility:quick_pocket",
+
+  // Columna: encantar, piedra de afilar, faro
+  "column": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      18,
+      75
+    ],
+    "controls": [
+      {
+        "normal@common.default": {}
+      },
+      {
+        "gap_1@common.empty_panel": {
+          "size": [
+            18,
+            1
+          ]
+        }
+      },
+      {
+        "quick@common.quick_loot_toggle": {}
+      },
+      {
+        "gap_2@common.empty_panel": {
+          "size": [
+            18,
+            1
+          ]
+        }
+      },
+      {
+        "one@common.drop_one": {}
+      },
+      {
+        "gap_3@common.empty_panel": {
+          "size": [
+            18,
+            1
+          ]
+        }
+      },
+      {
+        "all@common.drop_all": {}
+      }
+    ],
+    "$ql_bt_size": [
+      18,
+      18
+    ],
+    "$ql_border_size": [
+      18,
+      18
+    ],
+    "layer": 10,
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle",
+    "offset": [
+      -3,
+      0
+    ]
+  },
+
+  // Fila: cofres, tolvas, dispensadores, fabricador
+  "row": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      75,
+      18
+    ],
+    "controls": [
+      {
+        "normal@common.default": {}
+      },
+      {
+        "gap_1@common.empty_panel": {
+          "size": [
+            1,
+            18
+          ]
+        }
+      },
+      {
+        "quick@common.quick_loot_toggle": {}
+      },
+      {
+        "gap_2@common.empty_panel": {
+          "size": [
+            1,
+            18
+          ]
+        }
+      },
+      {
+        "one@common.drop_one": {}
+      },
+      {
+        "gap_3@common.empty_panel": {
+          "size": [
+            1,
+            18
+          ]
+        }
+      },
+      {
+        "all@common.drop_all": {}
+      }
+    ],
+    "$ql_bt_size": [
+      18,
+      18
+    ],
+    "$ql_border_size": [
+      18,
+      18
+    ],
+    "layer": 10,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      4,
+      4
+    ]
+  },
+
+  // Cuadrícula 2x2: inventario, horno, telar, herrería, aldeanos...
+  "grid": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      37,
+      37
+    ],
+    "$ql_bt_size": [
+      18,
+      18
+    ],
+    "$ql_border_size": [
+      18,
+      18
+    ],
+    "layer": 10,
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [
+      -4,
+      -1
+    ],
+    "controls": [
+      {
+        "top": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            37,
+            18
+          ],
+          "controls": [
+            {
+              "normal@common.default": {}
+            },
+            {
+              "gap_1@common.empty_panel": {
+                "size": [
+                  1,
+                  18
+                ]
+              }
+            },
+            {
+              "quick@common.quick_loot_toggle": {}
+            }
+          ]
+        }
+      },
+      {
+        "gap@common.empty_panel": {
+          "size": [
+            37,
+            1
+          ]
+        }
+      },
+      {
+        "bottom": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            37,
+            18
+          ],
+          "controls": [
+            {
+              "one@common.drop_one": {}
+            },
+            {
+              "gap_1@common.empty_panel": {
+                "size": [
+                  1,
+                  18
+                ]
+              }
+            },
+            {
+              "all@common.drop_all": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

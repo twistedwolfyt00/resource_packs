@@ -1,0 +1,105 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Soporte para pociones
+// Qué hace: Coloca la guía de pociones a la izquierda. Se usa en interfaz clásica y de bolsillo.
+// Origen:   Total Utility PE, con el panel base de ItzRiyo157
+// ==================================================================
+{
+  "namespace": "brewing_stand",
+
+  // Fila: guía | unión | soporte | barra con botones libro/cofre/cerrar
+  "brewing_stand_panel": {
+    "$show_close_button": false,
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "default",
+      166
+    ],
+    "modifications": [
+      {
+        "control_name": "container_gamepad_helpers",
+        "operation": "remove"
+      },
+      {
+        "control_name": "selected_item_details_factory",
+        "operation": "remove"
+      },
+      {
+        "control_name": "item_lock_notification_factory",
+        "operation": "remove"
+      },
+      {
+        "control_name": "flying_item_renderer",
+        "operation": "remove"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "brewing_guide_center_fold@ryCGE:common.center_fold": {}
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "brewing_guide_panel@totalutility:brewing_guide.brewing_guide_panel": {}
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "brewing_guide_toolbar_anchor@ryCGE:common.toolbar_anchor": {}
+        }
+      }
+    ]
+  },
+
+  // Contenedor con los ayudantes que necesita el juego
+  "brewing_stand_with_guide": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      },
+      {
+        "brewing_stand_panel@brewing_stand.brewing_stand_panel": {}
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 15
+        }
+      }
+    ]
+  },
+
+  // Usa este panel en todas las interfaces
+  "brewing_stand_screen": {
+    "$screen_content": "brewing_stand.brewing_stand_with_guide",
+    "$screen_bg_content": "common.screen_background",
+    "$screen_background_alpha": 0.4,
+    "modifications": [
+      {
+        "array_name": "variables",
+        "operation": "remove",
+        "where": {
+          "requires": "$desktop_screen"
+        }
+      },
+      {
+        "array_name": "variables",
+        "operation": "remove",
+        "where": {
+          "requires": "$pocket_screen"
+        }
+      }
+    ]
+  }
+}

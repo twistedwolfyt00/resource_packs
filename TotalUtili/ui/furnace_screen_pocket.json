@@ -1,0 +1,21 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Pantalla de bolsillo: furnace
+// Qué hace: Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.
+// Origen:   Total Utility PE
+// ==================================================================
+{
+  "namespace": "furnace_pocket",
+  "furnace_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "tu_quick_buttons@totalutility:quick_pocket.grid": {}
+          }
+        ]
+      }
+    ]
+  }
+}

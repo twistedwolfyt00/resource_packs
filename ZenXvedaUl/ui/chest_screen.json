@@ -1,0 +1,18 @@
+{
+  "small_chest_panel": {
+    "$is_chest_screen": true
+  },
+  "large_chest_panel": {
+    "$is_chest_screen": true,
+    "$is_large_chest": true
+  },
+  "ender_chest_panel": {
+    "$is_chest_screen": true
+  },
+  "shulker_box_panel": {
+    "$is_chest_screen": true
+  },
+  "barrel_panel": {
+    "$is_chest_screen": true
+  }
+}

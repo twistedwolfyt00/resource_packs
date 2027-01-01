@@ -1,0 +1,10 @@
+pack.name=Baku Java Hitbox PRO v3.4.0
+pack.subpack.on=ПО УМОЛЧАНИЮ: красные хитбоксы
+pack.subpack.box_only=Режим: Только хитбокс
+pack.subpack.no_ray=Режим: Хитбокс + глаза (без луча)
+pack.subpack.lime=Цвет рамки: Салатовый
+pack.subpack.yellow=Цвет рамки: Жёлтый
+pack.subpack.cyan=Цвет рамки: Голубой
+pack.description=Визуальные хитбоксы игрока и 44 мобов. Красный по умолчанию. Автор: Baku.
+pack.subpack.starter=Только игрок (НАМЕРЕННО скрывает мобов)
+pack.subpack.white=Цвет рамки: Белый

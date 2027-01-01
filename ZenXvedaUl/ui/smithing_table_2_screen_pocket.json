@@ -1,0 +1,6 @@
+{
+  "smithing_table_panel": {
+    "$is_smithing_screen": true,
+    "$use_combined_hotbar_and_inventory": true
+  }
+}

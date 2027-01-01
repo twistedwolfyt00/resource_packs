@@ -1,0 +1,395 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "Creator: Gáo",
+    "name": "Custom Crosshairs",
+    "uuid": "0fcf0157-db74-4374-bd2b-19424299ed2e",
+    "version": [ 5, 1, 0 ],
+    "min_engine_version": [ 1, 21, 0 ]
+  },
+  "modules": [
+    {
+      "description": "Creator: Gáo",
+      "type": "resources",
+      "uuid": "4d9acba1-3728-4113-9f95-94f1430ba400",
+      "version": [ 5, 1, 0 ]
+    }
+  ],
+  "subpacks" :[
+    {
+      "folder_name":"balance",
+      "name":"Balance",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balanceRGB",
+       "name":"Balance (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balancehalf",
+      "name":"Balance (Half)",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balancehalfRGB",
+       "name":"Balance (§cR§2G§9B§f) (Half)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_dot",
+      "name":"Balance + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_dotRGB",
+       "name":"Balance + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_dothalf",
+      "name":"Balance + Dot (Half)",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_dothalfRGB",
+       "name":"Balance + Dot (§cR§2G§9B§f) (Half)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_Ssquare",
+      "name":"Balance + Small Square",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_SsquareRGB",
+       "name":"Balance + Small Square (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_circle",
+      "name":"Balance + Circle",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_circleRGB",
+       "name":"Balance + Circle (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_circle_dot",
+      "name":"Balance + Circle + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_circle_dotRGB",
+       "name":"Balance + Circle + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_corner",
+      "name":"Balance + Corner",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_cornerRGB",
+       "name":"Balance + Corner (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"balance_corner_dot",
+      "name":"Balance + Corner + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"balance_corner_dotRGB",
+       "name":"Balance + Corner + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    }, 
+
+
+
+    {
+      "folder_name":"circle",
+      "name":"Circle",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"circleRGB",
+       "name":"Circle (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"circle_dot",
+      "name":"Circle + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"circle_dotRGB",
+       "name":"Circle + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"corner",
+      "name":"Corner",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"cornerRGB",
+       "name":"Corner (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"corner_dot",
+      "name":"Corner + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"corner_dotRGB",
+       "name":"Corner + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"cornerI",
+      "name":"Inner Corner",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"cornerIRGB",
+       "name":"Inner Corner (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"cross",
+      "name":"Cross",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"crossRGB",
+       "name":"Cross (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"crosshalf",
+      "name":"Cross (Half)",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"crosshalfRGB",
+       "name":"Cross (§cR§2G§9B§f) (Half)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"cross_dot",
+      "name": "Cross + Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"cross_dotRGB",
+       "name":"Cross + Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"default",
+      "name":"Default",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"defaultRGB",
+       "name":"Default (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"default_circle",
+      "name":"Default + Circle",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"default_circleRGB",
+       "name":"Default + Circle (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {   
+      "folder_name":"default_corner",
+      "name":"Default + Corner",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"default_cornerRGB",
+       "name":"Default + Corner (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {   
+      "folder_name":"default_small",
+      "name":"Default Small",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"default_smallRGB",
+       "name":"Default Small (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"dot",
+      "name":"Dot",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"dotRGB",
+       "name":"Dot (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+    {
+      "folder_name":"heart",
+      "name":"Heart",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"heartRGB",
+       "name":"Heart (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+
+    {
+      "folder_name":"horiz",
+      "name":"Horizontal",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"horizRGB",
+       "name":"Horizontal (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"horiz_small",
+      "name":"Small Horizontal",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"horiz_smallRGB",
+       "name":"Small Horizontal (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"horiz_dot",
+      "name":"Horizontal + Dot",
+      "memory_tier":1
+   },
+    {
+      "folder_name":"horiz_dotRGB",
+      "name":"Horizontal + Dot (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+    {
+     "folder_name":"horiz_Ssquare",
+     "name":"Horizontal + Small Square",
+     "memory_tier":1
+    },
+    {
+      "folder_name":"horiz_SsquareRGB",
+      "name":"Horizontal + Small Square (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+    {   
+     "folder_name":"horiz_circle",
+     "name":"Horizontal + Circle",
+     "memory_tier":1
+    },
+    {
+      "folder_name":"horiz_circleRGB",
+      "name":"Horizontal + Circle (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+    {
+     "folder_name":"horiz_circle_dot",
+     "name":"Horizontal + Circle + Dot",
+     "memory_tier":1
+    },
+    {
+      "folder_name":"horiz_circle_dotRGB",
+      "name":"Horizontal + Circle + Dot (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"Iarrow",
+      "name":"Inner Arrow",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"IarrowRGB",
+       "name":"Inner Arrow (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"Iarrow_dot",
+      "name":"Inner Arrow + Dot",
+      "memory_tier":1
+    },
+    {
+      "folder_name":"Iarrow_dotRGB",
+      "name":"Inner Arrow + Dot (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+
+
+
+    {
+      "folder_name":"Oarrow",
+      "name":"Outer Arrow",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"OarrowRGB",
+       "name":"Outer Arrow (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"Oarrow_dot",
+      "name":"Outer Arrow + Dot",
+      "memory_tier":1
+    },
+    {
+      "folder_name":"Oarrow_dotRGB",
+      "name":"Outer Arrow + Dot (§cR§2G§9B§f)",
+      "memory_tier":1
+    },
+
+
+    {
+      "folder_name":"square",
+      "name":"Square",
+      "memory_tier":1
+    },
+    {
+       "folder_name":"squareRGB",
+       "name":"Square (§cR§2G§9B§f)",
+       "memory_tier":1
+    },
+    {
+      "folder_name":"square_dot",
+      "name":"Square + Dot",
+      "memory_tier":1
+    },
+    {
+      "folder_name":"square_dotRGB",
+      "name":"Square + Dot (§cR§2G§9B§f)",
+      "memory_tier":1
+    }
+  ]
+}

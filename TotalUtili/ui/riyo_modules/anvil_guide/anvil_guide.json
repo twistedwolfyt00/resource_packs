@@ -1,0 +1,2273 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Guía del yunque
+// Qué hace: 5 pestañas: colores, formato, mejores encantamientos, orden para encantar y nombres secretos.
+// Origen:   ItzRiyo157; traducción y correcciones de Total Utility PE
+// ==================================================================
+{
+  "namespace": "ryCGE:anvil_guide",
+
+  // Flecha entre pasos
+  "arrow_down_panel": {
+    "type": "panel",
+    "size": [
+      "100%",
+      17
+    ],
+    "layer": 10,
+    "controls": [
+      {
+        "arrow_icon": {
+          "type": "image",
+          "texture": "textures/ui/arrow_down_small",
+          "size": [
+            11,
+            9
+          ]
+        }
+      }
+    ]
+  },
+
+  // Número sobre el libro
+  "book_number_label": {
+    "type": "label",
+    "text": "$book_type_number",
+    "font_scale_factor": 0.8,
+    "size": [
+      "default",
+      "default"
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "shadow": true,
+    "color": "$f_color_format",
+    "layer": 9,
+    "ignored": "($book_type_number = '')"
+  },
+
+  // Casilla de un paso
+  "best_item_order_container_item": {
+    "type": "panel",
+    "size": [
+      18,
+      18
+    ],
+    "controls": [
+      {
+        "container_item@ryCGE:common.container_item_view": {
+          "$additional_control": "ryCGE:anvil_guide.book_number_label"
+        }
+      }
+    ]
+  },
+
+  // Un paso: objeto + libro = resultado y su coste
+  "row_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      18
+    ],
+    "controls": [
+      {
+        "stacking": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "default",
+            "100%"
+          ],
+          "controls": [
+            {
+              "slot_one@ryCGE:anvil_guide.best_item_order_container_item": {
+                "$item_rend_texture": "$slot_1_item_rend_texture",
+                "$cont_item_hover_text": "$slot_1_cont_item_hover_text",
+                "$book_type_number": "$slot_1_book_type_number"
+              }
+            },
+            {
+              "plus_panel@common.empty_panel": {
+                "size": [
+                  20,
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "plus_sign_icon@anvil.plus_sign_icon": {}
+                  }
+                ]
+              }
+            },
+            {
+              "slot_two@ryCGE:anvil_guide.best_item_order_container_item": {
+                "$item_rend_texture": "$slot_2_item_rend_texture",
+                "$cont_item_hover_text": "$slot_2_cont_item_hover_text",
+                "$book_type_number": "$slot_2_book_type_number"
+              }
+            },
+            {
+              "arrow_panel@common.empty_panel": {
+                "size": [
+                  34,
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "arrow_icon@anvil.arrow_icon": {}
+                  },
+                  {
+                    "xp_required_label": {
+                      "type": "label",
+                      "text": "$row_xp_required_text",
+                      "color": "$experience_text_color",
+                      "shadow": true,
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        2
+                      ],
+                      "layer": 12,
+                      "controls": [
+                        {
+                          "xp_orb_icon": {
+                            "type": "image",
+                            "texture": "textures/ui/riyo_modules/container_guide/xp",
+                            "color": "$experience_text_color",
+                            "size": [
+                              10,
+                              10
+                            ],
+                            "anchor_from": "right_middle",
+                            "anchor_to": "left_middle",
+                            "offset": [
+                              -1,
+                              0
+                            ],
+                            "layer": 13
+                          }
+                        },
+                        {
+                          "button_trigger": {
+                            "type": "button",
+                            "hover_control": "hover",
+                            "layer": 14,
+                            "controls": [
+                              {
+                                "hover": {
+                                  "type": "image",
+                                  "texture": "textures/ui/riyo_modules/container_guide/border",
+                                  "size": [
+                                    "100% + 1px",
+                                    "100% + 1px"
+                                  ],
+                                  "layer": 19,
+                                  "controls": [
+                                    {
+                                      "hover_text_panel@ryCGE:common.hover_text_panel": {
+                                        "$hover_text": "('Costo de experiencia: ' + $row_xp_required_text + ' niveles')"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "pressed_control": "hover"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "slot_tree@ryCGE:anvil_guide.best_item_order_container_item": {
+                "$item_rend_texture": "$slot_3_item_rend_texture",
+                "$cont_item_hover_text": "$slot_3_cont_item_hover_text",
+                "$book_type_number": "$slot_3_book_type_number"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Desplegable con todos los pasos de un objeto
+  "best_items_enchantment_order_item": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "$row_amount|default": 7,
+    "$r1s1_book_numb|default": "",
+    "$r1s2_book_numb|default": "",
+    "$r1s3_book_numb|default": "",
+    "$r2s1_book_numb|default": "",
+    "$r2s2_book_numb|default": "",
+    "$r2s3_book_numb|default": "",
+    "$r3s1_book_numb|default": "",
+    "$r3s2_book_numb|default": "",
+    "$r3s3_book_numb|default": "",
+    "$r4s1_book_numb|default": "",
+    "$r4s2_book_numb|default": "",
+    "$r4s3_book_numb|default": "",
+    "$r5s1_book_numb|default": "",
+    "$r5s2_book_numb|default": "",
+    "$r5s3_book_numb|default": "",
+    "$r6s1_book_numb|default": "",
+    "$r6s2_book_numb|default": "",
+    "$r6s3_book_numb|default": "",
+    "$r7s1_book_numb|default": "",
+    "$r7s2_book_numb|default": "",
+    "$r7s3_book_numb|default": "",
+    "controls": [
+      {
+        "main_item_toggle@common_toggles.light_content_toggle": {
+          "$button_content": "ryCGE:anvil_guide.best_items_enchantment_item_main_toggle_content",
+          "$toggle_name": "('best_item_enchant_order_name_' + $item_name)",
+          "$toggle_view_binding_name": "('best_item_order_toggle_' + $item_name)",
+          "size": [
+            "100%",
+            20
+          ]
+        }
+      },
+      {
+        "expand_panel": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "layer": 1,
+          "visible": false,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100% - 8px",
+                  "100%c"
+                ],
+                "controls": [
+                  {
+                    "padding_01@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        4
+                      ]
+                    }
+                  },
+                  {
+                    "row_1_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r1s1_item",
+                      "$slot_1_cont_item_hover_text": "$r1s1_hover_text",
+                      "$slot_1_book_type_number": "$r1s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r1s2_item",
+                      "$slot_2_cont_item_hover_text": "$r1s2_hover_text",
+                      "$slot_2_book_type_number": "$r1s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r1s3_item",
+                      "$slot_3_cont_item_hover_text": "$r1s3_hover_text",
+                      "$slot_3_book_type_number": "$r1s3_book_numb",
+                      "$row_xp_required_text": "$r1_row_xp_required_text"
+                    }
+                  },
+                  {
+                    "arrow_row_2@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 2)"
+                    }
+                  },
+                  {
+                    "row_2_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r2s1_item",
+                      "$slot_1_cont_item_hover_text": "$r2s1_hover_text",
+                      "$slot_1_book_type_number": "$r2s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r2s2_item",
+                      "$slot_2_cont_item_hover_text": "$r2s2_hover_text",
+                      "$slot_2_book_type_number": "$r2s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r2s3_item",
+                      "$slot_3_cont_item_hover_text": "$r2s3_hover_text",
+                      "$slot_3_book_type_number": "$r2s3_book_numb",
+                      "$row_xp_required_text": "$r2_row_xp_required_text",
+                      "ignored": "($row_amount < 2)"
+                    }
+                  },
+                  {
+                    "arrow_row_3@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 3)"
+                    }
+                  },
+                  {
+                    "row_3_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r3s1_item",
+                      "$slot_1_cont_item_hover_text": "$r3s1_hover_text",
+                      "$slot_1_book_type_number": "$r3s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r3s2_item",
+                      "$slot_2_cont_item_hover_text": "$r3s2_hover_text",
+                      "$slot_2_book_type_number": "$r3s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r3s3_item",
+                      "$slot_3_cont_item_hover_text": "$r3s3_hover_text",
+                      "$slot_3_book_type_number": "$r3s3_book_numb",
+                      "$row_xp_required_text": "$r3_row_xp_required_text",
+                      "ignored": "($row_amount < 3)"
+                    }
+                  },
+                  {
+                    "arrow_row_4@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 4)"
+                    }
+                  },
+                  {
+                    "row_4_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r4s1_item",
+                      "$slot_1_cont_item_hover_text": "$r4s1_hover_text",
+                      "$slot_1_book_type_number": "$r4s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r4s2_item",
+                      "$slot_2_cont_item_hover_text": "$r4s2_hover_text",
+                      "$slot_2_book_type_number": "$r4s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r4s3_item",
+                      "$slot_3_cont_item_hover_text": "$r4s3_hover_text",
+                      "$slot_3_book_type_number": "$r4s3_book_numb",
+                      "$row_xp_required_text": "$r4_row_xp_required_text",
+                      "ignored": "($row_amount < 4)"
+                    }
+                  },
+                  {
+                    "arrow_row_5@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 5)"
+                    }
+                  },
+                  {
+                    "row_5_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r5s1_item",
+                      "$slot_1_cont_item_hover_text": "$r5s1_hover_text",
+                      "$slot_1_book_type_number": "$r5s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r5s2_item",
+                      "$slot_2_cont_item_hover_text": "$r5s2_hover_text",
+                      "$slot_2_book_type_number": "$r5s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r5s3_item",
+                      "$slot_3_cont_item_hover_text": "$r5s3_hover_text",
+                      "$slot_3_book_type_number": "$r5s3_book_numb",
+                      "$row_xp_required_text": "$r5_row_xp_required_text",
+                      "ignored": "($row_amount < 5)"
+                    }
+                  },
+                  {
+                    "arrow_row_6@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 6)"
+                    }
+                  },
+                  {
+                    "row_6_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r6s1_item",
+                      "$slot_1_cont_item_hover_text": "$r6s1_hover_text",
+                      "$slot_1_book_type_number": "$r6s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r6s2_item",
+                      "$slot_2_cont_item_hover_text": "$r6s2_hover_text",
+                      "$slot_2_book_type_number": "$r6s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r6s3_item",
+                      "$slot_3_cont_item_hover_text": "$r6s3_hover_text",
+                      "$slot_3_book_type_number": "$r6s3_book_numb",
+                      "$row_xp_required_text": "$r6_row_xp_required_text",
+                      "ignored": "($row_amount < 6)"
+                    }
+                  },
+                  {
+                    "arrow_row_7@ryCGE:anvil_guide.arrow_down_panel": {
+                      "ignored": "($row_amount < 7)"
+                    }
+                  },
+                  {
+                    "row_7_panel@ryCGE:anvil_guide.row_content": {
+                      "$slot_1_item_rend_texture": "$r7s1_item",
+                      "$slot_1_cont_item_hover_text": "$r7s1_hover_text",
+                      "$slot_1_book_type_number": "$r7s1_book_numb",
+                      "$slot_2_item_rend_texture": "$r7s2_item",
+                      "$slot_2_cont_item_hover_text": "$r7s2_hover_text",
+                      "$slot_2_book_type_number": "$r7s2_book_numb",
+                      "$slot_3_item_rend_texture": "$r7s3_item",
+                      "$slot_3_cont_item_hover_text": "$r7s3_hover_text",
+                      "$slot_3_book_type_number": "$r7s3_book_numb",
+                      "$row_xp_required_text": "$r7_row_xp_required_text",
+                      "ignored": "($row_amount < 7)"
+                    }
+                  },
+                  {
+                    "padding_02@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        14
+                      ]
+                    }
+                  },
+                  {
+                    "total_cost_panel": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        12
+                      ],
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "('Costo total: ' + $row_xp_total_cost_text + ' niveles')",
+                            "color": "$experience_text_color",
+                            "shadow": true,
+                            "size": [
+                              "default",
+                              "default"
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "layer": 12
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "padding_03@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        4
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "('best_item_order_toggle_' + $item_name)",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA: orden para encantar (datos)
+  "best_item_enchantment_order_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "helmet@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "helmet",
+          "$item_display_name": "netherite_helmet",
+          "$best_item_label_display": "Casco",
+          "$row_amount": 6,
+          "$row_xp_total_cost_text": "45",
+          "$r1s1_item": "netherite_helmet",
+          "$r1s1_hover_text": "Casco de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Espinas III",
+          "$r1s3_item": "netherite_helmet",
+          "$r1s3_hover_text": "§bCasco de netherita\n§7Espinas III",
+          "$r1_row_xp_required_text": "12",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nRespiración III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nRespiración III\nIrrompible III",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "3",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nRespiración III\nIrrompible III",
+          "$r3s2_book_numb": "[1]",
+          "$r3s1_item": "netherite_helmet",
+          "$r3s1_hover_text": "§bCasco de netherita\n§7Espinas III",
+          "$r3s3_item": "netherite_helmet",
+          "$r3s3_hover_text": "§bCasco de netherita\n§7Espinas III\nRespiración III\nIrrompible III",
+          "$r3_row_xp_required_text": "11",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nProtección IV",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nReparación",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nProtección IV\nReparación",
+          "$r4_row_xp_required_text": "2",
+          "$r4s3_book_numb": "[2]",
+          "$r5s1_item": "book_enchanted",
+          "$r5s1_hover_text": "Libro encantado§7\nProtección IV\nReparación",
+          "$r5s1_book_numb": "[2]",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nAfinidad acuática",
+          "$r5s3_item": "book_enchanted",
+          "$r5s3_hover_text": "Libro encantado§7\nProtección IV\nReparación\nAfinidad acuática",
+          "$r5_row_xp_required_text": "3",
+          "$r5s3_book_numb": "[3]",
+          "$r6s1_item": "netherite_helmet",
+          "$r6s1_hover_text": "§bCasco de netherita\n§7Espinas III\nRespiración III\nIrrompible III",
+          "$r6s2_item": "book_enchanted",
+          "$r6s2_hover_text": "Libro encantado§7\nProtección IV\nReparación\nAfinidad acuática",
+          "$r6s2_book_numb": "[3]",
+          "$r6s3_item": "netherite_helmet",
+          "$r6s3_hover_text": "§bCasco de netherita\n§7Espinas III\nRespiración III\nIrrompible III\nProtección IV\nReparación\nAfinidad acuática",
+          "$r6_row_xp_required_text": "14"
+        }
+      },
+      {
+        "chestplate@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "chestplate",
+          "$item_display_name": "netherite_chestplate",
+          "$best_item_label_display": "Pechera",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "28",
+          "$r1s1_item": "netherite_chestplate",
+          "$r1s1_hover_text": "Pechera de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Espinas III",
+          "$r1s3_item": "netherite_chestplate",
+          "$r1s3_hover_text": "§bPechera de netherita\n§7Espinas III",
+          "$r1_row_xp_required_text": "12",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_chestplate",
+          "$r3s1_hover_text": "§bPechera de netherita\n§7Espinas III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_chestplate",
+          "$r3s3_hover_text": "§bPechera de netherita\n§7Espinas III\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "netherite_chestplate",
+          "$r4s1_hover_text": "§bPechera de netherita\n§7Espinas III\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nProtección IV",
+          "$r4s3_item": "netherite_chestplate",
+          "$r4s3_hover_text": "§bPechera de netherita\n§7Espinas III\nIrrompible III\nReparación\nProtección IV",
+          "$r4_row_xp_required_text": "7"
+        }
+      },
+      {
+        "leggings@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "leggings",
+          "$item_display_name": "netherite_leggings",
+          "$best_item_label_display": "Mallas",
+          "$row_amount": 5,
+          "$row_xp_total_cost_text": "44",
+          "$r1s1_item": "netherite_leggings",
+          "$r1s1_hover_text": "Mallas de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Sigilo rápido III",
+          "$r1s3_item": "netherite_leggings",
+          "$r1s3_hover_text": "§bMallas de netherita\n§7Sigilo rápido III",
+          "$r1_row_xp_required_text": "12",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nEspinas III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nEspinas III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_leggings",
+          "$r3s1_hover_text": "§bMallas de netherita\n§7Sigilo rápido III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nEspinas III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_leggings",
+          "$r3s3_hover_text": "§bMallas de netherita\n§7Sigilo rápido III\nEspinas III\nReparación",
+          "$r3_row_xp_required_text": "16",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nProtección IV",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nProtección IV\nIrrompible III",
+          "$r4s3_book_numb": "[2]",
+          "$r4_row_xp_required_text": "3",
+          "$r5s1_item": "netherite_leggings",
+          "$r5s1_hover_text": "§bMallas de netherita\n§7Sigilo rápido III\nEspinas III\nReparación",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nProtección IV\nIrrompible III",
+          "$r5s2_book_numb": "[2]",
+          "$r5s3_item": "netherite_leggings",
+          "$r5s3_hover_text": "§bMallas de netherita\n§7Sigilo rápido III\nEspinas III\nReparación\nProtección IV\nIrrompible III",
+          "$r5_row_xp_required_text": "11"
+        }
+      },
+      {
+        "boots@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "boots",
+          "$item_display_name": "netherite_boots",
+          "$best_item_label_display": "Botas",
+          "$row_amount": 7,
+          "$row_xp_total_cost_text": "66",
+          "$r1s1_item": "netherite_boots",
+          "$r1s1_hover_text": "Botas de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Velocidad de alma III",
+          "$r1s3_item": "netherite_boots",
+          "$r1s3_hover_text": "§bBotas de netherita\n§7Velocidad de alma III",
+          "$r1_row_xp_required_text": "12",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nEspinas III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nEspinas III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_boots",
+          "$r3s1_hover_text": "§bBotas de netherita\n§7Velocidad de alma III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nEspinas III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_boots",
+          "$r3s3_hover_text": "§bBotas de netherita\n§7Velocidad de alma III\nEspinas III\nReparación",
+          "$r3_row_xp_required_text": "16",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nAgilidad acuática III",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nCaída de pluma IV",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nAgilidad acuática III\nCaída de pluma IV",
+          "$r4s3_book_numb": "[2]",
+          "$r4_row_xp_required_text": "4",
+          "$r5s1_item": "netherite_boots",
+          "$r5s1_hover_text": "§bBotas de netherita\n§7Velocidad de alma III\nEspinas III\nReparación",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nAgilidad acuática III\nCaída de pluma IV",
+          "$r5s2_book_numb": "[2]",
+          "$r5s3_item": "netherite_boots",
+          "$r5s3_hover_text": "§bBotas de netherita\n§7Velocidad de alma III\nEspinas III\nReparación\nAgilidad acuática III\nCaída de pluma IV",
+          "$r5_row_xp_required_text": "14",
+          "$r6s1_item": "book_enchanted",
+          "$r6s1_hover_text": "Libro encantado§7\nProtección IV",
+          "$r6s2_item": "book_enchanted",
+          "$r6s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r6s3_item": "book_enchanted",
+          "$r6s3_hover_text": "Libro encantado§7\nProtección IV\nIrrompible III",
+          "$r6s3_book_numb": "[3]",
+          "$r6_row_xp_required_text": "3",
+          "$r7s1_item": "netherite_boots",
+          "$r7s1_hover_text": "§bBotas de netherita\n§7Velocidad de alma III\nEspinas III\nReparación\nAgilidad acuática III\nCaída de pluma IV",
+          "$r7s2_item": "book_enchanted",
+          "$r7s2_hover_text": "Libro encantado§7\nProtección IV\nIrrompible III",
+          "$r7s2_book_numb": "[3]",
+          "$r7s3_item": "netherite_boots",
+          "$r7s3_hover_text": "§bBotas de netherita\n§7Velocidad de alma III\nEspinas III\nReparación\nAgilidad acuática III\nCaída de pluma IV\nProtección IV\nIrrompible III",
+          "$r7_row_xp_required_text": "15"
+        }
+      },
+      {
+        "sword@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "sword",
+          "$item_display_name": "netherite_sword",
+          "$best_item_label_display": "Espada",
+          "$row_amount": 6,
+          "$row_xp_total_cost_text": "39",
+          "$r1s1_item": "netherite_sword",
+          "$r1s1_hover_text": "Espada de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Saqueo III",
+          "$r1s3_item": "netherite_sword",
+          "$r1s3_hover_text": "§bEspada de netherita\n§7Saqueo III",
+          "$r1_row_xp_required_text": "6",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nFilo V",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nFilo V\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_sword",
+          "$r3s1_hover_text": "§bEspada de netherita\n§7Saqueo III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nFilo V\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_sword",
+          "$r3s3_hover_text": "§bEspada de netherita\n§7Saqueo III\nFilo V\nReparación",
+          "$r3_row_xp_required_text": "9",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nAspecto ígneo II",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nEmpuje II",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nAspecto ígneo II\nEmpuje II",
+          "$r4s3_book_numb": "[2]",
+          "$r4_row_xp_required_text": "2",
+          "$r5s1_item": "netherite_sword",
+          "$r5s1_hover_text": "§bEspada de netherita\n§7Saqueo III\nFilo V\nReparación",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nAspecto ígneo II\nEmpuje II",
+          "$r5s2_book_numb": "[2]",
+          "$r5s3_item": "netherite_sword",
+          "$r5s3_hover_text": "§bEspada de netherita\n§7Saqueo III\nFilo V\nReparación\nAspecto ígneo II\nEmpuje II",
+          "$r5_row_xp_required_text": "10",
+          "$r6s1_item": "netherite_sword",
+          "$r6s1_hover_text": "§bEspada de netherita\n§7Saqueo III\nFilo V\nReparación\nAspecto ígneo II\nEmpuje II",
+          "$r6s2_item": "book_enchanted",
+          "$r6s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r6s3_item": "netherite_sword",
+          "$r6s3_hover_text": "§bEspada de netherita\n§7Saqueo III\nFilo V\nReparación\nAspecto ígneo II\nEmpuje II\nIrrompible III",
+          "$r6_row_xp_required_text": "10"
+        }
+      },
+      {
+        "axe@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "axe",
+          "$item_display_name": "netherite_axe",
+          "$best_item_label_display": "Hacha",
+          "$row_amount": 5,
+          "$row_xp_total_cost_text": "32",
+          "$r1s1_item": "netherite_axe",
+          "$r1s1_hover_text": "Hacha de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Fortuna III",
+          "$r1s3_item": "netherite_axe",
+          "$r1s3_hover_text": "§bHacha de netherita\n§7Fortuna III",
+          "$r1_row_xp_required_text": "6",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nEficiencia V",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nEficiencia V\nIrrompible III",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "3",
+          "$r3s1_item": "netherite_axe",
+          "$r3s1_hover_text": "§bHacha de netherita\n§7Fortuna III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nEficiencia V\nIrrompible III",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_axe",
+          "$r3s3_hover_text": "§bHacha de netherita\n§7Fortuna III\nEficiencia V\nIrrompible III",
+          "$r3_row_xp_required_text": "10",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nFilo V",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nReparación",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nFilo V\nReparación",
+          "$r4s3_book_numb": "[2]",
+          "$r4_row_xp_required_text": "2",
+          "$r5s1_item": "netherite_axe",
+          "$r5s1_hover_text": "§bHacha de netherita\n§7Fortuna III\nEficiencia V\nIrrompible III",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nFilo V\nReparación",
+          "$r5s2_book_numb": "[2]",
+          "$r5s3_item": "netherite_axe",
+          "$r5s3_hover_text": "§bHacha de netherita\n§7Fortuna III\nEficiencia V\nIrrompible III\nFilo V\nReparación",
+          "$r5_row_xp_required_text": "11"
+        }
+      },
+      {
+        "pickaxe@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "pickaxe",
+          "$item_display_name": "netherite_pickaxe",
+          "$best_item_label_display": "Pico",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "23",
+          "$r1s1_item": "netherite_pickaxe",
+          "$r1s1_hover_text": "Pico de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Fortuna III",
+          "$r1s3_item": "netherite_pickaxe",
+          "$r1s3_hover_text": "§bPico de netherita\n§7Fortuna III",
+          "$r1_row_xp_required_text": "6",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_pickaxe",
+          "$r3s1_hover_text": "§bPico de netherita\n§7Fortuna III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_pickaxe",
+          "$r3s3_hover_text": "§bPico de netherita\n§7Fortuna III\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "netherite_pickaxe",
+          "$r4s1_hover_text": "§bPico de netherita\n§7Fortuna III\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nEficiencia V",
+          "$r4s3_item": "netherite_pickaxe",
+          "$r4s3_hover_text": "§bPico de netherita\n§7Fortuna III\nIrrompible III\nReparación\nEficiencia V",
+          "$r4_row_xp_required_text": "8"
+        }
+      },
+      {
+        "shovel@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "shovel",
+          "$item_display_name": "netherite_shovel",
+          "$best_item_label_display": "Pala",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "21",
+          "$r1s1_item": "netherite_shovel",
+          "$r1s1_hover_text": "Pala de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Eficiencia V",
+          "$r1s3_item": "netherite_shovel",
+          "$r1s3_hover_text": "§bPala de netherita\n§7Eficiencia V",
+          "$r1_row_xp_required_text": "5",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_shovel",
+          "$r3s1_hover_text": "§bPala de netherita\n§7Eficiencia V",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_shovel",
+          "$r3s3_hover_text": "§bPala de netherita\n§7Eficiencia V\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "netherite_shovel",
+          "$r4s1_hover_text": "§bPala de netherita\n§7Eficiencia V\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nToque sedoso",
+          "$r4s3_item": "netherite_shovel",
+          "$r4s3_hover_text": "§bPala de netherita\n§7Eficiencia V\nIrrompible III\nReparación\nToque sedoso",
+          "$r4_row_xp_required_text": "7"
+        }
+      },
+      {
+        "hoe@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "hoe",
+          "$item_display_name": "netherite_hoe",
+          "$best_item_label_display": "Azada",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "23",
+          "$r1s1_item": "netherite_hoe",
+          "$r1s1_hover_text": "Azada de netherita",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Fortuna III",
+          "$r1s3_item": "netherite_hoe",
+          "$r1s3_hover_text": "§bAzada de netherita\n§7Fortuna III",
+          "$r1_row_xp_required_text": "6",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "netherite_hoe",
+          "$r3s1_hover_text": "§bAzada de netherita\n§7Fortuna III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "netherite_hoe",
+          "$r3s3_hover_text": "§bAzada de netherita\n§7Fortuna III\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "netherite_hoe",
+          "$r4s1_hover_text": "§bAzada de netherita\n§7Fortuna III\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nEficiencia V",
+          "$r4s3_item": "netherite_hoe",
+          "$r4s3_hover_text": "§bAzada de netherita\n§7Fortuna III\nIrrompible III\nReparación\nEficiencia V",
+          "$r4_row_xp_required_text": "8"
+        }
+      },
+      {
+        "bow@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "bow",
+          "$item_display_name": "bow_standby",
+          "$best_item_label_display": "Arco",
+          "$row_amount": 5,
+          "$row_xp_total_cost_text": "29",
+          "$r1s1_item": "bow_standby",
+          "$r1s1_hover_text": "Arco",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Poder V",
+          "$r1s3_item": "bow_standby",
+          "$r1s3_hover_text": "§bArco\n§7Poder V",
+          "$r1_row_xp_required_text": "5",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nPuñetazo II",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nPuñetazo II\nIrrompible III",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "3",
+          "$r3s1_item": "bow_standby",
+          "$r3s1_hover_text": "§bArco\n§7Poder V",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nPuñetazo II\nIrrompible III",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "bow_standby",
+          "$r3s3_hover_text": "§bArco\n§7Poder V\nPuñetazo II\nIrrompible III",
+          "$r3_row_xp_required_text": "9",
+          "$r4s1_item": "book_enchanted",
+          "$r4s1_hover_text": "Libro encantado§7\nInfinidad",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nFuego",
+          "$r4s3_item": "book_enchanted",
+          "$r4s3_hover_text": "Libro encantado§7\nInfinidad\nFuego",
+          "$r4s3_book_numb": "[2]",
+          "$r4_row_xp_required_text": "2",
+          "$r5s1_item": "bow_standby",
+          "$r5s1_hover_text": "§bArco\n§7Poder V\nPuñetazo II\nIrrompible III",
+          "$r5s2_item": "book_enchanted",
+          "$r5s2_hover_text": "Libro encantado§7\nInfinidad\nFuego",
+          "$r5s2_book_numb": "[2]",
+          "$r5s3_item": "bow_standby",
+          "$r5s3_hover_text": "§bArco\n§7Poder V\nPuñetazo II\nIrrompible III\nInfinidad\nFuego",
+          "$r5_row_xp_required_text": "10"
+        }
+      },
+      {
+        "crossbow@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "crossbow",
+          "$item_display_name": "crossbow_standby",
+          "$best_item_label_display": "Ballesta",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "19",
+          "$r1s1_item": "crossbow_standby",
+          "$r1s1_hover_text": "Ballesta",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Perforación IV",
+          "$r1s3_item": "crossbow_standby",
+          "$r1s3_hover_text": "§bBallesta\n§7Perforación IV",
+          "$r1_row_xp_required_text": "4",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "crossbow_standby",
+          "$r3s1_hover_text": "§bBallesta\n§7Perforación IV",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "crossbow_standby",
+          "$r3s3_hover_text": "§bBallesta\n§7Perforación IV\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "crossbow_standby",
+          "$r4s1_hover_text": "§bBallesta\n§7Perforación IV\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nCarga rápida III",
+          "$r4s3_item": "crossbow_standby",
+          "$r4s3_hover_text": "§bBallesta\n§7Perforación IV\nIrrompible III\nReparación\nCarga rápida III",
+          "$r4_row_xp_required_text": "6"
+        }
+      },
+      {
+        "fishingrod@ryCGE:anvil_guide.best_items_enchantment_order_item": {
+          "$item_name": "fishingrod",
+          "$item_display_name": "fishing_rod_uncast",
+          "$best_item_label_display": "Caña de pescar",
+          "$row_amount": 4,
+          "$row_xp_total_cost_text": "24",
+          "$r1s1_item": "fishing_rod_uncast",
+          "$r1s1_hover_text": "Caña de pescar",
+          "$r1s2_item": "book_enchanted",
+          "$r1s2_hover_text": "Libro encantado\n§7Suerte marina III",
+          "$r1s3_item": "fishing_rod_uncast",
+          "$r1s3_hover_text": "§bCaña de pescar\n§7Suerte marina III",
+          "$r1_row_xp_required_text": "6",
+          "$r2s1_item": "book_enchanted",
+          "$r2s1_hover_text": "Libro encantado§7\nIrrompible III",
+          "$r2s2_item": "book_enchanted",
+          "$r2s2_hover_text": "Libro encantado§7\nReparación",
+          "$r2s3_item": "book_enchanted",
+          "$r2s3_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r2s3_book_numb": "[1]",
+          "$r2_row_xp_required_text": "2",
+          "$r3s1_item": "fishing_rod_uncast",
+          "$r3s1_hover_text": "§bCaña de pescar\n§7Suerte marina III",
+          "$r3s2_item": "book_enchanted",
+          "$r3s2_hover_text": "Libro encantado§7\nIrrompible III\nReparación",
+          "$r3s2_book_numb": "[1]",
+          "$r3s3_item": "fishing_rod_uncast",
+          "$r3s3_hover_text": "§bCaña de pescar\n§7Suerte marina III\nIrrompible III\nReparación",
+          "$r3_row_xp_required_text": "7",
+          "$r4s1_item": "fishing_rod_uncast",
+          "$r4s1_hover_text": "§bCaña de pescar\n§7Suerte marina III\nIrrompible III\nReparación",
+          "$r4s2_item": "book_enchanted",
+          "$r4s2_hover_text": "Libro encantado§7\nAtracción III",
+          "$r4s3_item": "fishing_rod_uncast",
+          "$r4s3_hover_text": "§bCaña de pescar\n§7Suerte marina III\nIrrompible III\nReparación\nAtracción III",
+          "$r4_row_xp_required_text": "9"
+        }
+      }
+    ]
+  },
+
+  // Botón del desplegable
+  "best_items_enchantment_item_main_toggle_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "stacking": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1,
+          "controls": [
+            {
+              "item_panel": {
+                "type": "panel",
+                "size": [
+                  "100%y",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "item": {
+                      "type": "image",
+                      "texture": "$item_texture_path",
+                      "$item_display_name|default": "stick",
+                      "$item_texture_path|default": "('textures/items/' + $item_display_name)",
+                      "size": [
+                        16,
+                        16
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "padding@common.empty_panel": {
+                "size": [
+                  6,
+                  "100%"
+                ]
+              }
+            },
+            {
+              "label_panel": {
+                "type": "panel",
+                "size": [
+                  "fill",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "label_display": {
+                      "type": "label",
+                      "text": "$best_item_label_display",
+                      "size": [
+                        "100%",
+                        "default"
+                      ],
+                      "color": "$f_color_format",
+                      "shadow": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "show_icon": {
+          "$_icon_texture|default": "dark_plus",
+          "type": "image",
+          "texture": "('textures/ui/' + $_icon_texture)",
+          "size": [
+            8,
+            8
+          ],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [
+            -4,
+            0
+          ],
+          "layer": 2,
+          "variables": [
+            {
+              "requires": "($toggle_checked or $toggle_checked_hover)",
+              "$_icon_texture": "dark_minus"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // Un encantamiento, con aviso si es incompatible
+  "enchantment_label": {
+    "type": "label",
+    "text": "$enchantment_text",
+    "size": [
+      "default",
+      "default"
+    ],
+    "layer": 2,
+    "color": "$7_color_format",
+    "$has_additional_info|default": false,
+    "controls": [
+      {
+        "button_trigger": {
+          "ignored": "(not $has_additional_info)",
+          "type": "button",
+          "size": [
+            10,
+            10
+          ],
+          "anchor_from": "right_middle",
+          "anchor_to": "left_middle",
+          "offset": [
+            2,
+            0
+          ],
+          "hover_control": "hover",
+          "layer": 14,
+          "controls": [
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/ui/riyo_modules/container_guide/border",
+                "size": [
+                  "100% + 1px",
+                  "100% + 1px"
+                ],
+                "layer": 19,
+                "controls": [
+                  {
+                    "hover_text_panel@ryCGE:common.hover_text_panel": {}
+                  }
+                ]
+              }
+            },
+            {
+              "infoBulb": {
+                "type": "image",
+                "texture": "textures/ui/infobulb",
+                "size": [
+                  10,
+                  10
+                ],
+                "layer": 18
+              }
+            }
+          ],
+          "pressed_control": "hover"
+        }
+      }
+    ]
+  },
+
+  // Desplegable con los encantamientos de un objeto
+  "best_items_enchantment_item": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "main_item_toggle@common_toggles.light_content_toggle": {
+          "$button_content": "ryCGE:anvil_guide.best_items_enchantment_item_main_toggle_content",
+          "$toggle_name": "('best_item_enchant_name_' + $item_name)",
+          "$toggle_view_binding_name": "('best_item_toggle_' + $item_name)",
+          "size": [
+            "100%",
+            20
+          ]
+        }
+      },
+      {
+        "explain_panel": {
+          "type": "image",
+          "texture": "textures/ui/purpleBorder",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "layer": 1,
+          "visible": false,
+          "controls": [
+            {
+              "stacking": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  "100% - 8px",
+                  "100%c"
+                ],
+                "$is_helmet_enchant|default": false,
+                "$is_crossbow_enchant|default": false,
+                "$is_trident_enchant|default": false,
+                "$is_bow_enchant|default": false,
+                "$is_fishingrod_enchant|default": false,
+                "$is_mace_enchant|default": false,
+                "$is_boots_enchant|default": false,
+                "$is_sword_enchant|default": false,
+                "$include_mending|default": false,
+                "$include_protection|default": false,
+                "$include_unbreaking|default": false,
+                "$include_thorns|default": false,
+                "$include_swiftsneak|default": false,
+                "$include_sharpness|default": false,
+                "$include_fireaspect|default": false,
+                "$include_fortune|default": false,
+                "$include_silktouch|default": false,
+                "$include_efficiency|default": false,
+                "controls": [
+                  {
+                    "padding_01@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        4
+                      ]
+                    }
+                  },
+                  {
+                    "mending@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_mending)",
+                      "$enchantment_text": "Reparación"
+                    }
+                  },
+                  {
+                    "protection@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_protection)",
+                      "$enchantment_text": "Protección IV"
+                    }
+                  },
+                  {
+                    "unbreaking@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_unbreaking)",
+                      "$enchantment_text": "Irrompible III"
+                    }
+                  },
+                  {
+                    "respiration@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_helmet_enchant)",
+                      "$enchantment_text": "Respiración III"
+                    }
+                  },
+                  {
+                    "aquaaffinity@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_helmet_enchant)",
+                      "$enchantment_text": "Afinidad acuática"
+                    }
+                  },
+                  {
+                    "thorns@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_thorns)",
+                      "$has_additional_info": true,
+                      "$enchantment_text": "Espinas III",
+                      "$hover_text": "Opcional. Gasta durabilidad extra."
+                    }
+                  },
+                  {
+                    "swiftsneak@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_swiftsneak)",
+                      "$enchantment_text": "Sigilo rápido III"
+                    }
+                  },
+                  {
+                    "featherfalling@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_boots_enchant)",
+                      "$enchantment_text": "Caída de pluma IV"
+                    }
+                  },
+                  {
+                    "depthstrider@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_boots_enchant)",
+                      "$enchantment_text": "Agilidad acuática III"
+                    }
+                  },
+                  {
+                    "soulspeed@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_boots_enchant)",
+                      "$has_additional_info": true,
+                      "$hover_text": "Opcional. Gasta durabilidad extra.",
+                      "$enchantment_text": "Velocidad de alma III"
+                    }
+                  },
+                  {
+                    "sharpness@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_sharpness)",
+                      "$enchantment_text": "Filo V"
+                    }
+                  },
+                  {
+                    "looting@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_sword_enchant)",
+                      "$enchantment_text": "Saqueo III"
+                    }
+                  },
+                  {
+                    "fireaspect@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_fireaspect)",
+                      "$enchantment_text": "Aspecto ígneo II"
+                    }
+                  },
+                  {
+                    "knockback@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_sword_enchant)",
+                      "$enchantment_text": "Empuje II"
+                    }
+                  },
+                  {
+                    "efficiency@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_efficiency)",
+                      "$enchantment_text": "Eficiencia V"
+                    }
+                  },
+                  {
+                    "silktouch@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_silktouch)",
+                      "$has_additional_info": true,
+                      "$hover_text": "Incompatible con Fortuna.",
+                      "$enchantment_text": "Toque sedoso"
+                    }
+                  },
+                  {
+                    "fortune@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $include_fortune)",
+                      "$has_additional_info": true,
+                      "$hover_text": "Incompatible con Toque sedoso.",
+                      "$enchantment_text": "Fortuna III"
+                    }
+                  },
+                  {
+                    "power@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_bow_enchant)",
+                      "$enchantment_text": "Poder V"
+                    }
+                  },
+                  {
+                    "infinity@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_bow_enchant)",
+                      "$enchantment_text": "Infinidad"
+                    }
+                  },
+                  {
+                    "flame@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_bow_enchant)",
+                      "$enchantment_text": "Fuego"
+                    }
+                  },
+                  {
+                    "punch@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_bow_enchant)",
+                      "$enchantment_text": "Puñetazo II"
+                    }
+                  },
+                  {
+                    "quickcharge@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_crossbow_enchant)",
+                      "$enchantment_text": "Carga rápida III"
+                    }
+                  },
+                  {
+                    "multishot@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_crossbow_enchant)",
+                      "$enchantment_text": "Disparo múltiple"
+                    }
+                  },
+                  {
+                    "piercing@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_crossbow_enchant)",
+                      "$enchantment_text": "Perforación IV"
+                    }
+                  },
+                  {
+                    "loyalty@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_trident_enchant)",
+                      "$enchantment_text": "Lealtad III"
+                    }
+                  },
+                  {
+                    "channeling@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_trident_enchant)",
+                      "$enchantment_text": "Conductividad"
+                    }
+                  },
+                  {
+                    "riptide@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_trident_enchant)",
+                      "$has_additional_info": true,
+                      "$hover_text": "Incompatible con Lealtad §oy§r Conductividad.",
+                      "$enchantment_text": "Aguas revueltas III"
+                    }
+                  },
+                  {
+                    "impaling@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_trident_enchant)",
+                      "$enchantment_text": "Empalamiento V"
+                    }
+                  },
+                  {
+                    "density@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_mace_enchant)",
+                      "$enchantment_text": "Densidad V",
+                      "$has_additional_info": true,
+                      "$hover_text": "Incompatible con Brecha."
+                    }
+                  },
+                  {
+                    "breach@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_mace_enchant)",
+                      "$has_additional_info": true,
+                      "$hover_text": "Incompatible con Densidad.",
+                      "$enchantment_text": "Brecha IV"
+                    }
+                  },
+                  {
+                    "windbrust@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_mace_enchant)",
+                      "$enchantment_text": "Ráfaga de viento III"
+                    }
+                  },
+                  {
+                    "luckofthesea@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_fishingrod_enchant)",
+                      "$enchantment_text": "Suerte marina III"
+                    }
+                  },
+                  {
+                    "lure@ryCGE:anvil_guide.enchantment_label": {
+                      "ignored": "(not $is_fishingrod_enchant)",
+                      "$enchantment_text": "Atracción III"
+                    }
+                  },
+                  {
+                    "padding_02@common.empty_panel": {
+                      "size": [
+                        "100%",
+                        4
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "('best_item_toggle_' + $item_name)",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA: mejores encantamientos (datos)
+  "best_item_enchantment_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "helmet@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "helmet",
+          "$item_display_name": "netherite_helmet",
+          "$best_item_label_display": "Casco",
+          "$is_helmet_enchant": true,
+          "$include_mending": true,
+          "$include_protection": true,
+          "$include_unbreaking": true,
+          "$include_thorns": true
+        }
+      },
+      {
+        "chestplate@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "chestplate",
+          "$item_display_name": "netherite_chestplate",
+          "$best_item_label_display": "Pechera",
+          "$include_mending": true,
+          "$include_protection": true,
+          "$include_unbreaking": true,
+          "$include_thorns": true
+        }
+      },
+      {
+        "leggings@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "leggings",
+          "$item_display_name": "netherite_leggings",
+          "$best_item_label_display": "Mallas",
+          "$include_mending": true,
+          "$include_protection": true,
+          "$include_unbreaking": true,
+          "$include_thorns": true,
+          "$include_swiftsneak": true
+        }
+      },
+      {
+        "boots@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "boots",
+          "$item_display_name": "netherite_boots",
+          "$best_item_label_display": "Botas",
+          "$is_boots_enchant": true,
+          "$include_mending": true,
+          "$include_protection": true,
+          "$include_unbreaking": true,
+          "$include_thorns": true
+        }
+      },
+      {
+        "sword@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "sword",
+          "$item_display_name": "netherite_sword",
+          "$best_item_label_display": "Espada",
+          "$include_mending": true,
+          "$include_unbreaking": true,
+          "$include_sharpness": true,
+          "$include_fireaspect": true,
+          "$is_sword_enchant": true
+        }
+      },
+      {
+        "axe@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "axe",
+          "$item_display_name": "netherite_axe",
+          "$best_item_label_display": "Hacha",
+          "$include_mending": true,
+          "$include_unbreaking": true,
+          "$include_sharpness": true,
+          "$include_efficiency": true,
+          "$include_silktouch": true,
+          "$include_fortune": true
+        }
+      },
+      {
+        "pickaxe@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "pickaxe",
+          "$item_display_name": "netherite_pickaxe",
+          "$best_item_label_display": "Pico",
+          "$include_mending": true,
+          "$include_unbreaking": true,
+          "$include_efficiency": true,
+          "$include_silktouch": true,
+          "$include_fortune": true
+        }
+      },
+      {
+        "shovel@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "shovel",
+          "$item_display_name": "netherite_shovel",
+          "$best_item_label_display": "Pala",
+          "$include_mending": true,
+          "$include_unbreaking": true,
+          "$include_efficiency": true,
+          "$include_silktouch": true,
+          "$include_fortune": true
+        }
+      },
+      {
+        "hoe@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "hoe",
+          "$item_display_name": "netherite_hoe",
+          "$best_item_label_display": "Azada",
+          "$include_mending": true,
+          "$include_unbreaking": true,
+          "$include_efficiency": true,
+          "$include_silktouch": true,
+          "$include_fortune": true
+        }
+      },
+      {
+        "elytra@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "elytra",
+          "$item_display_name": "elytra",
+          "$best_item_label_display": "Élitros",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      },
+      {
+        "bow@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "bow",
+          "$item_display_name": "bow_standby",
+          "$best_item_label_display": "Arco",
+          "$include_unbreaking": true,
+          "$is_bow_enchant": true
+        }
+      },
+      {
+        "crossbow@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "crossbow",
+          "$item_display_name": "crossbow_standby",
+          "$best_item_label_display": "Ballesta",
+          "$include_unbreaking": true,
+          "$include_mending": true,
+          "$is_crossbow_enchant": true
+        }
+      },
+      {
+        "trident@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "trident",
+          "$item_display_name": "trident",
+          "$best_item_label_display": "Tridente",
+          "$include_unbreaking": true,
+          "$include_mending": true,
+          "$is_trident_enchant": true
+        }
+      },
+      {
+        "mace@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "mace",
+          "$item_display_name": "mace",
+          "$best_item_label_display": "Maza",
+          "$include_unbreaking": true,
+          "$include_mending": true,
+          "$include_fireaspect": true,
+          "$is_mace_enchant": true
+        }
+      },
+      {
+        "fishingrod@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "fishingrod",
+          "$item_display_name": "fishing_rod_uncast",
+          "$best_item_label_display": "Caña de pescar",
+          "$include_unbreaking": true,
+          "$include_mending": true,
+          "$is_fishingrod_enchant": true
+        }
+      },
+      {
+        "shears@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "shears",
+          "$item_display_name": "shears",
+          "$best_item_label_display": "Tijeras",
+          "$include_unbreaking": true,
+          "$include_mending": true,
+          "$include_efficiency": true,
+          "$include_silktouch": true
+        }
+      },
+      {
+        "flintandsteel@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "flintandsteel",
+          "$item_display_name": "flint_and_steel",
+          "$best_item_label_display": "Pedernal y acero",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      },
+      {
+        "shield@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "shield",
+          "$item_texture_path": "textures/ui/riyo_modules/container_guide/shield",
+          "$best_item_label_display": "Escudo",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      },
+      {
+        "carrotonstick@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "carrotonstick",
+          "$item_display_name": "carrot_on_a_stick",
+          "$best_item_label_display": "Caña con zanahoria",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      },
+      {
+        "warpedstick@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "warpedstick",
+          "$item_display_name": "warped_fungus_on_a_stick",
+          "$best_item_label_display": "Caña con hongo",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      },
+      {
+        "brush@ryCGE:anvil_guide.best_items_enchantment_item": {
+          "$item_name": "brush",
+          "$item_display_name": "brush",
+          "$best_item_label_display": "Cepillo",
+          "$include_unbreaking": true,
+          "$include_mending": true
+        }
+      }
+    ]
+  },
+
+  // Una línea de código
+  "color_codes_item": {
+    "type": "button",
+    "size": [
+      "100%",
+      14
+    ],
+    "hover_control": "hover",
+    "$color_text_format|default": "a",
+    "$color_text_name_display|default": "Green",
+    "$color_text_name|default": "green",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "alpha": 0.2,
+          "size": [
+            "100%",
+            12
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "line": {
+          "type": "image",
+          "texture": "textures/ui/Black",
+          "alpha": 0.48,
+          "size": [
+            "90%",
+            1
+          ],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [
+            0,
+            0.5
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "color_codes_text": {
+          "type": "label",
+          "text": "$color_codes_text_display",
+          "size": [
+            "default",
+            "default"
+          ],
+          "shadow": true,
+          "text_alignment": "center",
+          "layer": 2,
+          "offset": [
+            6,
+            0
+          ],
+          "$show_section_sign|default": true,
+          "controls": [
+            {
+              "section_sign": {
+                "ignored": "(not $show_section_sign)",
+                "type": "image",
+                "texture": "textures/ui/riyo_modules/container_guide/section_sign",
+                "size": [
+                  6,
+                  8
+                ],
+                "anchor_from": "left_middle",
+                "anchor_to": "right_middle",
+                "layer": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/ui/riyo_modules/container_guide/border",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 3,
+          "$use_hover_text|default": true,
+          "controls": [
+            {
+              "hover_text_panel@ryCGE:common.hover_text_panel": {
+                "ignored": "(not $use_hover_text)",
+                "$hover_text": "$color_codes_text_hover"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "pressed_control": "hover"
+  },
+
+  // PESTAÑA: nombres secretos
+  "nametag_easter_eggs_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "$show_section_sign": false,
+    "controls": [
+      {
+        "dinnerbone@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "Dinnerbone",
+          "$color_codes_text_hover": "Cualquier mob llamado 'Dinnerbone'\naparece boca abajo."
+        }
+      },
+      {
+        "grumm@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "Grumm",
+          "$color_codes_text_hover": "Cualquier mob llamado 'Grumm'\naparece boca abajo."
+        }
+      },
+      {
+        "jeb_@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "jeb_",
+          "$color_codes_text_hover": "Una oveja llamada 'jeb_' cambia de color\nsin parar, con efecto arcoíris."
+        }
+      },
+      {
+        "toast@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "Toast",
+          "$color_codes_text_hover": "Un conejo llamado 'Toast' recibe un aspecto especial\nen memoria del conejo perdido de la novia\nde un jugador (xyzen420)."
+        }
+      },
+      {
+        "johnny@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "Johnny",
+          "$color_codes_text_hover": "Un vindicador llamado 'Johnny' se vuelve agresivo\ny ataca a todos los mobs, incluso al Wither\n(menos a los ghasts y a otros illagers)."
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA: códigos de formato
+  "formatting_codes_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "k_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "k = §kaleatorio",
+          "$color_codes_text_hover": "Las letras que siguen al código k cambian sin parar,\npero ocupan el mismo ancho que las originales.\nPor ejemplo, en lugar de una 'i' sale otro\ncarácter estrecho."
+        }
+      },
+      {
+        "l_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "l = §lNegrita",
+          "$use_hover_text": false
+        }
+      },
+      {
+        "o_format@ryCGE:anvil_guide.color_codes_item": {
+          "$use_hover_text": false,
+          "$color_codes_text_display": "o = §oCursiva"
+        }
+      },
+      {
+        "r_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "r = §rRestablecer",
+          "$color_codes_text_hover": "El código r quita el estilo de lo que sigue.\nEjemplo: §oXXX§rYYY\nSirve para quitar la cursiva que aparece\nal renombrar un objeto en el yunque."
+        }
+      }
+    ]
+  },
+
+  // PESTAÑA: códigos de color
+  "color_codes_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 12,
+    "controls": [
+      {
+        "0_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "0 = §0Negro",
+          "$color_codes_text_hover": "§0Negro§f (black)\nColor del texto:\n RGB: [0, 0, 0]\n Hex: #000000\nColor de la sombra:\n RGB: [0, 0, 0]\n Hex: #000000"
+        }
+      },
+      {
+        "1_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "1 = §1Azul oscuro",
+          "$color_codes_text_hover": "§1Azul oscuro§f (dark_blue)\nColor del texto:\n RGB: [0, 0, 170]\n Hex: #0000AA\nColor de la sombra:\n RGB: [0, 0, 42]\n Hex: #00002A"
+        }
+      },
+      {
+        "2_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "2 = §2Verde oscuro",
+          "$color_codes_text_hover": "§2Verde oscuro§f (dark_green)\nColor del texto:\n RGB: [0, 170, 0]\n Hex: #00AA00\nColor de la sombra:\n RGB: [0, 42, 0]\n Hex: #002A00"
+        }
+      },
+      {
+        "3_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "3 = §3Cian oscuro",
+          "$color_codes_text_hover": "§3Cian oscuro§f (dark_aqua)\nColor del texto:\n RGB: [0, 170, 170]\n Hex: #00AAAA\nColor de la sombra:\n RGB: [0, 42, 42]\n Hex: #002A2A"
+        }
+      },
+      {
+        "4_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "4 = §4Rojo oscuro",
+          "$color_codes_text_hover": "§4Rojo oscuro§f (dark_red)\nColor del texto:\n RGB: [170, 0, 0]\n Hex: #AA0000\nColor de la sombra:\n RGB: [42, 0, 0]\n Hex: #2A0000"
+        }
+      },
+      {
+        "5_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "5 = §5Morado oscuro",
+          "$color_codes_text_hover": "§5Morado oscuro§f (dark_purple)\nColor del texto:\n RGB: [170, 0, 170]\n Hex: #AA00AA\nColor de la sombra:\n RGB: [42, 0, 42]\n Hex: #2A002A"
+        }
+      },
+      {
+        "6_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "6 = §6Dorado",
+          "$color_codes_text_hover": "§6Dorado§f (gold)\nColor del texto:\n RGB: [255, 170, 0]\n Hex: #FFAA00\nColor de la sombra:\n RGB: [64, 42, 0]\n Hex: #3E2A00"
+        }
+      },
+      {
+        "7_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "7 = §7Gris",
+          "$color_codes_text_hover": "§7Gris§f (gray)\nColor del texto:\n RGB: [198, 198, 198]\n Hex: #C6C6C6\nColor de la sombra:\n RGB: [49, 49, 49]\n Hex: #313131"
+        }
+      },
+      {
+        "8_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "8 = §8Gris oscuro",
+          "$color_codes_text_hover": "§8Gris oscuro§f (dark_gray)\nColor del texto:\n RGB: [85, 85, 85]\n Hex: #555555\nColor de la sombra:\n RGB: [21, 21, 21]\n Hex: #151515"
+        }
+      },
+      {
+        "9_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "9 = §9Azul",
+          "$color_codes_text_hover": "§9Azul§f (blue)\nColor del texto:\n RGB: [85, 85, 255]\n Hex: #5555FF\nColor de la sombra:\n RGB: [21, 21, 63]\n Hex: #15153F"
+        }
+      },
+      {
+        "a_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "a = §aVerde",
+          "$color_codes_text_hover": "§aVerde§f (green)\nColor del texto:\n RGB: [85, 255, 85]\n Hex: #55FF55\nColor de la sombra:\n RGB: [21, 63, 21]\n Hex: #153F15"
+        }
+      },
+      {
+        "b_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "b = §bCian",
+          "$color_codes_text_hover": "§bCian§f (aqua)\nColor del texto:\n RGB: [85, 255, 255]\n Hex: #55FFFF\nColor de la sombra:\n RGB: [21, 63, 63]\n Hex: #153F3F"
+        }
+      },
+      {
+        "c_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "c = §cRojo",
+          "$color_codes_text_hover": "§cRojo§f (red)\nColor del texto:\n RGB: [255, 85, 85]\n Hex: #FF5555\nColor de la sombra:\n RGB: [63, 21, 21]\n Hex: #3F1515"
+        }
+      },
+      {
+        "d_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "d = §dMorado claro",
+          "$color_codes_text_hover": "§dMorado claro§f (light_purple)\nColor del texto:\n RGB: [255, 85, 255]\n Hex: #FF55FF\nColor de la sombra:\n RGB: [63, 21, 63]\n Hex: #3F153F"
+        }
+      },
+      {
+        "e_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "e = §eAmarillo",
+          "$color_codes_text_hover": "§eAmarillo§f (yellow)\nColor del texto:\n RGB: [255, 255, 85]\n Hex: #FFFF55\nColor de la sombra:\n RGB: [63, 63, 21]\n Hex: #3F3F15"
+        }
+      },
+      {
+        "f_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "f = §fBlanco",
+          "$color_codes_text_hover": "§fBlanco§f (white)\nColor del texto:\n RGB: [255, 255, 255]\n Hex: #FFFFFF\nColor de la sombra:\n RGB: [63, 63, 63]\n Hex: #3F3F3F"
+        }
+      },
+      {
+        "g_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "g = §gOro Minecoin",
+          "$color_codes_text_hover": "§gOro Minecoin§f (minecoin_gold)\nColor del texto:\n RGB: [221, 214, 5]\n Hex: #DDD605\nColor de la sombra:\n RGB: [55, 53, 1]\n Hex: #373501"
+        }
+      },
+      {
+        "h_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "h = §hCuarzo",
+          "$color_codes_text_hover": "§hCuarzo§f (material_quartz)\nColor del texto:\n RGB: [227, 212, 209]\n Hex: #E3D4D1\nColor de la sombra:\n RGB: [56, 53, 52]\n Hex: #383534"
+        }
+      },
+      {
+        "i_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "i = §iHierro",
+          "$color_codes_text_hover": "§iHierro§f (material_iron)\nColor del texto:\n RGB: [206, 202, 202]\n Hex: #CECACA\nColor de la sombra:\n RGB: [51, 50, 50]\n Hex: #333232"
+        }
+      },
+      {
+        "j_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "j = §jNetherita",
+          "$color_codes_text_hover": "§jNetherita§f (material_netherite)\nColor del texto:\n RGB: [68, 58, 59]\n Hex: #443A3B\nColor de la sombra:\n RGB: [17, 14, 14]\n Hex: #110E0E"
+        }
+      },
+      {
+        "m_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "m = §mRedstone",
+          "$color_codes_text_hover": "§mRedstone§f (material_redstone)\nColor del texto:\n RGB: [151, 22, 7]\n Hex: #971607\nColor de la sombra:\n RGB: [37, 5, 1]\n Hex: #250501"
+        }
+      },
+      {
+        "n_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "n = §nCobre",
+          "$color_codes_text_hover": "§nCobre§f (material_copper)\nColor del texto:\n RGB: [180, 104, 77]\n Hex: #B4684D\nColor de la sombra:\n RGB: [45, 26, 19]\n Hex: #2D1A13"
+        }
+      },
+      {
+        "p_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "p = §pOro",
+          "$color_codes_text_hover": "§pOro§f (material_gold)\nColor del texto:\n RGB: [222, 177, 45]\n Hex: #DEB12D\nColor de la sombra:\n RGB: [55, 44, 11]\n Hex: #372C0B"
+        }
+      },
+      {
+        "q_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "q = §qEsmeralda",
+          "$color_codes_text_hover": "§qEsmeralda§f (material_emerald)\nColor del texto:\n RGB: [17, 159, 54]\n Hex: #119F36\nColor de la sombra:\n RGB: [4, 40, 13]\n Hex: #04280D"
+        }
+      },
+      {
+        "s_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "s = §sDiamante",
+          "$color_codes_text_hover": "§sDiamante§f (material_diamond)\nColor del texto:\n RGB: [44, 186, 168]\n Hex: #2CBAA8\nColor de la sombra:\n RGB: [11, 46, 42]\n Hex: #0B2E2A"
+        }
+      },
+      {
+        "t_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "t = §tLapislázuli",
+          "$color_codes_text_hover": "§tLapislázuli§f (material_lapis)\nColor del texto:\n RGB: [33, 73, 123]\n Hex: #21497B\nColor de la sombra:\n RGB: [8, 18, 30]\n Hex: #08121E"
+        }
+      },
+      {
+        "u_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "u = §uAmatista",
+          "$color_codes_text_hover": "§uAmatista§f (material_amethyst)\nColor del texto:\n RGB: [154, 92, 198]\n Hex: #9A5CC6\nColor de la sombra:\n RGB: [38, 23, 49]\n Hex: #261731"
+        }
+      },
+      {
+        "v_format@ryCGE:anvil_guide.color_codes_item": {
+          "$color_codes_text_display": "v = §vResina",
+          "$color_codes_text_hover": "§vResina§f (material_resin)\nColor del texto:\n RGB: [235, 114, 20]\n Hex: #EB7114\nColor de la sombra:\n RGB: [59, 29, 5]\n Hex: #3B1D05"
+        }
+      }
+    ]
+  },
+
+  // Une cada pestaña con su contenido
+  "anvil_guide_scrolling_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "color_codes_content_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "color_codes_toggle",
+          "$scrolling_content": "ryCGE:anvil_guide.color_codes_content"
+        }
+      },
+      {
+        "formatting_codes_content_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "formatting_codes_toggle",
+          "$scrolling_content": "ryCGE:anvil_guide.formatting_codes_content"
+        }
+      },
+      {
+        "best_item_enchantment_content_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "best_item_enchantment_toggle",
+          "$scrolling_content": "ryCGE:anvil_guide.best_item_enchantment_content"
+        }
+      },
+      {
+        "best_item_enchantment_order_content_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "best_item_enchantment_orders_toggle",
+          "$scrolling_content": "ryCGE:anvil_guide.best_item_enchantment_order_content"
+        }
+      },
+      {
+        "nametag_easter_eggs_content_panel@ryCGE:common.scrolling_panel": {
+          "$scrolling_panel_toggle": "nametag_easter_eggs_toggle",
+          "$scrolling_content": "ryCGE:anvil_guide.nametag_easter_eggs_content"
+        }
+      }
+    ]
+  },
+
+  // Panel final: títulos y botones de pestaña
+  "anvil_guide_panel@ryCGE:common.container_guide_panel": {
+    "$scrolling_content_control": "ryCGE:anvil_guide.anvil_guide_scrolling_content",
+    "$container_guide_title_panel_controls": [
+      {
+        "color_codes_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Códigos de color",
+          "$tab_navigation_toggle": "color_codes_toggle"
+        }
+      },
+      {
+        "formatting_codes_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Códigos de formato",
+          "$tab_navigation_toggle": "formatting_codes_toggle"
+        }
+      },
+      {
+        "best_item_enchantment_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Mejores encantamientos",
+          "$tab_navigation_toggle": "best_item_enchantment_toggle"
+        }
+      },
+      {
+        "best_item_enchantment_orders_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Orden para encantar",
+          "$tab_navigation_toggle": "best_item_enchantment_orders_toggle"
+        }
+      },
+      {
+        "nametag_easter_eggs_title@ryCGE:common.container_guide_title": {
+          "$tab_title_text": "Nombres secretos",
+          "$tab_navigation_toggle": "nametag_easter_eggs_toggle"
+        }
+      }
+    ],
+    "$container_guide_tab_navigation_panel_controls": [
+      {
+        "color_codes_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "$is_left_most_tab": true,
+          "controls": [
+            {
+              "color_codes_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "color_codes_toggle",
+                "$toggle_default_state": true,
+                "$toggle_group_forced_index": 0,
+                "$tab_icon_texture": "color_codes_icon"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "formatting_codes_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "formatting_codes_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "formatting_codes_toggle",
+                "$toggle_group_forced_index": 1,
+                "$tab_icon_texture": "formatting_codes_icon"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nametag_eastereggs_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "nametag_easter_eggs_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "nametag_easter_eggs_toggle",
+                "$toggle_group_forced_index": 3,
+                "$tab_icon_texture": "nametag_easter_eggs_icon"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fill_padding_01@common.empty_panel": {
+          "size": [
+            "fill",
+            "100%"
+          ]
+        }
+      },
+      {
+        "best_item_enchantment_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "controls": [
+            {
+              "best_item_enchantment_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "best_item_enchantment_toggle",
+                "$toggle_group_forced_index": 2,
+                "$tab_icon_texture": "best_item_enchantment_icon"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "best_item_enchantment_order_tab_panel": {
+          "type": "panel",
+          "size": [
+            25,
+            "100%"
+          ],
+          "$is_right_most_tab": true,
+          "controls": [
+            {
+              "best_item_enchantment_orders_tab@ryCGE:common.tab_navigation": {
+                "$tab_view_binding_name": "best_item_enchantment_orders_toggle",
+                "$toggle_group_forced_index": 4,
+                "$tab_icon_texture": "best_item_enchantment_order_icon"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

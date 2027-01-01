@@ -1,0 +1,458 @@
+{
+ "namespace": "crosshair",
+
+  "balance": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance"
+  },  
+
+  "balanceRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "balance_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_dot"
+  },  
+
+  "balance_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "balancehalf": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balancehalf"
+  },  
+
+  "balancehalfRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balancehalf",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "balance_dothalf": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_dothalf"
+  },  
+
+  "balance_dothalfRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_dothalf",
+    "color": "@rainbow.rgb_frames_01"
+  }, 
+
+  "balance_Ssquare": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_Ssquare"
+  },  
+
+  "balance_SsquareRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_Ssquare",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "balance_circle": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_circle"
+  },  
+
+  "balance_circleRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_circle",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "balance_circle_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_circle_dot"
+  },  
+
+  "balance_circle_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_circle_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },
+  
+  "balance_corner": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_corner"
+  },  
+
+  "balance_cornerRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_corner",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+  
+  "balance_corner_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_corner_dot"
+  }, 
+
+  "balance_corner_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/balance_corner_dot",
+    "color": "@rainbow.rgb_frames_01"
+  }, //18 - balance
+
+  "circle": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/circle"
+  },  
+
+  "circleRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/circle",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "circle_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/circle_dot"
+  },  
+
+  "circle_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/circle_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },  // 22 - circle
+
+  "corner": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/corner"
+  },  
+
+  "cornerRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/corner",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "corner_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/corner_dot"
+  },  
+
+  "corner_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/corner_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },
+  
+  "cornerI": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cornerI"
+  },  
+
+  "cornerIRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cornerI",
+    "color": "@rainbow.rgb_frames_01"
+  }, // 28 - corner
+
+  "cross": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cross"
+  },  
+
+  "crossRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cross",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "cross_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cross_dot"
+  },  
+
+  "cross_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/cross_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "crosshalf": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/crosshalf"
+  },  
+
+  "crosshalfRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/crosshalf",
+    "color": "@rainbow.rgb_frames_01"
+  }, // cross - 34
+
+  "default": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default"
+  },  
+
+  "defaultRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "default_circle": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_circle"
+  },  
+
+  "default_circleRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_circle",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "default_corner": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_corner"
+  },  
+
+  "default_cornerRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_corner",
+    "color": "@rainbow.rgb_frames_01"
+  },
+  
+  "default_small": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_s"
+  },  
+
+  "default_smallRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/default_s",
+    "color": "@rainbow.rgb_frames_01"
+  },// default - 40
+
+  "dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/dot"
+  },  
+
+  "dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/dot",
+    "color": "@rainbow.rgb_frames_01"
+  },  //dot - 42
+
+  "heart": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/heartr"
+  },  
+
+  "heartRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/heart",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "horiz": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz"
+  }, 
+
+  "horiz_small": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_small"
+  },  
+
+  "horiz_smallRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_small",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "horizRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "horiz_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_dot"
+  },  
+
+  "horiz_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_dot",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "horiz_Ssquare": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_Ssquare"
+  },  
+
+  "horiz_SsquareRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_Ssquare",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "horiz_circle": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_circle"
+  },  
+
+  "horiz_circleRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_circle",
+    "color": "@rainbow.rgb_frames_01"
+  },  
+
+  "horiz_circle_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_circle_dot"
+  },  
+
+  "horiz_circle_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/horiz_circle_dot",
+    "color": "@rainbow.rgb_frames_01"
+  }, // horizontal - 52
+
+  "Iarrow": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Iarrow"
+  },  
+
+  "IarrowRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Iarrow",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "Iarrow_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Iarrow_dot"
+  },  
+
+  "Iarrow_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Iarrow_dot",
+    "color": "@rainbow.rgb_frames_01"
+  }, // Inner arrow - 56
+
+  "Oarrow": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Oarrow"
+  },  
+
+  "OarrowRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Oarrow",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "Oarrow_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Oarrow_dot"
+  },  
+
+  "Oarrow_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/Oarrow_dot",
+    "color": "@rainbow.rgb_frames_01"
+  }, // Outer arrow - 60
+
+  "square": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/square"
+  },  
+
+  "squareRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/square",
+    "color": "@rainbow.rgb_frames_01"
+  },
+
+  "square_dot": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/square_dot"
+  },  
+
+  "square_dotRGB": {
+    "type": "image",
+    "size": [ 9, 9 ],
+    "texture": "textures/crosshair/square_dot",
+    "color": "@rainbow.rgb_frames_01"
+  } // Outer arrow - 64
+}

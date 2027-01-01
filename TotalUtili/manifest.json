@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§l§bTotal Utility PE §r§7v3.0",
+    "description": "§7Pack de utilidades todo-en-uno para Minecraft Bedrock.\n§fSin niebla · Nubes · Vida de mobs · Durabilidad · Quick Move · Barra XP RGB · Días/Coordenadas/Brújula · Rareza · Contorno blanco + Pasto completo · Modo oscuro · Guía del yunque · Guía de pociones · Bordes de minerales · Bordes de chunk",
+    "uuid": "d2e4b7bc-86cb-543e-be93-e60b30c0812d",
+    "version": [
+      3,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "cdc1bd1e-69fc-5d52-88f2-6bc4e0466e8c",
+      "version": [
+        3,
+        0,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}

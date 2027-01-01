@@ -1,0 +1,219 @@
+{
+  "namespace": "hbsl",
+  "hotbar_settings": {
+    "size": [
+      42,
+      22
+    ],
+    "controls": [
+      {
+        "df@hbsl.custom_hotbar_selector_panel": {
+          "$section": 0
+        }
+      },
+      {
+        "1@hbsl.custom_hotbar_selector_panel": {
+          "$section": 1
+        }
+      },
+      {
+        "2@hbsl.custom_hotbar_selector_panel": {
+          "$section": 2
+        }
+      },
+      {
+        "3@hbsl.custom_hotbar_selector_panel": {
+          "$section": 3
+        }
+      },
+      {
+        "4@hbsl.custom_hotbar_selector_panel": {
+          "$section": 4
+        }
+      },
+      {
+        "5@hbsl.custom_hotbar_selector_panel": {
+          "$section": 5
+        }
+      },
+      {
+        "6@hbsl.custom_hotbar_selector_panel": {
+          "$section": 6
+        }
+      },
+      {
+        "7@hbsl.custom_hotbar_selector_panel": {
+          "$section": 7
+        }
+      },
+      {
+        "8@hbsl.custom_hotbar_selector_panel": {
+          "$section": 8
+        }
+      },
+      {
+        "9@hbsl.custom_hotbar_selector_panel": {
+          "$section": 9
+        }
+      },
+      {
+        "10@hbsl.custom_hotbar_selector_panel": {
+          "$section": 10
+        }
+      },
+      {
+        "11@hbsl.custom_hotbar_selector_panel": {
+          "$section": 11
+        }
+      }
+    ],
+    "type": "panel",
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "hud_hotbar_selector",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "offset": [
+      214,
+      -1.5
+    ]
+  },
+  "custom_hotbar_selector_panel": {
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "shihb_c",
+        "source_property_name": "(#slider_value = $section)",
+        "target_property_name": "#visible"
+      }
+    ],
+    "type": "panel",
+    "controls": [
+      {
+        "left": {
+          "type": "image",
+          "texture": "('textures/ui/.texture_assets/.custom_hotbars/'+$section+'/'+hotbar_start)",
+          "size": [
+            22,
+            22
+          ],
+          "offset": [
+            -9.5,
+            0
+          ],
+          "controls": [
+            {
+              "keyboard_left_button@common_buttons.light_text_button": {
+                "$border_visible": true,
+                "size": [
+                  16,
+                  16
+                ],
+                "$pressed_button_name": "button.hotbar_inventory_left",
+                "$button_text": "§l<",
+                "layer": 4096
+              }
+            }
+          ]
+        }
+      },
+      {
+        "right": {
+          "type": "image",
+          "texture": "('textures/ui/.texture_assets/.custom_hotbars/'+$section+'/'+hotbar_end)",
+          "size": [
+            22,
+            22
+          ],
+          "offset": [
+            9.5,
+            0
+          ],
+          "controls": [
+            {
+              "keyboard_right_button@common_buttons.light_text_button": {
+                "$border_visible": true,
+                "size": [
+                  16,
+                  16
+                ],
+                "$pressed_button_name": "button.hotbar_inventory_right",
+                "$button_text": "§l>",
+                "layer": 4096
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "selector_stack@t.vsp": {
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_left",
+    "offset": [
+      196,
+      -1.5
+    ],
+    "size": [
+      "100%cm",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "clock_compass_wrap": {
+          "type": "panel",
+          "size": [
+            "100%c",
+            "100%c"
+          ],
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "controls": [
+            {
+              "clock_compass@hud_essentials.reccomplock": {
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [
+                  -10,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sel_gap": {
+          "type": "panel",
+          "size": [
+            1,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "hud_hotbar_selector",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "selector@hbsl.hotbar_settings": {
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

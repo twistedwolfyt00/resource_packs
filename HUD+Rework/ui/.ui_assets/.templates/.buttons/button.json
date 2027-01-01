@@ -1,0 +1,8 @@
+{
+  "namespace": "uvi_buttons",
+  "red_content_button@common_buttons.light_content_button": {
+    "$pressed_button_texture": "textures/ui/button_red_pressed",
+    "$hover_button_texture": "textures/ui/button_borderless_lighthover",
+    "$default_button_texture": "textures/ui/button_red"
+  }
+}

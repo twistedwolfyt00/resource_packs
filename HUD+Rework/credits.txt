@@ -1,0 +1,17 @@
+-credits-
+
+ZackyProYT (https://m.youtube.com/@zackyproyt) - for improving debug screen, xp percentage, xp indicator, rgb crosshair.
+
+DimzCraft (https://youtube.com/@dimz_craft) - Chunk Coordinates.
+
+T1M0THY (https://youtube.com/@T1M0THYYt, https://www.curseforge.com/minecraft-bedrock/texture-packs/toggle-night-vision/download/6192422) - Quick Settings (F5), night vision ui.
+
+YuuhaLand (https://github.com/YuuhaLand/Tabkey_Playerlist_UI/releases) - Tab player list source code/template.
+
+tlgm (https://mcpedl.com/user/real_tlgm) Show hud animation.
+
+Sugger (https://mcpedl.com/user/sugger) hud variable code.
+
+amBro (https://youtube.com/@axmbro?si=elgfnHnjcT-b7O5T) menu button mapping.
+
+Pepe (https://mcpedl.com/user/pepeonmcpedl) Durability Viewer, fps counter, inventory hud.

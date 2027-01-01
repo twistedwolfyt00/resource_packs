@@ -1,0 +1,29 @@
+{
+  "button": {
+    "prevent_touch_input": true
+  },
+  "slider": {
+    "prevent_touch_input": true
+  },
+  "base_screen/loading_bars_background": {
+    "ignored": true
+  },
+  "scrolling_panel": {
+    "$touch": false
+  },
+  "container_scroll_bar_side_rails": {
+    "alpha": "$a",
+    "$a|default": 1.0,
+    "$scroll_gutter_texture|default": "textures/ui/ScrollGutterWithBG",
+    "texture": "$scroll_gutter_texture"
+  },
+  "container_scroll_box_image": {
+    "alpha": "$a",
+    "$a|default": 1.0,
+    "texture": "$scroll_box_texture",
+    "$scroll_box_texture|default": "textures/ui/ScrollBox"
+  },
+  "scroll_bar_and_track": {
+    "clips_children": false
+  }
+}

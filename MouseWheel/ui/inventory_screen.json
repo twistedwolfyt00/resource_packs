@@ -1,0 +1,13 @@
+{
+	"inventory_container_item": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_front",
+				"value": {
+					"mouse_tweaks@deesse_mouseWheelTweaks.main": {}
+				}
+			}
+		]
+	}
+}

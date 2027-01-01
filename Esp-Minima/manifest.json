@@ -1,0 +1,42 @@
+{
+    "format_version": 2,
+    "header": {
+        "description": "Enables ESP for Enties with strategic values only. eg Hostile Mobs, Players, Beds, Chests, etc. Most meaningful to use - Mod MCPE",
+        "name": "Esp - Minimal",
+        "uuid": "7a3d1b4e-52f8-4c91-a6e3-9d8f0c2b5a17",
+        "version": [
+            2,
+            3,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            13,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "description": "Minimal ESP! Excludes passive mobs but includes players, hostile, neutral mobs, beds, storages, etc. through blocks! - Mod MCPE",
+            "type": "resources",
+            "uuid": "b5e8c2d1-3f7a-49b6-8e1d-a4c7f6390e52",
+            "version": [
+                2,
+                3,
+                0
+            ]
+        }
+    ],
+    "subpacks": [
+        {
+            "folder_name": "health_bar_disabled",
+            "name": "§lDisable Player Health Bar§r\n§7Hides the hearts only§r",
+            "memory_tier": 1
+        },
+        {
+            "folder_name": "health_bar_enabled",
+            "name": "§lEnable Player Health Bar§r\n§7Shows floating hearts above players§r",
+            "memory_tier": 1
+        }
+    ]
+}

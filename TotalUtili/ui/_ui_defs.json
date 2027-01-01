@@ -1,0 +1,24 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Lista de módulos
+// Qué hace: Archivos de interfaz propios que el juego debe cargar.
+// Origen:   Total Utility PE
+// ==================================================================
+{
+
+  // Si añades un archivo nuevo en ui/, apúntalo aquí
+  "ui_defs": [
+    "ui/riyo_modules/anvil_guide/common.json",
+    "ui/riyo_modules/anvil_guide/anvil_guide.json",
+    "ui/total_utility/item_rarity.json",
+    "ui/total_utility/quick_buttons_pocket.json",
+    "ui/total_utility/brewing_guide.json",
+    "ui/total_utility/info_bar.json",
+    "ui/durability_display/config.json",
+    "ui/durability_display/container_data.json",
+    "ui/durability_display/hud.json",
+    "ui/durability_display/common.json",
+    "ui/.ui_assets/.screens/.hud/rgb_xp_bar.json",
+    "ui/.ui_assets/.templates/.common/helpers.json",
+    "uibt/chat_tweaks.ui"
+  ]
+}

@@ -1,0 +1,16 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Telar
+// Qué hace: Quita el botón de ayuda.
+// Origen:   Bedrock Tweaks
+// ==================================================================
+{
+  "namespace": "loom",
+  "toolbar_panel/toolbar_background/toolbar_stack_panel/help_button_panel": {
+    "modifications": [
+      {
+        "control_name": "help_button",
+        "operation": "remove"
+      }
+    ]
+  }
+}

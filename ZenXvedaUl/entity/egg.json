@@ -1,0 +1,40 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "minecraft:egg",
+            "materials": {
+                "default": "egg",
+                "defaultt": "entity_emissive_alpha"
+            },
+            "textures": {
+                "default": "textures/items/egg",
+                "warm": "textures/items/brown_egg",
+                "cold": "textures/items/blue_egg",
+                "hb": "textures/hitbox/hb"
+            },
+            "geometry": {
+                "default": "geometry.item_sprite",
+                "hb": "geometry.hb_projectile"
+            },
+            "render_controllers": [
+                "controller.render.egg",
+                "controller.render.hb_box"
+            ],
+            "animations": {
+                "flying": "animation.actor.billboard",
+                "hb": "animation.hb_static"
+            },
+            "scripts": {
+                "animate": [
+                    "flying",
+                    "hb"
+                ],
+                "pre_animation": [
+                    "t.variant = query.property('minecraft:climate_variant');",
+                    "v.index = (t.variant == 'temperate') ? 0 : ((t.variant == 'warm') ? 1 : 2);"
+                ]
+            }
+        }
+    }
+}

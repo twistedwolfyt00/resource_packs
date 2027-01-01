@@ -1,0 +1,15 @@
+{
+	"materials": {
+		"version": "1.0.0",
+
+		"particles_alpha_nocull:particles_alpha": {
+			"+states": [ "DisableCulling" ]
+		},
+		"particles_alpha_flat:particles_alpha": {
+			"-defines": ["FANCY"]
+		},
+		"particles_add_single_side:particles_add": {
+			"-states": [ "DisableCulling" ]
+		}
+	}
+}

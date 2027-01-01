@@ -1,0 +1,13 @@
+// ==================================================================
+// TOTAL UTILITY PE  |  Barra XP RGB
+// Qué hace: Animación de colores de la barra de experiencia.
+// Origen:   Bruhh69
+// ==================================================================
+{
+  "namespace": "xprgb",
+  "xp_anim@helpers.ui_anim_fb": {
+    "fps": 18,
+    "frame_count": 18,
+    "frame_step": 18
+  }
+}

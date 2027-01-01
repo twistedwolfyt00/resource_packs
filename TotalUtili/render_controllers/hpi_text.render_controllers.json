@@ -1,0 +1,195 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.hpi.heart": {
+      "geometry": "Geometry.hpi_heart",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Texture.hpi_heart"
+      ]
+    },
+    "controller.render.hpi.sl": {
+      "geometry": "Geometry.hpi_sl",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Texture.hpi_slash"
+      ]
+    },
+    "controller.render.hpi.c1": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_c1",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_c1 ?? 10]"
+      ]
+    },
+    "controller.render.hpi.c2": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_c2",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_c2 ?? 10]"
+      ]
+    },
+    "controller.render.hpi.c3": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_c3",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_c3 ?? 10]"
+      ]
+    },
+    "controller.render.hpi.m1": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_m1",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_m1 ?? 10]"
+      ]
+    },
+    "controller.render.hpi.m2": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_m2",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_m2 ?? 10]"
+      ]
+    },
+    "controller.render.hpi.m3": {
+      "arrays": {
+        "textures": {
+          "Array.hpi_d": [
+            "Texture.hpi_d0",
+            "Texture.hpi_d1",
+            "Texture.hpi_d2",
+            "Texture.hpi_d3",
+            "Texture.hpi_d4",
+            "Texture.hpi_d5",
+            "Texture.hpi_d6",
+            "Texture.hpi_d7",
+            "Texture.hpi_d8",
+            "Texture.hpi_d9",
+            "Texture.hpi_blank"
+          ]
+        }
+      },
+      "geometry": "Geometry.hpi_m3",
+      "materials": [
+        {
+          "*": "Material.hpi_text"
+        }
+      ],
+      "textures": [
+        "Array.hpi_d[variable.hpi_m3 ?? 10]"
+      ]
+    }
+  }
+}

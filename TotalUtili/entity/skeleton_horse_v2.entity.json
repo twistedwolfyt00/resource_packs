@@ -1,0 +1,135 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:skeleton_horse",
+      "min_engine_version": "1.2.6",
+      "materials": {
+        "default": "horse",
+        "hpi_text": "entity_alphatest"
+      },
+      "textures": {
+        "skeleton": "textures/entity/horse2/horse_skeleton",
+        "markings_none": "textures/entity/horse2/horse_markings_none",
+        "armor_none": "textures/entity/horse2/armor/horse_armor_none",
+        "hpi_d0": "textures/hpi/digit_0",
+        "hpi_d1": "textures/hpi/digit_1",
+        "hpi_d2": "textures/hpi/digit_2",
+        "hpi_d3": "textures/hpi/digit_3",
+        "hpi_d4": "textures/hpi/digit_4",
+        "hpi_d5": "textures/hpi/digit_5",
+        "hpi_d6": "textures/hpi/digit_6",
+        "hpi_d7": "textures/hpi/digit_7",
+        "hpi_d8": "textures/hpi/digit_8",
+        "hpi_d9": "textures/hpi/digit_9",
+        "hpi_blank": "textures/hpi/blank",
+        "hpi_heart": "textures/hpi/heart",
+        "hpi_slash": "textures/hpi/slash"
+      },
+      "geometry": {
+        "default": "geometry.horse.v2",
+        "hpi_heart": "geometry.hpi.heart",
+        "hpi_c1": "geometry.hpi.c1",
+        "hpi_c2": "geometry.hpi.c2",
+        "hpi_c3": "geometry.hpi.c3",
+        "hpi_sl": "geometry.hpi.sl",
+        "hpi_m1": "geometry.hpi.m1",
+        "hpi_m2": "geometry.hpi.m2",
+        "hpi_m3": "geometry.hpi.m3"
+      },
+      "animations": {
+        "setup": "animation.horse.v2.setup",
+        "baby_transform": "animation.horse.v2.baby_transform",
+        "walk": "animation.horse.v2.walk",
+        "eat": "animation.horse.v2.eat",
+        "stand": "animation.horse.v2.stand",
+        "tail": "animation.horse.v2.tail",
+        "hpi": "animation.hpi.display",
+        "hpi_raise": "animation.hpi.raise",
+        "hpi_nametag": "controller.animation.hpi.nametag"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.eat_anim = 0.0;",
+          "variable.mouth_anim = 0.0;"
+        ],
+        "pre_animation": [
+          "variable.eat_anim = math.clamp(variable.eat_anim + (query.is_grazing ? ((1.0 - variable.eat_anim) * 0.4 + 0.05) : -variable.eat_anim * 0.4 - 0.05) * query.delta_time * 20.0, 0.0, 1.0);",
+          "variable.mouth_anim = math.clamp(variable.mouth_anim + (variable.open_mouth ? ((1.0 - variable.mouth_anim) * 0.7 + 0.05) : -variable.mouth_anim * 0.7 - 0.05) * query.delta_time * 20.0, 0.0, 1.0);",
+          "variable.head_x_rot = query.target_x_rotation + (query.modified_move_speed > 0.2 ? (math.cos(query.modified_distance_moved * 11.46) * 11.46 * query.modified_move_speed + query.modified_move_speed * 11.46) : 0.0);",
+          "variable.inverse_max_stand_eat = (1.0 - math.max(variable.stand_anim, variable.eat_anim));",
+          "variable.base_head_angle = variable.inverse_max_stand_eat * (30.0 + variable.head_x_rot + variable.mouth_anim  * math.sin((query.life_time * 20.0 + query.frame_alpha) * 57.3) * 2.86);",
+          "variable.leg_stand_factor = math.cos((query.modified_distance_moved * 38.38) + 180.0);",
+          "variable.leg_x_rot_anim = variable.leg_stand_factor * 45.8 * query.modified_move_speed;",
+          "variable.leg1a_aabb = query.bone_aabb('leg1a');",
+          "variable.y_adjust = query.is_baby ? 0.0 : (variable.leg1a_aabb.max.y - variable.leg1a_aabb.min.y) * (1.0 - (query.model_scale * 16.0));",
+          "variable.hpi_trk = math.max(variable.hpi_trk ?? 0.0, query.health);",
+          "variable.hpi_mx = math.max(query.max_health > 0.0 ? query.max_health : variable.hpi_trk, query.health);",
+          "variable.hpi_cur = math.clamp(math.ceil(query.health), 0, 999);",
+          "variable.hpi_max = math.clamp(math.ceil(variable.hpi_mx), 1, 999);",
+          "variable.hpi_nc = variable.hpi_cur >= 100 ? 3 : (variable.hpi_cur >= 10 ? 2 : 1);",
+          "variable.hpi_nm = variable.hpi_max >= 100 ? 3 : (variable.hpi_max >= 10 ? 2 : 1);",
+          "variable.hpi_c1 = variable.hpi_nc >= 3 ? math.floor(variable.hpi_cur / 100) : 10;",
+          "variable.hpi_c2 = variable.hpi_nc >= 2 ? math.floor(math.mod(variable.hpi_cur, 100) / 10) : 10;",
+          "variable.hpi_c3 = math.mod(variable.hpi_cur, 10);",
+          "variable.hpi_m1 = variable.hpi_nm >= 3 ? math.floor(variable.hpi_max / 100) : 10;",
+          "variable.hpi_m2 = variable.hpi_nm >= 2 ? math.floor(math.mod(variable.hpi_max, 100) / 10) : 10;",
+          "variable.hpi_m3 = math.mod(variable.hpi_max, 10);",
+          "variable.hpi_alive = query.health > 0.0;",
+          "variable.hpi_prev = variable.hpi_prev ?? query.health;",
+          "variable.hpi_hit = variable.hpi_hit ?? -9999.0;",
+          "variable.hpi_hit = query.health < variable.hpi_prev ? query.life_time : variable.hpi_hit;",
+          "variable.hpi_prev = query.health;",
+          "variable.hpi_recent = (query.life_time - variable.hpi_hit) < 8;",
+          "variable.hpi_w = 11 + 6 * variable.hpi_nc;",
+          "variable.hpi_l = -0.5 * variable.hpi_w;",
+          "variable.hpi_s1 = variable.hpi_l + 11;",
+          "variable.hpi_s2 = variable.hpi_s1 + 6 * variable.hpi_nc + 6;",
+          "variable.hpi_xheart = -0.8 * (variable.hpi_l + 4.5);",
+          "variable.hpi_xc1 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 3) + 3);",
+          "variable.hpi_xc2 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 2) + 3);",
+          "variable.hpi_xc3 = -0.8 * (variable.hpi_s1 + 6 * (variable.hpi_nc - 1) + 3);",
+          "variable.hpi_xsl = -0.8 * (variable.hpi_s1 + 6 * variable.hpi_nc + 3);",
+          "variable.hpi_xm1 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 3) + 3);",
+          "variable.hpi_xm2 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 2) + 3);",
+          "variable.hpi_xm3 = -0.8 * (variable.hpi_s2 + 6 * (variable.hpi_nm - 1) + 3);",
+          "variable.hpi_sx = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_sy = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_sz = 0.55 / (1.0 * (query.is_baby ? 0.5 : 1));",
+          "variable.hpi_y = (query.is_baby ? 21.92 : 29.6) / (1.0 * (query.is_baby ? 0.5 : 1));"
+        ],
+        "animate": [
+          "setup",
+          {
+            "baby_transform": "query.is_baby"
+          },
+          "walk",
+          "stand",
+          {
+            "eat": "!query.is_standing"
+          },
+          {
+            "tail": "variable.shake_tail"
+          },
+          "hpi",
+          "hpi_nametag"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.skeleton_horse.v1.and.v2",
+        "controller.render.hpi.heart",
+        "controller.render.hpi.c1",
+        "controller.render.hpi.c2",
+        "controller.render.hpi.c3",
+        "controller.render.hpi.sl",
+        "controller.render.hpi.m1",
+        "controller.render.hpi.m2",
+        "controller.render.hpi.m3"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg",
+        "texture_index": 32
+      }
+    }
+  }
+}

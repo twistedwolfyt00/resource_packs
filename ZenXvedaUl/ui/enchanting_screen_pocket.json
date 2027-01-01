@@ -1,0 +1,6 @@
+{
+  "enchanting_panel": {
+    "$is_enchanting_screen": true,
+    "$use_combined_hotbar_and_inventory": true
+  }
+}

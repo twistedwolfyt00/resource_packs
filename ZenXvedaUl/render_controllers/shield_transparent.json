@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.shield_dynamic": {
+      "arrays": {
+        "textures": {
+          "Array.shield_base": [
+            "Texture.default",
+            "Texture.transparent"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+        }
+      ],
+      "textures": [
+        "Array.shield_base[query.is_sneaking ? 1 : 0]",
+        "Texture.enchanted"
+      ]
+    }
+  }
+}

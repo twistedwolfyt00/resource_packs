@@ -1,0 +1,69 @@
+TOTAL UTILITY PE v3.0 - MAPA DEL CÓDIGO
+Autor del pack: JhonsitoMC. Los autores de cada módulo están en CREDITOS.txt.
+===========================================================================
+Cada archivo de ui/ empieza con: qué hace y de dónde sale. Las líneas // explican cada parte.
+
+CARPETAS
+  manifest.json            Nombre, versión e identificadores del pack
+  blocks.json              Qué textura usa cada cara: pasto completo, cobre encerado, bloques infestados
+  fogs/                    Niebla de cada bioma, sin límite de visión
+  entity/                  Mobs con vida visible; player.entity.json añade nubes y bordes de chunk
+  animations/              Movimiento del texto de vida (hpi), nubes (cloud) y bordes de chunk
+  animation_controllers/   Cuándo se muestra el texto de vida
+  render_controllers/      Cómo se dibujan el texto de vida y los bordes de chunk
+  models/                  Formas 3D del texto de vida y del borde de chunk
+  particles/               Nubes
+  items/                   Iconos de puertas de cobre encerado
+  materials/               Material 3D de la interfaz
+  textures/ui/title.png            Logo del menú
+  textures/ui/panorama_0..5.png    Fondo del menú: frente, derecha, atrás, izquierda, arriba, abajo
+  textures/ui/total_utility/       Texturas de rareza
+  textures/ui/riyo_modules/        Iconos de las guías
+  textures/addon/chunk.png         Color de los bordes de chunk
+  textures/terrain_texture.json    Nombres de texturas de bloques
+  textures/item_texture.json       Nombres de texturas de objetos
+
+INTERFAZ
+  ui/.ui_assets/.screens/.hud/rgb_xp_bar.json         Animación de colores de la barra de experiencia.  [Bruhh69]
+  ui/.ui_assets/.templates/.common/helpers.json       Plantilla de animación por fotogramas que usa la barra XP.  [Bruhh69]
+  ui/_global_variables.json                           Variables que usan todas las pantallas: posiciones, interruptores y colores de texto del modo oscuro.  [Total Utility PE; variables $dd de CraftStudio y colores de Team Nicverse]
+  ui/_ui_defs.json                                    Archivos de interfaz propios que el juego debe cargar.  [Total Utility PE]
+  ui/anvil_screen.json                                Coloca la guía a la izquierda del yunque. Se usa en interfaz clásica y de bolsillo.  [ItzRiyo157, adaptado por Total Utility PE]
+  ui/beacon_screen.json                               Ajusta la posición de los botones rápidos.  [Arrow Studios]
+  ui/beacon_screen_pocket.json                        Añade los botones rápidos: columna a la derecha.  [Total Utility PE]
+  ui/brewing_stand_screen.json                        Coloca la guía de pociones a la izquierda. Se usa en interfaz clásica y de bolsillo.  [Total Utility PE, con el panel base de ItzRiyo157]
+  ui/cartography_screen_pocket.json                   Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/chat_screen.json                                 Añade los botones de autocompletar.  [Bedrock Tweaks]
+  ui/chest_screen.json                                Indica a los módulos que es un cofre pequeño o grande.  [CraftStudio]
+  ui/command_block_screen.json                        Añade los botones de autocompletar.  [Bedrock Tweaks]
+  ui/crafter_screen_pocket.json                       Añade los botones rápidos: fila en la cabecera, arriba a la izquierda.  [Total Utility PE]
+  ui/data_driven_container_screen.json                Añade los botones rápidos: fila en la cabecera, arriba a la izquierda.  [Total Utility PE]
+  ui/durability_display/common.json                   Textos de durabilidad del tooltip y de la armadura.  [CraftStudio, traducido]
+  ui/durability_display/config.json                   Números o porcentaje, y texto con color.  [CraftStudio]
+  ui/durability_display/container_data.json           Lee la durabilidad del objeto en cada inventario.  [CraftStudio]
+  ui/durability_display/hud.json                      Durabilidad del objeto en la mano, en la pantalla de juego.  [CraftStudio]
+  ui/enchanting_screen_pocket.json                    Añade los botones rápidos: columna a la derecha.  [Total Utility PE]
+  ui/furnace_screen_pocket.json                       Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/grindstone_screen_pocket.json                    Añade los botones rápidos: columna a la derecha.  [Total Utility PE]
+  ui/hud_screen.json                                  Une durabilidad y barra XP RGB.  [Total Utility PE; módulos de CraftStudio y Bruhh69]
+  ui/inventory_screen.json                            Panel de durabilidad de armadura, fabricación rápida y botones rápidos.  [Arrow Studios y CraftStudio]
+  ui/inventory_screen_pocket.json                     Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/loom_screen.json                                 Quita el botón de ayuda.  [Bedrock Tweaks]
+  ui/loom_screen_pocket.json                          Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/pocket_containers.json                           Añade los botones rápidos: fila en la cabecera, arriba a la izquierda.  [Total Utility PE]
+  ui/riyo_modules/anvil_guide/anvil_guide.json        5 pestañas: colores, formato, mejores encantamientos, orden para encantar y nombres secretos.  [ItzRiyo157; traducción y correcciones de Total Utility PE]
+  ui/riyo_modules/anvil_guide/common.json             Panel, pestañas y botones que usan la guía del yunque y la de pociones.  [ItzRiyo157]
+  ui/smithing_table_2_screen.json                     Quita el botón de ayuda.  [Bedrock Tweaks]
+  ui/smithing_table_2_screen_pocket.json              Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/smithing_table_screen_pocket.json                Añade los botones rápidos: columna a la derecha.  [Total Utility PE]
+  ui/stonecutter_screen_pocket.json                   Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/structure_editor_screen.json                     Quita el botón de ayuda.  [Bedrock Tweaks]
+  ui/total_utility/brewing_guide.json                 4 pestañas: pociones, dañinas, mejorar y cómo empezar. Las alturas van en píxeles fijos: si cambias un texto y ocupa más líneas (10 px cada una), sube también $panel_size y $body_size.  [Total Utility PE, con el panel base de ItzRiyo157]
+  ui/total_utility/item_rarity.json                   Amarillo = poco común, cian = raro, morado = épico. Detecta el color del nombre del objeto.  [Total Utility PE; idea y texturas de Item Rarity Viewer, de Bruhh69]
+  ui/total_utility/quick_buttons_pocket.json          Los 4 botones de movimiento rápido, en 3 formas según el hueco de cada pantalla.  [Total Utility PE, con los botones de Quick Move (Arrow Studios)]
+  ui/trade_2_screen_pocket.json                       Añade los botones rápidos: cuadrícula 2x2 junto a la barra rápida.  [Total Utility PE]
+  ui/ui_common.json                                   Cambios que afectan a TODAS las casillas e inventarios.  [Total Utility PE; Quick Move de Arrow Studios, Durability Display de CraftStudio y Item Rarity Viewer de Bruhh69]
+  ui/ui_template_tabs.json                            Quita los botones de ayuda.  [Bedrock Tweaks]
+  ui/virtual_container_screen.json                    Añade los botones rápidos: fila en la cabecera, arriba a la izquierda.  [Total Utility PE]  ui/total_utility/info_bar.json                      Coordenadas, brújulas, reloj y días jugados.  [Total Utility PE]
+  ui/trade_2_screen.json                              Aldeanos.  [NeBux; conserva su código y su aviso]
+  texts/                                              Colores de las coordenadas y de los días.  [Total Utility PE]
