@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.gurjar_ts.left": {
+      "loop": true,
+      "bones": {
+        "shield": {
+          "position": [
+            "math.lerp(-13.5, -13, v.gts_lift)",
+            "math.lerp(-5.8, -2.6, v.gts_lift)",
+            "v.gts_aim ? -25.0 : math.lerp(5.1, 6.6, v.gts_lift)"
+          ],
+          "rotation": [
+            1,
+            176,
+            "math.lerp(-2.5, 7.5, v.gts_lift)"
+          ]
+        }
+      }
+    },
+    "animation.gurjar_ts.right": {
+      "loop": true,
+      "bones": {
+        "shield": {
+          "position": [
+            "math.lerp(5.3, 3.3, v.gts_lift)",
+            "math.lerp(26, 24, v.gts_lift)",
+            "math.lerp(0.4, -1.6, v.gts_lift)"
+          ],
+          "rotation": [
+            91,
+            "math.lerp(65, 53, v.gts_lift)",
+            -43
+          ]
+        }
+      }
+    }
+  }
+}

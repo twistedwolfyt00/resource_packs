@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "minecraft:shield",
+      "geometry": {
+        "plate": "geometry.shield"
+      },
+      "textures": {
+        "ash": "textures/entity/gurjar_ts/ash"
+      },
+      "materials": {
+        "clear": "entity_alphablend"
+      },
+      "render_controllers": [
+        "controller.render.gurjar_ts.shield"
+      ],
+      "animations": {
+        "left_view": "animation.gurjar_ts.left",
+        "right_view": "animation.gurjar_ts.right",
+        "outside_view": "animation.shield.wield_third_person"
+      },
+      "scripts": {
+        "initialize": [
+          "v.gts_motion = 0.0;"
+        ],
+        "pre_animation": [
+          "v.gts_left = c.item_slot != 'main_hand';",
+          "v.gts_occupied = q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield');",
+          "v.gts_aim = v.gts_left && q.main_hand_item_use_duration > 0.0 && q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow');",
+          "v.gts_raise = q.blocking && !v.gts_aim && (v.gts_left || !v.gts_occupied);",
+          "v.gts_motion = math.clamp(v.gts_motion + math.max(0.0, q.delta_time) * (v.gts_raise ? 10.0 : -10.0), 0.0, 1.0);",
+          "v.gts_lift = v.gts_motion * v.gts_motion * (3.0 - 2.0 * v.gts_motion);"
+        ],
+        "animate": [
+          {
+            "outside_view": "!c.is_first_person"
+          },
+          {
+            "left_view": "c.is_first_person && v.gts_left"
+          },
+          {
+            "right_view": "c.is_first_person && !v.gts_left"
+          }
+        ]
+      }
+    }
+  }
+}

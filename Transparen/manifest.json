@@ -1,0 +1,66 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Transparent Shield",
+    "description": "By GURJAR  |  v1.3.0\nChoose shield transparency from 40% to 97% using the gear.",
+    "uuid": "f40874e2-df63-4658-8088-588c6ddb41bd",
+    "version": [
+      1,
+      3,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "dfca0e10-768c-4c73-a82a-946a3dd7a833",
+      "version": [
+        1,
+        3,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "GURJAR"
+    ]
+  },
+  "subpacks": [
+    {
+      "folder_name": "solid",
+      "name": "40% transparent  /  Strong",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "soft",
+      "name": "60% transparent  /  Soft",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "classic",
+      "name": "80% transparent  /  Classic",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "light",
+      "name": "90% transparent  /  Light",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "clear",
+      "name": "94% transparent  /  Clear",
+      "memory_tier": 1
+    },
+    {
+      "folder_name": "ultra",
+      "name": "97% transparent  /  Ultra Clear",
+      "memory_tier": 1
+    }
+  ]
+}

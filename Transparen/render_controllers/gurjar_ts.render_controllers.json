@@ -1,0 +1,10 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.gurjar_ts.shield": {
+      "geometry": "Geometry.plate",
+      "materials": [ { "*": "Material.clear" } ],
+      "textures": [ "Texture.ash" ]
+    }
+  }
+}

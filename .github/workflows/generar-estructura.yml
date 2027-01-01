@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar tree y generar estructura.txt
+      - name: Instalar tree y generar EXTRUCTURA DE RESOURCE_PACK.TXT
         run: |
           sudo apt-get update && sudo apt-get install -y tree
-          tree -a -I ".git|.github|scripts|*.mcpack|.DS_Store|Thumbs.db|estructura.txt" > estructura.txt
+          tree -a -I ".git|.github|scripts|*.mcpack|.DS_Store|Thumbs.db|estructura.txt|EXTRUCTURA DE RESOURCE_PACK.TXT" > "EXTRUCTURA DE RESOURCE_PACK.TXT"
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add estructura.txt
-          git diff --staged --quiet || git commit -m "Actualizar estructura.txt"
+          git add "EXTRUCTURA DE RESOURCE_PACK.TXT"
+          git diff --staged --quiet || git commit -m "Actualizar EXTRUCTURA DE RESOURCE_PACK.TXT"
           git push
